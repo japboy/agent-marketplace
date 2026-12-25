@@ -1,6 +1,6 @@
 {
   "name": "software-architecture",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Guides software design, implementation and review with shared architectural principles and topic-specific patterns.",
   "author": {
     "name": "Yu Inao",
@@ -13,6 +13,7 @@
   "keywords": [
     "architecture",
     "patterns",
+    "rendering",
     "monorepo",
     "analytics",
     "frontend",
@@ -22,7 +23,7 @@
   "interface": {
     "displayName": "Software Architecture",
     "shortDescription": "Software design principles and patterns",
-    "longDescription": "Apply architectural principles to software design and implementation decisions. Consult patterns for monorepo layout, route-state analytics, web frontend tests and XState when relevant.",
+    "longDescription": "Apply architectural principles to software design and implementation decisions. Consult patterns for web rendering, monorepo layout, route-state analytics, web frontend tests and XState when relevant.",
     "defaultPrompt": [
       "Review how this design represents state and handles failure.",
       "Assess the value of these web frontend tests.",
