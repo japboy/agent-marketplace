@@ -33,12 +33,12 @@ marketplace definitions.
 ├── tests/
 │   ├── apm/                            # Installation and frozen replay
 │   └── vale/                           # Vale parser-scope fixtures
+├── .github/renovate.json5              # Finite dependency-update policy
 ├── .github/workflows/quality.yml       # Format, prose, Skill, and distribution checks
 ├── hk.pkl                              # Git hook events and staged-file selection
 ├── .vale.ini                           # Repository-owned prose style entrypoint
 ├── dprint.json                         # Deterministic structured-file formatting
 ├── mise.toml                           # Native mise tools and declarative tasks
-├── renovate.json5                      # Finite dependency-update policy
 └── README.md
 ```
 
@@ -111,9 +111,9 @@ manual / CI ── all Skill roots ┘
   and stashing, so validation never mutates the working tree.
 - Document quality has two explicit owners: dprint owns deterministic Markdown, JSON,
   JSONC-compatible Renovate JSON5, and YAML formatting, while the repository Vale style owns
-  Markdown prose policy without automatic correction. `renovate.json5` deliberately uses the JSONC
-  subset of JSON5 and is explicitly associated with dprint's JSON plugin. The official Agent Skills
-  reference CLI owns Skill format validation.
+  Markdown prose policy without automatic correction. `.github/renovate.json5` deliberately uses the
+  JSONC subset of JSON5 and is explicitly associated with dprint's JSON plugin. The official Agent
+  Skills reference CLI owns Skill format validation.
 - dprint formats Markdown tables with one space around cell text and a short separator to keep
   source lines compact on narrow screens and reduce padding in agent inputs.
 - Vale follows its native repository layout: `.vale.ini` is the root entrypoint, `styles/` is the
@@ -125,7 +125,7 @@ manual / CI ── all Skill roots ┘
   its Aqua backend verifies upstream release checksums. APM uses mise's GitHub backend and its
   upstream release checksum verification. uv resolves `skills-ref` from the root development
   dependency group and lockfile. CI, hooks, and local commands use the same state.
-- Root `renovate.json5` owns dependency discovery and update policy. Its enabled manager list is
+- `.github/renovate.json5` owns dependency discovery and update policy. Its enabled manager list is
   exhaustive for the repository: native managers own GitHub Actions, mise, and PEP 621 declarations;
   custom regex managers own uv's required version, duplicated hk versions, and dprint plugin
   versions with their content digests. The uv requirement uses PyPI's `uv` package name because PEP
