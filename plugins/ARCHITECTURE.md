@@ -10,9 +10,7 @@ Individual Skill workflows and runtime requirements remain owned by their `SKILL
 | `workflow-tooling` | Maintain and extend agent workflows | `agent-memory`, `agent-skill-authoring`, `handoff-context-summarization` |
 | `software-delivery` | Refine plans and record delivered changes | `git-commit-creation`, `github-pull-request-creation`, `github-issue-plan-refinement` |
 | `language-quality` | Research terms, improve Japanese, and interpret remarks | `japanese-naturalization`, `term-translation-research`, `interpretation` |
-| `design-engineering` | Reconstruct design systems from evidence | `design-system-reverse-engineering` |
-| `web-engineering` | Review Web implementation, tests, and state architecture | `web-design-standards-review`, `frontend-test-value-assessment`, `xstate-architecture-review` |
-| `software-architecture` | Apply documented architecture patterns | `architecture-pattern-application` |
+| `software-architecture` | Guide software design and review with shared principles and domain-specific patterns | `architecture-pattern-application` |
 
 Plugin names express install intent in approximately two words. The marketplace already establishes
 the agent context, so Plugin names do not use an `agent-` prefix.
@@ -91,7 +89,7 @@ mise run check
 Validate every Codex Plugin:
 
 ```bash
-for plugin in workflow-tooling software-delivery language-quality design-engineering web-engineering software-architecture; do
+for plugin in workflow-tooling software-delivery language-quality software-architecture; do
   uv run --with pyyaml python ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py "plugins/$plugin"
 done
 ```
@@ -100,7 +98,7 @@ Validate the Claude marketplace and every Claude Plugin:
 
 ```bash
 claude plugin validate . --strict
-for plugin in workflow-tooling software-delivery language-quality design-engineering web-engineering software-architecture; do
+for plugin in workflow-tooling software-delivery language-quality software-architecture; do
   claude plugin validate "plugins/$plugin" --strict
 done
 ```
@@ -115,8 +113,4 @@ automated checks cover generated manifests, catalogs, and APM installation.
 
 Formatting exceptions are local proof obligations. The literal reviewer prompt inside
 `software-delivery` is range-ignored because its helper extracts and sends those exact bytes at
-runtime. Four nested-fence templates in `design-system-reverse-engineering` are range-ignored
-because recursive formatting removes bracketed placeholders or collapses significant ASCII-diagram
-line breaks. Their outer four-backtick fences keep the embedded three-backtick examples valid and
-keep the entire template in Vale's code-block exclusion. Other fenced Markdown examples may be
-canonicalized.
+runtime. Other fenced Markdown examples may be canonicalized.

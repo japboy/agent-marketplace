@@ -1,7 +1,7 @@
-# Evaluation Rubric
+# Web Frontend Test Evaluation Rubric
 
-Use the [skill workflow](../SKILL.md) for placement and status decisions. Use this rubric to record
-why an existing or proposed check protects the behavior and to format the report.
+Use the [assessment workflow](assessment.md) for placement and status decisions. Use this rubric to
+explain how a check protects the behavior and to format the report.
 
 ## Evidence for Placement
 
@@ -22,7 +22,7 @@ redirect and the return path. State the tested system boundary when reporting E2
 ## Check Quality
 
 Record the applicable dimensions and the specific strength, weakness, or evidence gap in each. Use
-those findings to justify the status in the skill workflow.
+those findings to justify the status in the assessment workflow.
 
 | Dimension | Evidence to look for |
 | - | - |
@@ -70,11 +70,12 @@ current and proposed setup beneath it.
 
 ## Findings by Test
 
-- `<test path>` — `<one status from the skill workflow>`
+- `<test path>` — `<one status from the assessment workflow>`
   - Current setup — <STATIC, UNIT, INTEGRATION, E2E, or UNKNOWN, plus runtime, doubles, and
     applicable size>
   - Proposed setup — <STATIC, UNIT, INTEGRATION, E2E, NONE, or UNKNOWN, plus relevant changes>
-  - <specific quality finding and production and test evidence>
+  - Test evidence — <what the assertion in this test observes>
+  - Production evidence — <full supplied paths, the behavior exercised or bypassed, and any gap>
   - <story path and export if reused, evidence gaps if material>
 
 ## Recommended Moves

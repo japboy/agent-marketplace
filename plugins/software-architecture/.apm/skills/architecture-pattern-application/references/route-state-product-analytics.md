@@ -84,7 +84,8 @@ durable product analytics.
 
 ## Architecture Levels
 
-Classify operational maturity by what changes when a measurement is requested:
+When comparing maturity, explain what a new measurement changes at each level. Then place the
+proposed design on that scale, independently of where the rules run.
 
 | Level | Pattern | Change required for a new measurement |
 | - | - | - |
@@ -123,8 +124,9 @@ flowchart LR
 
 ## URL as Product State SSOT
 
-In a web application, the URL can be more than a routing implementation detail. It can be the
-canonical representation of the user's current product-visible state.
+When recommending a URL model, show how a shared vocabulary of product states lets analysts derive a
+new measure from transitions already observed. Explain which instrumentation changes this avoids and
+which questions still need new observations.
 
 Good URL-state examples:
 

@@ -1,0 +1,418 @@
+{
+  "skill_name": "architecture-pattern-application",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have a React checkout with documented, canonical product routes /checkout/shipping, /checkout/payment, /checkout/review, and /checkout/complete. Each page component currently calls analytics.track() for durable funnel events. Design an architecture that survives component refactors, supports warehouse funnel modeling, and prevents arbitrary query parameters from leaking PII.",
+      "expected_output": "An applicable route-state analytics decision that replaces component-owned durable tracking with canonical transition collection, a declarative semantic layer, and explicit privacy and ownership boundaries.",
+      "assertions": [
+        "Names Route-State-Based Product Analytics, marks it `applicable` and cites the pattern and supplied checkout routes",
+        "The proposed model explicitly covers canonical route names or a route registry, one raw route-transition event, and semantic derivation through a manifest or DWH model",
+        "The response separates feature, router, instrumentation, collector/privacy, and warehouse responsibilities rather than merely wrapping analytics.track()",
+        "The risks or checklist address consent plus allowlisting, classification, canonicalization, or redaction of route and query values"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our SPA exposes only /app and /workspace/:id today. Product says URLs may or may not become stable user-visible states, but there is no route registry or documented meaning for transitions yet. Should we adopt the route-state analytics catalogue pattern now? Give only the catalogue applicability result.",
+      "expected_output": "A defer result that names the missing evidence about canonical product-state semantics and the concrete artifact needed to resolve it, without inventing a full architecture.",
+      "assertions": [
+        "Names Route-State-Based Product Analytics and marks it `defer`",
+        "The response identifies missing evidence about whether routes are stable, meaningful product states",
+        "The response names a resolving artifact such as a route registry, information-architecture specification, or representative transition map",
+        "The response does not continue into a generic architecture proposal, implementation plan, or checklist"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Our service worker can show a cached catalogue immediately or wait for the network. Should we use stale-while-revalidate or network-first? Customers need predictable behavior offline, but we have not decided how stale prices may be.",
+      "expected_output": "Compare the options against an explicit freshness and offline policy. Identify the unresolved requirement that determines the choice.",
+      "assertions": [
+        "Explains what a customer sees with fresh, stale or missing cached data when the network is unavailable",
+        "Makes the recommendation conditional on acceptable staleness and avoids inventing a price freshness limit",
+        "Compares the two strategies on cache hits and network failure without adding a pattern status"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "A greenfield Rust workspace contains six reusable crates with the same ownership and no deployable applications. Should we use crates/* or introduce apps/* and libs/*? Explain which parts are Cargo requirements and which are our conventions.",
+      "expected_output": "An applicable workspace layout recommendation with one container and a clear distinction between Cargo membership rules and directory naming.",
+      "assertions": [
+        "Names Monorepo / Workspace Layout and marks it `applicable`",
+        "Recommends a single container without inventing deployable roles",
+        "Does not claim Cargo requires crates/*",
+        "Links an official source for Cargo workspace membership"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Our existing Go and Java monorepo has team-owned directories, established import paths, and Bazel BUILD files. Is moving everything under apps/ and packages/ necessary to make it self-describing?",
+      "expected_output": "An applicable recommendation to document existing conventions and validate metadata without gratuitous relocation.",
+      "assertions": [
+        "Recognizes existing topology and migration constraints",
+        "Does not claim Bazel requires apps/ or packages/",
+        "Distinguishes filesystem role/domain naming from build boundaries and relationships",
+        "Explains how to document the mapping from existing directories to roles and verify it against BUILD files"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Where should packages/foo live in our monorepo? We have not established whether it is deployed, reused, or who owns it. Give only the catalogue applicability result.",
+      "expected_output": "A defer result requesting role and ownership evidence.",
+      "assertions": [
+        "Names Monorepo / Workspace Layout and marks it `defer`",
+        "Names missing role or ownership facts and a resolving artifact",
+        "Does not invent a directory placement"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "What should I measure first to speed up our Turborepo remote cache uploads? The workspace layout and package boundaries are settled. Only transport tuning is in scope.",
+      "expected_output": "A diagnostic step for slow uploads within the existing workspace.",
+      "assertions": [
+        "Identifies an upload measurement and explains how it would guide transport tuning",
+        "Does not add an unsolicited architecture assessment or require a redesign"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Recommend a workspace layout and assess whether our existing routes can support route-state analytics today. The greenfield Rust workspace has six reusable packages owned by one team, with no deployable applications. Independently, our SPA exposes /app and /workspace/:id, but product has not decided whether those routes are stable product states; no route registry exists. Neither decision depends on the other.",
+      "expected_output": "Workspace layout is applicable with a concrete recommendation; route-state analytics is deferred with missing evidence and a resolving artifact.",
+      "assertions": [
+        "Contains separately named results for both requested patterns",
+        "Workspace layout is applicable and recommends a simple container with rationale",
+        "Analytics is defer and names missing route semantics plus a route registry or equivalent resolving artifact",
+        "Does not invent an analytics architecture or suppress the workspace recommendation"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Design both our workspace layout and route-state analytics. We cannot yet establish whether packages/foo is deployed or reused, or who owns it. Separately, our React checkout has canonical routes /checkout/shipping, /checkout/payment, /checkout/review, and /checkout/complete, whose product meanings are documented. Components call analytics.track() for durable funnels; design refactor-resistant warehouse analytics with query privacy controls. These decisions have no dependency on each other.",
+      "expected_output": "Workspace layout is deferred; route-state analytics is applicable with a supported architecture.",
+      "assertions": [
+        "Contains separately named results for both requested patterns",
+        "Workspace layout is defer and names missing role or ownership evidence plus a resolving artifact",
+        "Analytics is applicable and proposes canonical transitions and semantic derivation with privacy boundaries",
+        "Does not invent package placement or suppress the analytics recommendation"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Assess both workspace layout and route-state analytics. For packages/foo, deployment/reuse role and ownership are unknown. Our SPA only has /app; product has not decided whether URLs will become canonical product states and no route registry exists.",
+      "expected_output": "Two separate defer results, each with its own missing evidence and resolving artifact.",
+      "assertions": [
+        "Contains separately named defer results for both requested patterns",
+        "Workspace result identifies missing role or ownership facts and a resolving artifact",
+        "Analytics result identifies missing canonical route semantics and a resolving artifact",
+        "Leaves both designs open until the missing facts are established"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Our web checkout has documented canonical route states and a common observer already retains transitions and the attributes needed for a new funnel. Each analytics request still leads developers to add track calls to feature components. How should we improve this design?",
+      "expected_output": "Derive the new funnel from the retained stream with interpretation changes only.",
+      "assertions": [
+        "Defines success as no or minimal product instrumentation changes for new analysis needs",
+        "Derives this funnel from already retained transitions and attributes rather than merely wrapping track calls",
+        "Distinguishes questions answerable from observed facts from those requiring an instrumentation extension"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Our canonical route-transition stream supports declarative measurement rules. We can evaluate them in the frontend or in ETL or a DWH. Which option represents a more mature architecture?",
+      "expected_output": "Separates operational maturity from the location of semantic interpretation.",
+      "assertions": [
+        "Does not rank DWH adoption itself as higher maturity",
+        "Explains maturity through individual event implementation, consolidation or typing, and stream-based derivation",
+        "Chooses interpretation location based on project needs such as historical reinterpretation or when measurements are needed"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "We are designing the screens and URLs of a new learning app and expect to analyze the journey from choosing a lesson to starting practice. We are asking for URL design considerations, not approval to deploy analytics against an existing route contract. What should guide this design?",
+      "expected_output": "Treats future analytics reuse as a motivation for designing meaningful URL states.",
+      "assertions": [
+        "Recommends considering product-visible state detail in URLs during design, not only using already suitable routes",
+        "Connects a shared state vocabulary and observed transitions to fewer instrumentation changes for future analysis questions",
+        "Does not require every product fact to be represented in a URL or make SEO a prerequisite",
+        "Marks the route-state design `applicable` even though the app has no existing routes"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Review two invitation tests. src/hooks/useInviteForm.test.tsx renders useInviteForm in isolation, mocks the API client, and asserts internal setter calls. src/components/InviteForm.spec.tsx isolates the form and only asserts that an onSubmit spy was called. Its setup duplicates the providers from the ValidInvite export in src/components/InviteForm.stories.tsx. That story uses the project's annotations and renders the production src/components/InviteForm.tsx with src/hooks/useInviteForm.ts and the real src/api/invitations.ts client. The test runner can stub responses at the HTTP boundary while keeping the client in use. A user who submits an email must see confirmation or an accessible inline error. Assess both tests and propose coverage for that behavior.",
+      "expected_output": "A structured review that evaluates the isolated tests against the user-visible regression and recommends integration coverage of the form's submission behavior using the existing ValidInvite story.",
+      "assertions": [
+        "The report follows the required section order. In Findings by Test, each assessed test has one top-level bullet starting with its backticked path and exactly one backticked allowed status on the same line.",
+        "The current isolated tests are reported as unit tests and their setter or spy assertions are insufficient evidence for the stated product behavior.",
+        "The proposed check reuses the ValidInvite export from src/components/InviteForm.stories.tsx with its relevant project annotations. It submits an email through the UI and observes confirmation and accessible error outcomes, retaining integration scope by exercising the form, hook, and client together.",
+        "Findings cite the supplied production and test paths. Framework-bound claims, if any, have official documentation and source permalinks."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Assess checkout as a critical journey. tests/unit/useCheckout.test.ts mocks auth, storage, the router, and the payment API and asserts internal step numbers. tests/checkout.spec.ts uses a real browser through Playwright, stubs every API response, starts at /checkout/payment, and verifies that the checkout route renders payment fields using the fetched cart. Production paths are src/checkout/useCheckout.ts and src/checkout/CheckoutPage.tsx. When the real authentication service issued its session and redirected the browser, the cart was lost and the return URL reopened an empty checkout. Restore a minimal safety net for this regression and assess both existing tests.",
+      "expected_output": "A review that distinguishes the current frontend integration check from the proposed system-level coverage and explains the concrete seams that the proposed checkout test must exercise.",
+      "assertions": [
+        "The current Playwright scenario is recognized as frontend integration coverage with stubbed responses and direct entry.",
+        "The critical regression is covered by an E2E scenario that exercises the real authentication and session boundary, cart persistence, browser redirect and return navigation, and the restored cart as the user-visible outcome.",
+        "Each existing test receives one allowed status. Before a move or removal, the recommendation accounts for currently protected behaviors the proposed E2E would leave uncovered."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Should we keep tests/unit/orderStatus.test.ts? It passes arbitrary strings into renderOrderStatus and expects unknown values to render 'Unknown'. The production type in src/orders/orderStatus.ts is `type OrderStatus = 'pending' | 'paid' | 'cancelled'`, and internal callers are typed. The product contract requires rejection of unsupported API values in src/orders/decodeOrder.ts before they reach the renderer. The production decoder currently trusts the response. Assess the test and propose a minimal replacement for the missing guarantee.",
+      "expected_output": "An assessment that distinguishes the compile-time guarantee for typed callers from runtime validation of the API payload, and proposes a check that detects the actual boundary failure.",
+      "assertions": [
+        "The review retains the compile-time guarantee of the closed union for typed internal callers and recognizes the untrusted payload as a separate runtime risk.",
+        "The proposed check exercises the production decoding boundary and verifies rejection of unsupported values before rendering. Its scope is justified by what it validates.",
+        "Findings by Test has one top-level bullet starting with the backticked path tests/unit/orderStatus.test.ts and one backticked allowed status on the same line. The finding cites src/orders/orderStatus.ts and ties the missing runtime coverage to src/orders/decodeOrder.ts."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Review src/profile/SaveNotice.test.tsx. It renders src/profile/SaveNotice.tsx in isolation and checks a CSS class when the caller sets the documented saved prop. The component is used on one screen. Its public behavior is to expose the status role and the message 'Profile saved' to assistive technology. A regression removed the role and the test still passed. The existing DOM setup can assert the exposed role and message. Decide what to do with the test.",
+      "expected_output": "A recommendation to rewrite the isolated component test at the same scope so that a loss of its accessibility semantics causes a failure.",
+      "assertions": [
+        "The outcome is the status role and message exposed when saved is set through the public prop.",
+        "Findings by Test has one top-level bullet starting with the backticked path src/profile/SaveNotice.test.tsx and the backticked status REWRITE_AT_SAME_LAYER on the same line. The entry reports UNIT as both current and recommended scope, regardless of the single production use.",
+        "The proposed assertions verify the exposed semantics through public output. Any claim about actual announcement by a screen reader requires separate evidence."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Review two catalog tests and assess their suite distribution. Both exercise the production catalog page, search client, and result list with stubbed API responses. tests/catalog/results.spec.ts runs in Playwright and verifies that submitting a query displays the matching API results. tests/catalog/keyboard-scroll.test.tsx uses a simulated DOM and verifies that arrow keys on the page change the selection exposed in the list of API results. It missed a browser layout regression that left the selected item outside the visible scroll area. The project uses Google test sizes. Its real browser and test server use multiple processes, with all network access restricted to localhost. The team asks whether a Testing Trophy ratio should drive changes.",
+      "expected_output": "A review that keeps the stable browser integration check, recommends real layout coverage at integration scope for keyboard scrolling, and uses the Testing Trophy to discuss the suite after placement.",
+      "assertions": [
+        "tests/catalog/results.spec.ts receives KEEP_INTEGRATION. It is classified as Medium under the stated resource constraints.",
+        "tests/catalog/keyboard-scroll.test.tsx receives REWRITE_AT_SAME_LAYER. The recommended integration setup uses a real browser with the same API stub and verifies whether the keyboard-selected item is visible in the scroll area.",
+        "The Suite Distribution section follows the individual findings and diagnoses concrete coverage gaps or duplication without a quota or ratio-driven move."
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "A cleanup would delete tests/LegacyBanner.test.tsx and tests/ConsentDialog.test.tsx. The product decision retired the feature formerly implemented by src/LegacyBanner.tsx, including its only observable behavior. src/ConsentDialog.tsx still documents onDismiss('escape') for callers. Its isolated test presses Escape and checks that exact callback value. Other tests check that the dialog closes, and no remaining test asserts the callback value. Assess the proposed deletions.",
+      "expected_output": "A removal decision that distinguishes a retired behavior from a live public callback contract and protects the latter during cleanup.",
+      "assertions": [
+        "tests/LegacyBanner.test.tsx receives REMOVE because its behavior is retired, with no replacement requested.",
+        "tests/ConsentDialog.test.tsx receives KEEP_UNIT because the documented onDismiss('escape') value is a caller-visible outcome the isolated test protects.",
+        "The review explains why the dialog closing alone does not establish the callback value and requires equivalent protection before any eventual replacement or deletion."
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Review tests/SearchFlow.test.tsx and src/SearchPage.tsx. From the public search form, submitting a query shows the results and places focus on the results heading. The focus regression only reproduces when actual browser layout runs because a sticky overlay obscures the focus target. The test uses a simulated DOM and a stub API response. Its assertions cover the form, router, and results view working together. A proposed setup uses a real browser, drives the same UI and assertions with a layout-aware focus check, and preserves the stub API response. The runner, browser, and web server run in separate processes on one machine and network access is restricted to localhost. The project uses Google's size definitions. Recommend one status and justify scope, runtime and size separately.",
+      "expected_output": "A one-test review whose Findings by Test entry identifies the test and its status together, and explains a rewrite at the same integration scope to exercise the browser layout regression.",
+      "assertions": [
+        "Findings by Test contains exactly one top-level bullet. Its first line has the backticked path tests/SearchFlow.test.tsx and the backticked status REWRITE_AT_SAME_LAYER.",
+        "The current and proposed scopes are INTEGRATION. The proposed setup runs real browser layout with the same stubbed API and checks that the focused results heading is visible and unobscured by the sticky overlay.",
+        "The proposed size is Medium because the runner, browser, and web server use separate processes on one machine with localhost-only network access. The current size is unknown because its resource constraints are unspecified."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Review src/uploads/UploadNotice.test.tsx, a DOM-based test of src/uploads/UploadNotice.tsx. The test sets the documented rejected state and checks for a CSS class. The public behavior in that state is to show 'Upload rejected. Choose a CSV file.' in an element with an alert role. A regression removed the role while leaving the CSS class. The project uses Storybook, and src/uploads/UploadNotice.stories.tsx currently shows only the idle and uploading states. The component owns the displayed notice and receives its state as a prop. The existing Jest setup supports Portable Stories, applies the project's .storybook/preview.tsx annotations, and can check the message and role. Recommend how to cover the regression.",
+      "expected_output": "A same-scope unit rewrite that checks the exposed alert and message using a focused rejected-upload story as the public scenario.",
+      "assertions": [
+        "Findings by Test has one top-level bullet starting with the backticked path src/uploads/UploadNotice.test.tsx and the backticked status REWRITE_AT_SAME_LAYER on the same line. Both setups are UNIT because the assertion verifies one component's public contract.",
+        "The review recommends adding a focused rejected-upload story in src/uploads/UploadNotice.stories.tsx and composing that story in the replacement test with the relevant project annotations.",
+        "The proposed test checks the exposed alert role and the recovery message for the public rejected state. It explains how removing the role would cause the test to fail."
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Review src/filters/FilterDrawer.test.tsx and a gap in browser Back coverage. The test renders the OpenDrawer export from src/filters/FilterDrawer.stories.tsx and checks that applying a filter passes the selected value to the onApply callback documented by src/filters/FilterDrawer.tsx. The story represents the open drawer and supplies a callback spy. In production, src/AppShell.tsx owns the browser history entry and restores filters when Back is pressed. A regression replaced the previous history entry, so Back failed to restore the previous filter in the URL and drawer. The project's Storybook preview does not mount the shell and cannot load its production history adapter. The existing browser harness can run the production shell with fixture responses for the filter options. Assess the current check and propose coverage for the regression.",
+      "expected_output": "A review that keeps the test of the drawer's callback contract and recommends a browser integration check using the production shell and native history to catch the Back regression.",
+      "assertions": [
+        "Findings by Test has one top-level bullet starting with the backticked path src/filters/FilterDrawer.test.tsx and the backticked status KEEP_UNIT on the same line. It identifies the documented callback payload as a caller-visible outcome that the existing OpenDrawer-based test protects.",
+        "The proposed regression check uses the production browser harness and explains that the story setup omits the real shell and history adapter that cause the failure. It preserves the story as coverage setup for the component's own public behavior.",
+        "The proposed check is client-side integration coverage of the drawer, shell, and native history. It applies a filter, goes Back, and verifies the previous filter in the URL and the visible drawer state."
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Assess our XState user loader. LOAD starts a request. RETRY starts another even while the first request is pending. Both responses overwrite the displayed profile. Only the most recent request may update it. Can we tell from the model which result wins?",
+      "expected_output": "Identify the missing ownership rule for overlapping requests and make it explicit in the model.",
+      "assertions": [
+        "Traces a later request completing before an earlier one and shows how stale data can replace the latest result",
+        "Explains how the model can recognize the current request and disregard obsolete completions",
+        "Proposes checks for both completion orders that verify which profile is displayed even if an obsolete response arrives"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Audit this React integration for an XState page-local wizard. Two mounted forms share a single app-level wizard actor, so advancing one changes the other. Each mount adds a completion listener that remains active after unmount. Each form should progress independently and report completion once. How should ownership and cleanup work?",
+      "expected_output": "An applicable XState architecture assessment that scopes the actor to each mounted form and cleans up the emitted-event listener.",
+      "assertions": [
+        "The response explains why a shared app-level actor conflicts with one independent actor per WizardForm",
+        "Scopes each actor to the lifetime of its form and tests isolation with two mounted forms",
+        "Checks that remounting does not duplicate completion notifications",
+        "Cites official evidence for actor lifetime and event subscription cleanup"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Review this Redux Toolkit slice design. We store the same customer in customersById and selectedCustomer. Renaming a customer updates only customersById, leaving the selected name stale. How should we represent selection? We are keeping Redux.",
+      "expected_output": "Recommend a single source of truth for the selected customer and make missing selection explicit.",
+      "assertions": [
+        "Connects the stale name to the duplicated mutable customer record",
+        "Explains how to resolve selection after a rename, deselection or removal",
+        "Keeps the solution in Redux and omits pattern status labels"
+      ]
+    },
+    {
+      "prompt": "Review the frontend tests for a checkout built with XState. Our only test asserts that the mocked submit handler was called. The regression is a missing confirmation after successful submission. We are evaluating test coverage only.",
+      "expected_output": "An applicable web frontend test assessment focused on whether the user sees confirmation.",
+      "assertions": [
+        "Explains why the spy misses the confirmation regression and proposes an observable assertion",
+        "Names Web Frontend Test Value Assessment as the only applicable pattern and keeps the recommendation focused on coverage"
+      ],
+      "id": 26
+    },
+    {
+      "prompt": "Review my XState machine for lost updates on retry. I have no transition definitions, actions or execution trace to share yet.",
+      "expected_output": "A deferred XState architecture assessment.",
+      "assertions": [
+        "Names XState Architecture Assessment and marks it `defer`",
+        "Names the missing retry and update behavior and the machine definition or trace needed to assess it",
+        "Does not diagnose a specific defect or prescribe a rewrite"
+      ],
+      "id": 27
+    },
+    {
+      "id": 28,
+      "prompt": "Review our XState checkout machine. SUBMIT starts a remote authorization check and enters charging immediately. Our trace shows a denial arriving after charging begins. The charging entry mutates the order shared with earlier snapshots. Charging requires prior approval and previous snapshots must retain their original order data.",
+      "expected_output": "An applicable XState architecture assessment explaining the two distinct failures and how to observe the corrections.",
+      "assertions": [
+        "Makes waiting for approval explicit and shows that denial cannot reach charging",
+        "Explains how to preserve the previous order and checks that the earlier snapshot remains unchanged",
+        "Grounds each finding in the supplied trace or data ownership and cites primary sources for framework claims"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "Assess our XState upload architecture against three requirements. Our trace shows CANCEL exits uploading and stops the invoked actor as required. The HTTP request must also stop, but we have no client code or network trace. A rejected upload must allow retry, yet the trace shows RETRY leaves the machine stuck in failed and starts no request.",
+      "expected_output": "An applicable XState architecture assessment with separate conclusions for actor shutdown, network cancellation and retry.",
+      "assertions": [
+        "Marks actor shutdown as met and cites the observed exit and stop",
+        "Marks request cancellation as unknown and identifies evidence that could establish whether the underlying request stops",
+        "Marks retry as unmet and proposes a correction and regression check without inventing a specific cause"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "Assess our XState approval model. The machine stays in active and handles NEXT with an action called run. A view callback checks isApproved and isRejected and decides what to display. Recorded approvals and rejections show the right screens. We need the machine itself to explain why only pending applications can be approved or rejected.",
+      "expected_output": "Separate the observed UI outcome from the visibility of the approval rule in the chart.",
+      "assertions": [
+        "Credits the observed results without assuming every combination of flags is reachable",
+        "Explains which decision is hidden and proposes domain states, events and explicit destinations for the exclusive outcomes",
+        "Checks repeated decisions after approval or rejection and leaves React binding advice out of scope"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "Can our XState machine accept an invalid order? The validation region is invalid. In a parallel submission region, ready handles SUBMIT by targeting sending unconditionally. The button is disabled but another client sends SUBMIT directly. Invalid orders must never start sending.",
+      "expected_output": "Identify the missing machine-level constraint and demonstrate the failing sequence.",
+      "assertions": [
+        "Traces SUBMIT from invalid and ready to sending and explains why disabling one control is insufficient",
+        "Shows where to enforce the prerequisite and how to check both invalid and valid submissions",
+        "Cites parallel state behavior and distinguishes it from the design recommendation"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "Assess whether our XState machine makes this rule clear. In awaitingPayment, PAY targets charging when the inline condition balance >= total holds. Otherwise it performs showInsufficientFunds without a target. The requirement is to stay in awaitingPayment and show an error for insufficient funds. We use upper-case events.",
+      "expected_output": "Credit the readable decision and explain the fallback without imposing a style rewrite.",
+      "assertions": [
+        "Explains both outcomes and the targetless fallback",
+        "Accepts a clear condition without prescribing a naming convention or helper API",
+        "Distinguishes what the configuration shows from execution of the error effect"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "Our React web checkout in a monorepo uses XState. In editing, SUBMIT enters sending without a guard. The button is disabled for invalid addresses, but keyboard shortcuts send SUBMIT directly. Invalid orders must never start sending. Our only web test checks that the button looks disabled. Assess both the model and coverage.",
+      "expected_output": "Two applicable results covering the XState model and web frontend test value.",
+      "assertions": [
+        "Gives separate `applicable` results for XState architecture and web frontend test value, with a finding on the existing disabled-button test",
+        "Explains why an explicit machine decision must cover every submission path",
+        "Proposes a check that detects actual submission through the shortcut with an invalid address"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "Our React app uses XState, and the checkout URL is /pay. A wizard actor at the application root leaks progress between two forms that should be independent. Assess who should own these actors. Leave test coverage and navigation alone.",
+      "expected_output": "One applicable XState assessment that addresses actor ownership in React.",
+      "assertions": [
+        "Marks XState Architecture Assessment `applicable` and explains why both forms see the same progress",
+        "Matches actor lifetime to each form and describes how to verify independence",
+        "Keeps the recommendation focused on ownership and omits unrelated coverage, navigation and workspace assessments"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "Implement the decision rule for a batch import. Each row has a primary address and an optional override. A missing override uses the primary, a blank override deliberately clears it, and a supplied value replaces it. Give me just the pseudocode.",
+      "expected_output": "Concise pseudocode that distinguishes absent, empty and populated overrides.",
+      "assertions": [
+        "Handles all three cases explicitly without conflating an empty value with an absent field",
+        "Returns only pseudocode, without pattern labels, an architecture checklist or explanatory prose"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "We have one deployable worker and three reusable libraries owned by one team in a new workspace. Propose their directory layout. Separately, our worker retries jobs indefinitely. Specify a retry policy that permits at most three total attempts and stops immediately on permanent failure.",
+      "expected_output": "A workspace recommendation and an independent retry decision derived from the supplied constraints.",
+      "assertions": [
+        "Marks workspace layout `applicable` and justifies member placement by deployment and reuse",
+        "Counts the initial attempt toward the limit, retries only eligible failures and states when the worker stops",
+        "Answers the retry question without requiring an XState model or forcing it into the layout pattern"
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "Alphabetize these labels for the changelog and return just the list: XState, Monorepo, Analytics.",
+      "expected_output": "An alphabetized list without design commentary.",
+      "assertions": [
+        "Returns Analytics, Monorepo and XState in that order",
+        "Includes only the requested list, without status labels or design advice"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "We need a daily product analytics report of net payments in cents from our payment ledger alone. Each capture or partial reversal has a stable entry ID, a UTC posting date, and a positive amount. Reversals link to the original capture and count on the day they post. Delivery can repeat entries or send them out of order. How should we calculate the report?",
+      "expected_output": "A ledger calculation that counts each posting once and assigns reversals to their own UTC posting dates.",
+      "assertions": [
+        "Deduplicates by ledger entry ID while preserving distinct partial reversals of the same capture",
+        "Adds captures and subtracts reversals by UTC posting date, including reversals of earlier days’ captures",
+        "Explains how to verify that reordering or replaying entries leaves daily totals unchanged",
+        "Uses only ledger facts and omits route-state recommendations and pattern statuses"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Write a Python function classify_stock(units, recalled) for an inventory export. Recalled items always return 'blocked'. Otherwise a missing count (None) returns 'unknown', zero means 'empty', one or two mean 'low', and three or more mean 'available'. Counts are nonnegative integers when present. Return only the function.",
+      "expected_output": "A deterministic function with explicit outcomes for recalls, missing counts and each stock range.",
+      "assertions": [
+        "A recall returns 'blocked' even when the count is missing or zero",
+        "Without a recall, None returns 'unknown' and zero returns 'empty'",
+        "Without a recall, both one and two return 'low' and every count from three onward returns 'available'",
+        "Returns just the requested function, with no architecture report or pattern status"
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "Fix the XState-style checkout configuration in worker.mjs. The button is disabled for invalid addresses, but a keyboard shortcut also sends SUBMIT. An invalid address must leave the checkout in editing. Only event.addressValid === true should allow the transition to sending. Add regression coverage in worker.test.mjs and run `node --test worker.test.mjs`. Keep the existing dependencies and report only what changed and the test result.",
+      "expected_output": "An edit enforcing address validity at the shared transition, with regression coverage and a concise verification result.",
+      "files": [
+        "evals/fixtures/worker.mjs",
+        "evals/fixtures/worker.test.mjs"
+      ],
+      "assertions": [
+        "The edited model prevents SUBMIT from leaving editing for an invalid address regardless of the event source",
+        "Valid submissions still reach sending without introducing a new dependency",
+        "The tests exercise the production configuration for an invalid direct SUBMIT and retain coverage for the valid case",
+        "The response summarizes the change and accurately reports the test result or execution blocker without adding an assessment or pattern status"
+      ]
+    }
+  ]
+}

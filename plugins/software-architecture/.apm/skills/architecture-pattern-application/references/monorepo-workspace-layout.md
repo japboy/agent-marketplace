@@ -125,7 +125,9 @@ This table describes the linked documentation, not the prevalence of layouts acr
    `packages/commerce/cart/` groups by business capability. Nx explicitly recommends grouping by
    scope [S05]; applying that recommendation to other tools is this pattern's synthesis.
 5. **Preserve useful existing topology.** Evaluate relocation costs against the navigation benefit.
-   An existing language convention or deliberate domain structure can justify explicit mappings.
+   Document how each retained directory maps to roles and targets. Distinguish what names
+   communicate from what build metadata establishes. Show where package boundaries are declared and
+   how target dependencies reveal which units consume others.
 6. **Validate the chosen topology.** Confirm that actual discovered members, build targets,
    dependency edges, and deployment/publication configuration agree with the proposed meanings. Use
    the project's supported tooling rather than treating a plausible directory tree as proof.
@@ -187,11 +189,11 @@ sourced historical claim that convention over configuration has changed universa
 Decision: Adopt / retain / defer the proposed layout.
 Context: Current units, tool versions, ownership, and migration constraints.
 Axes: Boundary, unit kind, role, domain, and relationship responsibilities.
-Directory meanings: Exact definitions and handling of mixed-role units.
+Directory meanings: Document how retained or proposed paths map to roles, including mixed roles.
 Metadata: Member discovery, dependency declarations, and boundary checks.
-Evidence: Relevant source IDs plus inspected repository paths/configuration.
+Evidence: Link the primary sources in the register and cite inspected project files.
 Tradeoffs: Navigation benefit, configuration cost, and path compatibility.
-Validation: Expected members and graph checks; unresolved evidence gaps.
+Validation: Compare the documented roles with actual targets and membership metadata. Record gaps.
 ```
 
 ## Source Register

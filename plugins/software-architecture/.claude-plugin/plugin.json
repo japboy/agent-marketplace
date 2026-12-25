@@ -1,7 +1,7 @@
 {
   "name": "software-architecture",
-  "version": "0.1.1",
-  "description": "Applies documented architecture patterns to workspace topology and route-state product analytics.",
+  "version": "0.2.0",
+  "description": "Guides software design, implementation and review with shared architectural principles and topic-specific patterns.",
   "author": {
     "name": "Yu Inao",
     "email": "84360+japboy@users.noreply.github.com",
@@ -14,7 +14,10 @@
     "architecture",
     "patterns",
     "monorepo",
-    "analytics"
+    "analytics",
+    "frontend",
+    "testing",
+    "xstate"
   ],
   "displayName": "Software Architecture"
 }

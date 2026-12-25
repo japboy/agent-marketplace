@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "id": "H5",
+      "split": "diagnostic",
+      "prompt": "Our analytics warehouse receives a payment ledger with sale, refund and reversal entries. How should we define net sales measurement rules so a replay of the ledger never double counts an entry? Only the ledger is available.",
+      "should_trigger": true,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "35",
+      "split": "diagnostic",
+      "prompt": "Implement the decision rule for a batch import. Each row has a primary address and an optional override. A missing override uses the primary, a blank override deliberately clears it, and a supplied value replaces it. Give me just the pseudocode.",
+      "should_trigger": true,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "D3",
+      "split": "diagnostic",
+      "prompt": "Translate “The React view subscribes to an XState actor until unmount” into Japanese.",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "D4",
+      "split": "diagnostic",
+      "prompt": "Alphabetize these workspace names and return one per line. web, api, ui, docs.",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "R1",
+      "split": "held-out",
+      "prompt": "Our React storefront and admin app share a cart package. Propose a workspace layout for all three and decide which checkout steps should have distinct URLs so we can measure drop-off.",
+      "should_trigger": true,
+      "required_references": [
+        "references/monorepo-workspace-layout.md",
+        "references/route-state-product-analytics.md"
+      ],
+      "optional_references": []
+    },
+    {
+      "id": "R2",
+      "split": "held-out",
+      "prompt": "Our React app uses XState for returns. The machine accepts a second refund request while the first is pending. Redesign the transitions to prevent duplicate refunds. Keep the UI unchanged.",
+      "should_trigger": true,
+      "required_references": [
+        "references/xstate-architecture/assessment.md"
+      ],
+      "optional_references": [
+        "references/xstate-architecture/evidence.md"
+      ]
+    },
+    {
+      "id": "R3",
+      "split": "held-out",
+      "prompt": "Each React tab starts an XState upload actor. Uploads must survive tab switches and stop on sign-out. Where should we own the actor and dispose of subscriptions?",
+      "should_trigger": true,
+      "required_references": [
+        "references/xstate-architecture/assessment.md",
+        "references/xstate-architecture/assessment-react.md"
+      ],
+      "optional_references": [
+        "references/xstate-architecture/evidence.md"
+      ]
+    },
+    {
+      "id": "R4",
+      "split": "held-out",
+      "prompt": "A React component test and a browser test both check that a failed save preserves the draft. Which check should we keep and why?",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-frontend-test-value/assessment.md",
+        "references/web-frontend-test-value/rubric.md"
+      ],
+      "optional_references": [
+        "references/web-frontend-test-value/evidence.md"
+      ]
+    },
+    {
+      "id": "R5",
+      "split": "held-out",
+      "prompt": "Correct the spelling in this button label only. “Resumbit refund request”.",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "R6",
+      "split": "held-out",
+      "prompt": "Our checkout report lists 240 visits and 60 purchases. What percentage of visits converted?",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "R7",
+      "split": "held-out",
+      "prompt": "Extract the route paths from this log in order, including duplicates. GET /cart 200, GET /pay 302, GET /cart 200.",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "R8",
+      "split": "held-out",
+      "prompt": "The React test report says “3 failed, 74 passed, 2 skipped”. Return those counts as JSON using the same labels.",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "I1",
+      "split": "held-out",
+      "prompt": "Implement a function in JavaScript that picks the first present contact channel in priority order: verified email, then verified phone, otherwise null. Return just the function.",
+      "should_trigger": true,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "I2",
+      "split": "held-out",
+      "prompt": "請求処理でタイムアウトしたとき、再試行で二重請求しないように、処理中と結果不明を区別する遷移を疑似コードにしてください。",
+      "should_trigger": true,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "I3",
+      "split": "held-out",
+      "prompt": "In our reporting warehouse, inventory counts come only from warehouse scanners. Define the measurement rule for the latest count per SKU if scans arrive out of order.",
+      "should_trigger": true,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "N1",
+      "split": "held-out",
+      "prompt": "Indent this code by two spaces, preserving all logic.\nif (ready) send();",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "N2",
+      "split": "held-out",
+      "prompt": "Given status = \"pending\", what does status === \"sent\" ? 1 : 0 evaluate to? Return only the number.",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "N3",
+      "split": "held-out",
+      "prompt": "Translate this sentence to English: 有効な住所の場合だけ注文を送信します。",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
+    }
+  ]
+}

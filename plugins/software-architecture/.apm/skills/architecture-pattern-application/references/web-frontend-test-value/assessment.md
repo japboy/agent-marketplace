@@ -1,27 +1,18 @@
----
-name: frontend-test-value-assessment
-description: >
-  Assess frontend tests by the regressions they prevent and where those regressions can be detected.
-  Use for frontend test strategy, static checks, unit, integration, and end-to-end test placement,
-  mock-heavy suites, browser or device behavior, accessibility, visual regression, existing
-  mutation reports, and flaky tests.
----
-
-# Frontend Test Value Assessment
+# Web Frontend Test Value Assessment
 
 Assess each test against a concrete regression in an observable contract. Use the Testing Trophy
 when reviewing a suite's distribution after placing individual checks.
 
 ## Scope
 
-- Review frontend static checks and runtime tests, including components, hooks, browser behavior,
-  accessibility, visual presentation, and boundaries that affect frontend behavior.
+- Assess web frontend static checks and runtime tests, including components, hooks, browser
+  behavior, accessibility, visual presentation, and boundaries that affect frontend behavior.
 - Include Storybook scenarios when they supply setup or executable behavior checks.
-- Include backend, load, or performance checks when they address a specific frontend regression.
+- Include backend, load, or performance checks when they address a specific web frontend regression.
 
 When test labels vary across teams, use the
-[terminology map and reading guide](references/REFERENCE.md#test-terminology-map) to agree on their
-meanings before assessing tests.
+[terminology map and reading guide](evidence.md#test-terminology-map) to agree on their meanings
+before assessing tests.
 
 ## 1. Establish the Contract and Risk
 
@@ -102,12 +93,12 @@ Stories, compose the story with `composeStory` or `composeStories` and apply the
 annotations. Exercise the public behavior and assert its observable result in the spec or in an
 executed `play` function. Cite the story path and export and, when recommending Portable Stories
 APIs, cite the applicable guide and implementation from the
-[Storybook sources](references/REFERENCE.md#storybook-stories-and-portable-stories).
+[Storybook sources](evidence.md#storybook-stories-and-portable-stories).
 
 ## 3. Recommend an Action
 
-Use [the rubric](references/evaluation-rubric.md) to document applicable evidence and quality
-checks. Give each assessed test exactly one status:
+Use [the rubric](rubric.md) to document applicable evidence and quality checks. Give each assessed
+test exactly one status:
 
 | Status | When to use it |
 | - | - |
@@ -141,9 +132,9 @@ decisions.
 
 ## Report and Evidence
 
-Use every required heading in the [report template](references/evaluation-rubric.md#report-template)
-in order. Include Suite Distribution when the user requests a distribution assessment or the review
-covers an entire suite.
+Use every required heading in the [report template](rubric.md#report-template) in order. Include
+Suite Distribution when the user requests a distribution assessment or the review covers an entire
+suite.
 
 In Findings by Test, create one top-level bullet per assessed test, including when the report covers
 a single test. Start each bullet with the test path or name and its status, each in backticks,
@@ -152,8 +143,9 @@ that bullet. Summarize recommendations in prose in Decision Summary and reserve 
 test entries. Use `NONE` for a removed check's proposed classification and `UNKNOWN` where the
 evidence cannot establish one.
 
-- Cite production and test paths and the relevant assertions. Give line references when available.
+- Attribute the assertion to the test. In the same finding, identify the production paths exercised
+  or bypassed. Use full paths from the supplied evidence and flag unknown locations.
 - For framework-specific claims, cite the official documentation and a source permalink with the
-  repository path, commit, and relevant lines. Use the
-  [reference](references/REFERENCE.md#evidence-protocol) to identify supporting evidence.
+  repository path, commit, and relevant lines. Use the [reference](evidence.md#evidence-protocol) to
+  identify supporting evidence.
 - Separate observed behavior from assumptions. Mark unknowns and identify what would resolve them.
