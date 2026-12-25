@@ -9,3 +9,12 @@ repository: https://github.com/japboy/agent-marketplace
 targets:
   - claude
   - codex
+
+x-agent-marketplace-native-interface:
+  displayName: Workflow Tooling
+  shortDescription: Agent workflow utilities
+  longDescription: Maintain repository-shared memory, author portable Agent Skills, and prepare conversation handoffs.
+  defaultPrompt:
+    - Set up shared repository memory for this project.
+    - Create or improve an Agent Skill.
+    - Prepare a handoff summary for the next agent.

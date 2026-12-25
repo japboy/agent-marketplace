@@ -18,8 +18,7 @@ marketplace definitions.
 ├── plugins/
 │   ├── ARCHITECTURE.md
 │   └── <plugin>/
-│       ├── apm.yml                     # Package metadata and version
-│       ├── interface.json              # Native presentation details
+│       ├── apm.yml                     # Plugin metadata and native interface
 │       ├── .apm/skills/<skill>/...     # Skill source
 │       ├── .codex-plugin/plugin.json   # Generated Codex manifest
 │       └── .claude-plugin/plugin.json  # Generated Claude Code manifest
@@ -48,7 +47,7 @@ marketplace definitions.
 ```text
 plugins/<plugin>/apm.yml + .apm/skills/ ── APM install ── consumer project
             │
-            └─ package metadata + interface.json + root apm.yml ── native Plugin manifests
+            └─ Plugin metadata + root apm.yml ── native Plugin manifests
 root apm.yml ── APM pack ── Claude Code and Codex marketplace catalogs
 ```
 
@@ -86,8 +85,8 @@ manual / CI ── all Skill roots ┘
 - Every Skill has one source directory at `plugins/<plugin>/.apm/skills/<skill>/` containing
   `SKILL.md`, scripts, references, assets, and evaluation fixtures as needed.
 - Each Plugin's `apm.yml` owns its identity, version, description, author, repository, and targets.
-  Its `interface.json` supplies the display name, short and long descriptions, and suggested
-  prompts.
+  Its `x-agent-marketplace-native-interface` block supplies the display name, short and long
+  descriptions, and suggested prompts.
 - Root `apm.yml` is the source of truth for marketplace identity, publisher, ordering, source paths,
   categories, and tags. Catalog JSON files are committed outputs of the pinned APM generator.
 - Catalogs are thin routing and classification layers. They expose the same ordered Plugin set and
@@ -211,11 +210,16 @@ Root `apm.yml` declares a marketplace with local sources under `plugins/`. The
 when the marketplace or another Plugin changes. Consumers select the Plugin by its repository path.
 Consumer dependency declarations, lockfiles, and installed Skills belong in the consuming project.
 
+`x-agent-marketplace-native-interface` is a top-level extension in each Plugin's `apm.yml`. APM
+preserves this data under `extensions` in the dependency's `apm.lock.yaml` entry without
+interpreting or validating the values. The repository's generator reads the extension from the
+Plugin manifest to supply the native presentation details.
+
 `mise run marketplace-build` generates the native Plugin manifests and both catalogs. The generator
 in `apps/marketplace.py` runs `apm pack --offline` for each Plugin in a temporary directory
 containing only its `apm.yml`. This keeps existing generated manifests out of the inputs. It then
 sets the Skill path, derives the homepage from the repository and Plugin path, uses the catalog tags
-as keywords, and fills in product-specific fields from `interface.json` and the catalog category. At
+as keywords, and fills in product-specific fields from the extension and the catalog category. At
 the repository root, `apm pack --offline --check-versions` validates versions and renders the Claude
 Code and Codex catalogs. Commit these outputs so native clients can discover the Plugins without
 running a build. `mise run marketplace-check` checks the generated JSON for drift without rewriting
@@ -248,6 +252,7 @@ Plugin and APM in one project risks duplicate discovery.
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Claude Code Plugins reference](https://code.claude.com/docs/en/plugins-reference)
 - [GitHub repository licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+- [APM manifest extension keys](https://github.com/microsoft/apm/blob/v1.0.1/docs/src/content/docs/reference/manifest-schema.md#312-extension-keys)
 - [APM marketplace authoring](https://microsoft.github.io/apm/reference/manifest-schema/#7-marketplace-authoring-block)
 - [APM pack and read-only drift checks](https://microsoft.github.io/apm/reference/cli/pack/)
 - [APM marketplace package layouts and versioning](https://github.com/microsoft/apm/blob/v1.0.1/docs/src/content/docs/producer/publish-to-a-marketplace.mdx)

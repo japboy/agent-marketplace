@@ -28,7 +28,6 @@ user.
 ```text
 plugins/<plugin>/
 ├── apm.yml
-├── interface.json
 ├── .codex-plugin/plugin.json       # Generated
 ├── .claude-plugin/plugin.json      # Generated
 └── .apm/skills/
@@ -38,7 +37,8 @@ plugins/<plugin>/
 ```
 
 - The Plugin's `apm.yml` owns shared release metadata, including its version.
-- `interface.json` supplies presentation metadata such as the display name and suggested prompts.
+- The `x-agent-marketplace-native-interface` block in that file supplies presentation metadata such
+  as the display name and suggested prompts.
 - Both generated Plugin manifests point to the same physical `.apm/skills/` directory.
 - Root `apm.yml` declares the ordered Plugin list for both generated marketplace catalogs.
 - Each Skill directory is complete and uses relative references within its own root. Optional
@@ -55,7 +55,8 @@ A Plugin release is ready only when all of these states are true:
 1. `Owned`: every Skill name is unique across the collection.
 2. `SelfContained`: no file in a Plugin is a symlink and no runtime file path escapes the Plugin
    root.
-3. `Described`: both generated manifests match the Plugin's `apm.yml` and `interface.json`.
+3. `Described`: both generated manifests match the Plugin's `apm.yml` and the corresponding
+   marketplace entry.
 4. `Cataloged`: both marketplaces expose the same ordered Plugin set and resolve each entry to its
    directory under `plugins/`.
 5. `RightsStateKnown`: every distribution artifact agrees with the repository-wide licensing state.
@@ -71,8 +72,8 @@ For every collection change:
 
 1. Confirm each Skill appears under exactly one owning Plugin listed in `Classification`.
 2. Confirm every Plugin matches `Canonical Plugin layout` and contains only physical files.
-3. Update the Plugin's `apm.yml` and `interface.json` as needed. For catalog changes, edit root
-   `apm.yml`. Each local source points to `./plugins/<plugin>`.
+3. Update the Plugin's `apm.yml` as needed, including its native interface extension. For catalog
+   changes, edit root `apm.yml`. Each local source points to `./plugins/<plugin>`.
 4. Run `mise run marketplace-build` and `mise run format`. Commit the generated Plugin manifests and
    marketplace catalogs with their inputs.
 5. Confirm every Plugin, manifest, catalog, and bundled Skill agrees with the licensing state in the

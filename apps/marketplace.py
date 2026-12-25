@@ -14,7 +14,8 @@ def manifests(entry):
     root = Path(entry["source"])
     if root.parent != Path("plugins") or root.name != entry["name"] or root.name == "..":
         raise ValueError(f"Expected ./plugins/<name> for {entry['name']}")
-    interface = json.loads((root / "interface.json").read_text())
+    manifest = yaml.safe_load((root / "apm.yml").read_text())
+    interface = manifest["x-agent-marketplace-native-interface"]
     # Pack only the producer manifest in a clean directory. Existing native
     # manifests must never become inputs, even when checking committed files.
     with tempfile.TemporaryDirectory() as directory:

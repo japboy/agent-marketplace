@@ -62,9 +62,10 @@ analytics and monorepo workspace layout. Install `software-architecture` and use
 Edit the inputs for your change:
 
 - Root `apm.yml` lists Plugins in display order and defines marketplace metadata.
-- `plugins/<plugin>/apm.yml` defines the Plugin version and shared metadata.
+- `plugins/<plugin>/apm.yml` defines the Plugin version and shared metadata. Edit its
+  `x-agent-marketplace-native-interface` block to change the display name, descriptions, or
+  suggested prompts for native Plugins.
 - `plugins/<plugin>/.apm/skills/<skill>/` contains the Skill and all its resources.
-- `plugins/<plugin>/interface.json` supplies presentation details for native Plugins.
 
 Regenerate both products' Plugin manifests and catalogs, then check the result:
 

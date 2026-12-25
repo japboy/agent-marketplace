@@ -1,9 +1,0 @@
-{
-  "displayName": "Software Architecture",
-  "shortDescription": "Architecture pattern application",
-  "longDescription": "Apply documented patterns to monorepo workspace layout and route-state product analytics, with explicit applicability and evidence.",
-  "defaultPrompt": [
-    "Design this monorepo workspace layout.",
-    "Evaluate this route-state analytics architecture."
-  ]
-}

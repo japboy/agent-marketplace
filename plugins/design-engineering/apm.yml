@@ -9,3 +9,10 @@ repository: https://github.com/japboy/agent-marketplace
 targets:
   - claude
   - codex
+
+x-agent-marketplace-native-interface:
+  displayName: Design Engineering
+  shortDescription: Design system reconstruction
+  longDescription: Reconstruct evidence-based design systems from existing implementation, design, and documentation sources.
+  defaultPrompt:
+    - Reconstruct a design system from this implementation and its design sources.

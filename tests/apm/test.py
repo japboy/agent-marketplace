@@ -101,12 +101,15 @@ def main() -> None:
         assert {name for name, _ in declared} == roots, "Marketplace and plugin roots differ"
         expected: dict[str, bytes] = {}
         packages = []
+        interface_key = "x-agent-marketplace-native-interface"
+        interfaces = {}
         for name, source in declared:
             package = (publisher / source).resolve()
             assert package.parent == publisher / "plugins" and package.name == name, source
             packages.append(os.path.relpath(package, consumer))
             manifest = yaml.safe_load((package / "apm.yml").read_text())
             assert manifest["name"] == name, source
+            interfaces[name] = manifest[interface_key]
             skills = package / ".apm/skills"
             for product in ("claude", "codex"):
                 native = json.loads((package / f".{product}-plugin/plugin.json").read_text())
@@ -161,6 +164,11 @@ def main() -> None:
         verify_skills(consumer, expected)
         lock = consumer / "apm.lock.yaml"
         locked = lock.read_bytes()
+        locked_interfaces = {
+            dep["name"]: dep["extensions"][interface_key]
+            for dep in yaml.safe_load(locked)["dependencies"]
+        }
+        assert locked_interfaces == interfaces, "Native interface metadata changed in the lockfile"
         for target in TARGETS:
             shutil.rmtree(consumer / target)
         shutil.rmtree(consumer / "apm_modules")
