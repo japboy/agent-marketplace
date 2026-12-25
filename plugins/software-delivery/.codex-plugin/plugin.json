@@ -1,0 +1,31 @@
+{
+  "name": "software-delivery",
+  "version": "0.2.1",
+  "description": "Provides atomic Git commits, reviewer-oriented GitHub pull requests, and iterative issue plan refinement workflows.",
+  "author": {
+    "name": "Yu Inao",
+    "email": "84360+japboy@users.noreply.github.com",
+    "url": "https://github.com/japboy"
+  },
+  "repository": "https://github.com/japboy/agent-marketplace",
+  "skills": "./.apm/skills/",
+  "homepage": "https://github.com/japboy/agent-marketplace/tree/main/plugins/software-delivery",
+  "keywords": [
+    "git",
+    "github",
+    "planning"
+  ],
+  "interface": {
+    "displayName": "Software Delivery",
+    "shortDescription": "Git and GitHub workflows",
+    "longDescription": "Refine implementation plans in GitHub issues, create atomic Git commits, and prepare pull requests with rationale and observable verification.",
+    "defaultPrompt": [
+      "Refine the implementation plan in this GitHub issue.",
+      "Create an authorized atomic commit for these changes.",
+      "Create a pull request with change rationale and verification scenarios."
+    ],
+    "developerName": "Yu Inao",
+    "category": "Developer Tools",
+    "capabilities": []
+  }
+}

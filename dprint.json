@@ -26,6 +26,7 @@
   "excludes": [
     "**/.git",
     "**/.venv",
+    ".serena",
     "repos"
   ],
   "plugins": [

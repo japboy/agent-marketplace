@@ -1,0 +1,11 @@
+name: design-engineering
+version: 0.1.0
+description: Reverse-engineers implementations, design files, and documentation into reusable design systems.
+author:
+  name: Yu Inao
+  email: 84360+japboy@users.noreply.github.com
+  url: https://github.com/japboy
+repository: https://github.com/japboy/agent-marketplace
+targets:
+  - claude
+  - codex

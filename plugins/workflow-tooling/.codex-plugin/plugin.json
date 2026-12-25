@@ -1,0 +1,31 @@
+{
+  "name": "workflow-tooling",
+  "version": "0.1.1",
+  "description": "Provides repository-shared memory, Agent Skill authoring, and conversation handoff workflows.",
+  "author": {
+    "name": "Yu Inao",
+    "email": "84360+japboy@users.noreply.github.com",
+    "url": "https://github.com/japboy"
+  },
+  "repository": "https://github.com/japboy/agent-marketplace",
+  "skills": "./.apm/skills/",
+  "homepage": "https://github.com/japboy/agent-marketplace/tree/main/plugins/workflow-tooling",
+  "keywords": [
+    "memory",
+    "agent-skills",
+    "handoff"
+  ],
+  "interface": {
+    "displayName": "Workflow Tooling",
+    "shortDescription": "Agent workflow utilities",
+    "longDescription": "Maintain repository-shared memory, author portable Agent Skills, and prepare conversation handoffs.",
+    "defaultPrompt": [
+      "Set up shared repository memory for this project.",
+      "Create or improve an Agent Skill.",
+      "Prepare a handoff summary for the next agent."
+    ],
+    "developerName": "Yu Inao",
+    "category": "Developer Tools",
+    "capabilities": []
+  }
+}

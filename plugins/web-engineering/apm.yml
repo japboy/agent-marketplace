@@ -1,0 +1,11 @@
+name: web-engineering
+version: 0.2.1
+description: Reviews frontend tests, web standards, and XState architecture.
+author:
+  name: Yu Inao
+  email: 84360+japboy@users.noreply.github.com
+  url: https://github.com/japboy
+repository: https://github.com/japboy/agent-marketplace
+targets:
+  - claude
+  - codex

@@ -8,40 +8,42 @@ marketplace:
   owner:
     name: Yu Inao
     email: 84360+japboy@users.noreply.github.com
+  versioning:
+    strategy: per_package
   outputs:
     claude: {}
     codex: {}
   packages:
     - name: workflow-tooling
-      source: ./.agents/plugins/workflow-tooling
+      source: ./plugins/workflow-tooling
       category: Developer Tools
       tags:
         - memory
         - agent-skills
         - handoff
     - name: software-delivery
-      source: ./.agents/plugins/software-delivery
+      source: ./plugins/software-delivery
       category: Developer Tools
       tags:
         - git
         - github
         - planning
     - name: language-quality
-      source: ./.agents/plugins/language-quality
+      source: ./plugins/language-quality
       category: Communication
       tags:
         - japanese
         - translation
         - terminology
     - name: design-engineering
-      source: ./.agents/plugins/design-engineering
+      source: ./plugins/design-engineering
       category: Creativity
       tags:
         - design-systems
         - reverse-engineering
         - documentation
     - name: web-engineering
-      source: ./.agents/plugins/web-engineering
+      source: ./plugins/web-engineering
       category: Developer Tools
       tags:
         - frontend
@@ -49,7 +51,7 @@ marketplace:
         - web-standards
         - xstate
     - name: software-architecture
-      source: ./.agents/plugins/software-architecture
+      source: ./plugins/software-architecture
       category: Developer Tools
       tags:
         - architecture

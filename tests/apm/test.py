@@ -11,13 +11,13 @@ import shutil
 import subprocess
 import tempfile
 
+import yaml
+
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-DISTRIBUTION_PATHS = (
-    Path("apm.yml"),
-    Path(".agents/plugins"),
-    Path(".claude-plugin/marketplace.json"),
-)
+CLAUDE_CATALOG = Path(".claude-plugin/marketplace.json")
+CODEX_CATALOG = Path(".agents/plugins/marketplace.json")
+DISTRIBUTION_PATHS = (Path("apm.yml"), Path("plugins"), CLAUDE_CATALOG, CODEX_CATALOG)
 TARGETS = (Path(".claude/skills"), Path(".agents/skills"))
 
 
@@ -34,7 +34,9 @@ def snapshot(root: Path, paths: tuple[Path, ...]) -> dict[str, str]:
     return result
 
 
-def run(arguments: list[str], directory: Path, environment: dict[str, str]) -> None:
+def run(
+    arguments: list[str], directory: Path, environment: dict[str, str], expected_exit: int = 0
+) -> None:
     result = subprocess.run(
         arguments,
         cwd=directory,
@@ -45,9 +47,9 @@ def run(arguments: list[str], directory: Path, environment: dict[str, str]) -> N
         timeout=180,
         check=False,
     )
-    if result.returncode:
+    if result.returncode != expected_exit:
         raise AssertionError(
-            f"Command failed ({result.returncode}): {arguments!r}\n{result.stdout}"
+            f"Expected exit {expected_exit}, got {result.returncode}: {arguments!r}\n{result.stdout}"
         )
 
 
@@ -91,15 +93,27 @@ def main() -> None:
         copied = snapshot(publisher, DISTRIBUTION_PATHS)
         assert copied == original, "Publisher fixture differs from repository"
 
-        catalog = json.loads((publisher / ".claude-plugin/marketplace.json").read_text())
+        marketplace = yaml.safe_load((publisher / "apm.yml").read_text())["marketplace"]
+        assert marketplace["versioning"]["strategy"] == "per_package"
+        entries = marketplace["packages"]
+        declared = [(entry["name"], entry["source"]) for entry in entries]
+        roots = {path.name for path in (publisher / "plugins").iterdir() if path.is_dir()}
+        assert {name for name, _ in declared} == roots, "Marketplace and plugin roots differ"
         expected: dict[str, bytes] = {}
         packages = []
-        for entry in catalog["plugins"]:
-            package = (publisher / entry["source"]).resolve()
-            assert package.is_relative_to(publisher), "Plugin source escapes publisher"
-            packages.append(str(package))
-            manifest = json.loads((package / ".claude-plugin/plugin.json").read_text())
-            skills = package / manifest["skills"]
+        for name, source in declared:
+            package = (publisher / source).resolve()
+            assert package.parent == publisher / "plugins" and package.name == name, source
+            packages.append(os.path.relpath(package, consumer))
+            manifest = yaml.safe_load((package / "apm.yml").read_text())
+            assert manifest["name"] == name, source
+            skills = package / ".apm/skills"
+            for product in ("claude", "codex"):
+                native = json.loads((package / f".{product}-plugin/plugin.json").read_text())
+                for field in ("name", "version", "description"):
+                    assert native[field] == manifest[field], f"{name}: {product} {field}"
+                assert (package / native["skills"]).resolve() == skills, f"{name}: {product} skills"
+            assert any(skills.glob("*/SKILL.md")), f"No skills in {name}"
             for skill in sorted(skills.iterdir()):
                 if not skill.is_dir() or not (skill / "SKILL.md").is_file():
                     continue
@@ -121,25 +135,28 @@ def main() -> None:
             "APM_CACHE_DIR": str(workspace / "apm-cache"),
             "CI": "true",
         })
-        run([apm, "pack", "--offline", "--check-clean"], publisher, environment)
-        catalog_path = publisher / ".claude-plugin/marketplace.json"
-        generated = catalog_path.read_bytes()
-        catalog["plugins"][0]["source"] = "./incorrect-source"
-        catalog_path.write_text(json.dumps(catalog))
-        try:
-            drift = subprocess.run(
-                [apm, "pack", "--offline", "--check-clean"],
-                cwd=publisher, env=environment, capture_output=True, text=True,
-                timeout=180, check=False,
-            )
-            assert drift.returncode == 4, (
-                f"Expected catalog drift exit 4, got {drift.returncode}: "
-                f"{drift.stdout}{drift.stderr}"
-            )
-        finally:
+        check = [apm, "pack", "--offline", "--check-versions", "--check-clean"]
+        run(check, publisher, environment)
+        codex_sources = [(name, {"source": "local", "path": path}) for name, path in declared]
+        for relative, sources in ((CLAUDE_CATALOG, declared), (CODEX_CATALOG, codex_sources)):
+            catalog_path = publisher / relative
+            generated = catalog_path.read_bytes()
+            catalog = json.loads(generated)
+            actual = [(plugin["name"], plugin["source"]) for plugin in catalog["plugins"]]
+            assert actual == sources, f"Catalog differs from apm.yml: {relative}"
+            catalog["plugins"].pop()
+            catalog_path.write_text(json.dumps(catalog))
+            run(check, publisher, environment, expected_exit=4)
             catalog_path.write_bytes(generated)
-        # APM 0.30.0 marketplace add writes ~/.apm/marketplaces.json and does
-        # not honor APM_HOME. Use the catalog's local sources for this test.
+
+        manifest_path = publisher / entries[0]["source"] / "apm.yml"
+        original_manifest = manifest_path.read_bytes()
+        invalid = yaml.safe_load(original_manifest)
+        del invalid["version"]
+        manifest_path.write_text(yaml.safe_dump(invalid))
+        run(check, publisher, environment, expected_exit=3)
+        manifest_path.write_bytes(original_manifest)
+
         run([apm, "install", *packages, "--target", "claude,codex"], consumer, environment)
         verify_skills(consumer, expected)
         lock = consumer / "apm.lock.yaml"

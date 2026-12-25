@@ -1,0 +1,8 @@
+{
+  "displayName": "Design Engineering",
+  "shortDescription": "Design system reconstruction",
+  "longDescription": "Reconstruct evidence-based design systems from existing implementation, design, and documentation sources.",
+  "defaultPrompt": [
+    "Reconstruct a design system from this implementation and its design sources."
+  ]
+}

@@ -6,7 +6,7 @@ local agentSkills = new Mapping<String, Step> {
   ["agent-skills"] {
     // A change anywhere in a Skill can affect the instructions that the Skill
     // exposes. The task maps each changed file to its owning Skill root.
-    glob = Regex(#"^\.agents/plugins/[^/]+/skills/[^/]+(?:/.*)?$"#)
+    glob = Regex(#"^plugins/[^/]+/\.apm/skills/[^/]+(?:/.*)?$"#)
     check = new Command {
       argv = List("mise", "run", "skills-check", "--", "{{files}}")
     }

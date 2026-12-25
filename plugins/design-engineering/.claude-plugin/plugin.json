@@ -1,0 +1,19 @@
+{
+  "name": "design-engineering",
+  "version": "0.1.0",
+  "description": "Reverse-engineers implementations, design files, and documentation into reusable design systems.",
+  "author": {
+    "name": "Yu Inao",
+    "email": "84360+japboy@users.noreply.github.com",
+    "url": "https://github.com/japboy"
+  },
+  "repository": "https://github.com/japboy/agent-marketplace",
+  "skills": "./.apm/skills/",
+  "homepage": "https://github.com/japboy/agent-marketplace/tree/main/plugins/design-engineering",
+  "keywords": [
+    "design-systems",
+    "reverse-engineering",
+    "documentation"
+  ],
+  "displayName": "Design Engineering"
+}
