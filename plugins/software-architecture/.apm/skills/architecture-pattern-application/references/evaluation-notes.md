@@ -22,6 +22,32 @@ the edited module. Require a failing invalid submission check before the change 
 afterward. This tests an XState-style configuration with a local adapter, without exercising a
 framework release.
 
+## Web rendering decisions
+
+**Provisional.** Codex CLI 0.177.4 ran the same prompts against `b600e2a` and the candidate using
+`gpt-6.2-sol` at low effort. Each trial used a fresh project with one local skill under
+`.agents/skills`, without its evals. Only WR11 allowed writes and supplied a catalog button. Times
+sum elapsed seconds across trials, including any web lookups. Cached tokens are part of input.
+
+| Trial | Passed | Input | Cached | Output | Seconds |
+| - | - | - | - | - | - |
+| Previous routing | 3/6 | 343,458 | 319,444 | 1,769 | 84.84 |
+| Candidate routing | 6/6 | 331,814 | 304,154 | 1,788 | 87.24 |
+| Previous outputs | 0/3 | 195,013 | 175,783 | 1,908 | 68.72 |
+| Candidate outputs | 2/3 | 214,239 | 186,875 | 2,346 | 76.87 |
+| Revised case 48 | 1/1 | 83,979 | 77,005 | 645 | 28.67 |
+
+Both versions activated on all three WR8 trials and skipped all three WR11 edits. Only the candidate
+included and read the required rendering assessment for WR8.
+
+An independent reviewer graded the final answers for cases 48, 50 and 52. The previous version
+missed the distinction between mounting and hydration, request volume in the cost comparison and a
+Forward navigation check. The candidate passed 50 and 52. Its first answer to 48 omitted how
+hydration uses existing HTML. After clarifying that distinction, a separate rerun passed.
+
+The other web rendering cases and native plugin discovery remain untested in this comparison. The
+small sample and focused rerun cannot establish a general improvement.
+
 ## 2026-12-25 — Routing and evidence follow-up
 
 **Provisional.** The decision tree now requires a web navigation or URL design question for

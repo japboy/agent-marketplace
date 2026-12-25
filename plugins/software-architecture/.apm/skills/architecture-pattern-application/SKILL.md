@@ -5,13 +5,14 @@ description: >
   function, patch or pseudocode that decides which outcome to produce, validates inputs,
   handles edge cases or changes state, even for small code-only requests. Favor declarative,
   self-describing rules, explicit state and predictable behavior in any language. Includes
-  guidance on workspace layout, web navigation analytics, web frontend tests and XState.
+  guidance on web rendering and hydration, workspace layout, web navigation analytics,
+  web frontend tests and XState.
   Skip mechanical edits, translation and tracing existing code without a design decision.
 metadata:
   author: "Yu Inao"
   author_email: "84360+japboy@users.noreply.github.com"
   copyright: "Copyright (c) 2026 Yu Inao."
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Architecture Pattern Application
@@ -63,6 +64,16 @@ in passing does not select a branch.
      [machine evidence guide](references/xstate-architecture/evidence.md).
    - Only for actor ownership or subscription lifetime in React, read
      [React ownership and subscription checks](references/xstate-architecture/assessment-react.md).
+5. **How should a web page deliver content and become interactive?**
+   - For static generation or regeneration, SSR, streaming, CSR, Islands Architecture or hydration
+     boundaries, start with
+     [Web Rendering Architecture](references/web-rendering-architecture/assessment.md).
+   - When deciding what a page may reuse across requests, mutations, history or account changes,
+     read [Rendering Cache Contracts](references/web-rendering-architecture/assessment-cache.md).
+   - For the baseline example and cross-framework comparison, consult
+     [Web Rendering Evidence](references/web-rendering-architecture/evidence.md).
+   - To compare React component boundaries, routing or hosting with the baseline, consult
+     [Next.js, AWS Amplify, OpenNext and Upwind](references/web-rendering-architecture/evidence-react.md).
 
 For each decision outside these branches, use the axioms and project evidence directly. Skip
 reference loading and pattern labels for that decision. Complete the requested work in its usual

@@ -1,6 +1,6 @@
 {
   "name": "software-architecture",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Guides software design, implementation and review with shared architectural principles and topic-specific patterns.",
   "author": {
     "name": "Yu Inao",
@@ -13,6 +13,7 @@
   "keywords": [
     "architecture",
     "patterns",
+    "rendering",
     "monorepo",
     "analytics",
     "frontend",

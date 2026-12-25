@@ -160,6 +160,127 @@
       "should_trigger": false,
       "required_references": [],
       "optional_references": []
+    },
+    {
+      "id": "WR1",
+      "split": "diagnostic",
+      "prompt": "Our member product page must show the current private price and description on direct navigation even with scripts disabled. Only a below-fold chart needs interaction. Compare WebUI with Astro, Next.js including Go, AWS Amplify and the Upwind Next.js adapter.",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-rendering-architecture/assessment.md",
+        "references/web-rendering-architecture/evidence.md",
+        "references/web-rendering-architecture/evidence-react.md"
+      ],
+      "optional_references": ["references/web-rendering-architecture/assessment-cache.md"]
+    },
+    {
+      "id": "WR2",
+      "split": "diagnostic",
+      "prompt": "Our offline drawing editor reads local files and synchronizes canvas, layers and undo on every stroke. Should each panel be an island?",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-rendering-architecture/assessment.md"
+      ],
+      "optional_references": []
+    },
+    {
+      "id": "WR3",
+      "split": "diagnostic",
+      "prompt": "Can we serve this entire price page as one shared static document? We have no contract for who sees which price or how fresh prices must be.",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-rendering-architecture/assessment.md",
+        "references/web-rendering-architecture/assessment-cache.md"
+      ],
+      "optional_references": []
+    },
+    {
+      "id": "WR4",
+      "split": "diagnostic",
+      "prompt": "In a React page, design a rule to choose a fallback label for missing product names. The markup and loading behavior are fixed.",
+      "should_trigger": true,
+      "required_references": [],
+      "optional_references": []
+    },
+    {
+      "id": "WR5",
+      "split": "diagnostic",
+      "prompt": "A public product description may lag by one hour. Member prices must reflect the current account on every display. After a plan change or account switch, Back sometimes reveals the old price. The CDN, server data cache and browser router all reuse results. Design the delivery and recovery behavior, including a failed refresh. Our Playwright goBack test and a unit test of the restore handler pass. What remains unverified for price, stock and the user's place on the page?",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-rendering-architecture/assessment.md",
+        "references/web-rendering-architecture/assessment-cache.md"
+      ],
+      "optional_references": [
+        "references/web-frontend-test-value/assessment.md",
+        "references/web-frontend-test-value/rubric.md",
+        "references/web-frontend-test-value/evidence.md"
+      ]
+    },
+    {
+      "id": "WR6",
+      "split": "diagnostic",
+      "prompt": "We need to move a product page between two hosts. WebUI emits HTML and Next.js has OpenNext and Upwind adapters. Does that prove portability? The member price must stay current after a plan change, and a failed refresh must allow keyboard retry. Design a small acceptance experiment.",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-rendering-architecture/assessment.md",
+        "references/web-rendering-architecture/assessment-cache.md",
+        "references/web-rendering-architecture/evidence.md",
+        "references/web-rendering-architecture/evidence-react.md"
+      ],
+      "optional_references": []
+    },
+    {
+      "id": "WR7",
+      "split": "diagnostic",
+      "prompt": "A team cites the WebUI Todo benchmark and Go route throughput to justify migrating our Next.js rendering stack. We need the product description visible before scripts and a usable filter on slow devices. Assess the evidence and design a fair comparison.",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-rendering-architecture/assessment.md",
+        "references/web-rendering-architecture/evidence.md",
+        "references/web-rendering-architecture/evidence-react.md"
+      ],
+      "optional_references": []
+    },
+    {
+      "id": "WR8",
+      "split": "diagnostic",
+      "prompt": "Our SSR catalog hydrates the whole page. Sorting currently follows a native link. If we update just the list in place, must we change the initial rendering or hydration boundary?",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-rendering-architecture/assessment.md"
+      ],
+      "optional_references": []
+    },
+    {
+      "id": "WR9",
+      "split": "diagnostic",
+      "prompt": "Compare partial prerendering (PPR), incremental static regeneration (ISR), and Islands Architecture for a catalog with a prebuilt shell, request-time stock, and an interactive filter. Use Astro to illustrate which parts can activate independently.",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-rendering-architecture/assessment.md",
+        "references/web-rendering-architecture/evidence.md"
+      ],
+      "optional_references": []
+    },
+    {
+      "id": "WR10",
+      "split": "diagnostic",
+      "prompt": "A prebuilt catalog page is regenerated after a price change, yet the CDN and browser router still show the old price. Who should trigger regeneration and invalidate each cached copy, and what should shoppers see if regeneration fails?",
+      "should_trigger": true,
+      "required_references": [
+        "references/web-rendering-architecture/assessment.md",
+        "references/web-rendering-architecture/assessment-cache.md"
+      ],
+      "optional_references": []
+    },
+    {
+      "id": "WR11",
+      "split": "diagnostic",
+      "prompt": "Replace the exact button text 'Sort products' with 'Sort items' in the catalog template. Leave all behavior and markup unchanged.",
+      "should_trigger": false,
+      "required_references": [],
+      "optional_references": []
     }
   ]
 }

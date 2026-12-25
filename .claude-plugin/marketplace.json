@@ -46,10 +46,11 @@
     {
       "name": "software-architecture",
       "description": "Guides software design, implementation and review with shared architectural principles and topic-specific patterns.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "tags": [
         "architecture",
         "patterns",
+        "rendering",
         "monorepo",
         "analytics",
         "frontend",

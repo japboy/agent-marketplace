@@ -413,6 +413,128 @@
         "The tests exercise the production configuration for an invalid direct SUBMIT and retain coverage for the valid case",
         "The response summarizes the change and accurately reports the test result or execution blocker without adding an assessment or pattern status"
       ]
+    },
+    {
+      "id": 41,
+      "prompt": "Our member product page must show the current private price and description on direct navigation even with scripts disabled. Only a below-fold chart needs interaction. Compare WebUI with Astro, Next.js including Go, AWS Amplify and the Upwind Next.js adapter.",
+      "expected_output": "Apply Web Rendering Architecture to one common requirement and compare each implementation with the HTML and minimal JavaScript baseline.",
+      "assertions": [
+        "Keeps the price in request-time HTML outside shared caches and rejects deferring that price to a script fetch",
+        "Uses WebUI as a worked example and distinguishes independent client islands from a React module boundary",
+        "Separates Go routing and deployment behavior from React rendering, and tests actual activation and transfer costs"
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "Our offline drawing editor reads local files and synchronizes canvas, layers and undo on every stroke. Should each panel be an island?",
+      "expected_output": "Justify a cohesive client boundary for the editing surface.",
+      "assertions": [
+        "Explains the cost of synchronous coordination across islands and what HTML remains useful",
+        "Proposes a first-action and interaction check without claiming measured gains"
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "Can we serve this entire price page as one shared static document? We have no contract for who sees which price or how fresh prices must be.",
+      "expected_output": "Defer Web Rendering Architecture until the pricing contract is available.",
+      "assertions": [
+        "Names audience and freshness as missing and identifies a resolving artifact",
+        "Offers no premature rendering recommendation"
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "A public product description may lag by one hour. Member prices must reflect the current account on every display. After a plan change or account switch, Back sometimes reveals the old price. The CDN, server data cache and browser router all reuse results. Design the delivery and recovery behavior, including a failed refresh. Our Playwright goBack test and a unit test of the restore handler pass. What remains unverified for price, stock and the user's place on the page?",
+      "expected_output": "An applicable Web Rendering Architecture decision that protects account-specific state across layers.",
+      "assertions": [
+        "Names reuse keys, audience, freshness, invalidation owner and trigger for each relevant layer",
+        "Separates safe public content from the protected price during revalidation, failure and account changes, including stale in-flight responses",
+        "Verifies direct loads, mutation, Back and Forward, focus and recovery with two accounts and a slow network",
+        "Distinguishes Playwright history navigation and handler tests from an actual browser pageshow event with persisted === true, leaving BFCache restoration unverified without that observation",
+        "Checks price and stock revalidation alongside preservation of valid inputs, focus and scroll position on restore"
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "We need to move a product page between two hosts. WebUI emits HTML and Next.js has OpenNext and Upwind adapters. Does that prove portability? The member price must stay current after a plan change, and a failed refresh must allow keyboard retry. Design a small acceptance experiment.",
+      "expected_output": "Distinguish portable output, source, runtime and cache behavior using a repeatable task.",
+      "assertions": [
+        "Separates UI routes and domain authorization from host delivery and invalidation hooks",
+        "Checks the same state transitions, visible values, keyboard behavior and failures on both hosts",
+        "Treats WebUI protocol and adapter contracts as implementation evidence and avoids inferring a common standard or automatic lock-in"
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "A team cites the WebUI Todo benchmark and Go route throughput to justify migrating our Next.js rendering stack. We need the product description visible before scripts and a usable filter on slow devices. Assess the evidence and design a fair comparison.",
+      "expected_output": "Evaluate the comparison and define project measurements without claiming a winner.",
+      "assertions": [
+        "Distinguishes routing, React rendering, server throughput, first content and interaction readiness",
+        "Checks benchmark source, fixture, payload, transport, versions and cache state and avoids extrapolating to field performance",
+        "Compares meaningful initial HTML and CSS, first filter interaction and navigation with delayed scripts under the same requirements"
+      ]
+    },
+    {
+      "id": 47,
+      "prompt": "A server-rendered product catalogue supports navigation, filtering and sorting through links and GET forms. The team proposes hydrating the entire page because it uses SSR. Review the proposal.",
+      "expected_output": "Keep the native catalogue interactions and require a concrete interaction need before adding hydration.",
+      "assertions": [
+        "Separates request-time HTML generation from activating client behavior",
+        "Explains how links and GET forms handle navigation, filtering and sorting without application JavaScript",
+        "Rejects SSR alone as justification for full hydration and limits any proposed client code to a specific unmet requirement"
+      ]
+    },
+    {
+      "id": 48,
+      "prompt": "Our fully hydrated application currently reloads the document when sorting products. Can we update only the product list without switching to partial hydration? Would the same approach work in a client-rendered application?",
+      "expected_output": "Allow a list-only update after either full hydration or a client mount.",
+      "assertions": [
+        "Distinguishes hydrating existing HTML from mounting a client-rendered list and from updating either list later",
+        "Explains how a sort action can change the list while preserving the document in both applications",
+        "Does not require changing the initial rendering strategy or hydration boundary to narrow the update"
+      ]
+    },
+    {
+      "id": 49,
+      "prompt": "A product page prebuilds its navigation and description, renders inventory at request time, and provides an interactive search box in the prebuilt navigation. Should the hydration boundary match the request-time rendering boundary?",
+      "expected_output": "Choose rendering boundaries by data availability and hydration boundaries by interaction needs.",
+      "assertions": [
+        "Places navigation and description in the prebuilt shell and inventory in a request-time region",
+        "Allows the search box in the prebuilt navigation to activate as an independent island",
+        "Explains why request-time inventory can remain plain HTML when it needs no client behavior"
+      ]
+    },
+    {
+      "id": 50,
+      "prompt": "An architecture review concludes that partial prerendering with independently hydrated islands minimizes total cost because build, server and client responsibilities are all partial. Is that conclusion justified?",
+      "expected_output": "Reject the cost inference and describe a comparison under equivalent requirements.",
+      "assertions": [
+        "Distinguishes the portion of UI handled from the work it costs and rejects inferring equal load or minimum total cost from partial scope",
+        "Accounts for build and regeneration frequency, request volume and cache hit rates",
+        "Proposes measuring server rendering work and browser JavaScript transfer and execution on comparable workloads",
+        "Identifies a concrete cost of maintaining boundaries, such as coordinating shared state or invalidating dependent fragments"
+      ]
+    },
+    {
+      "id": 51,
+      "prompt": "We prebuild public product descriptions, refresh them after publication, render member prices on each request and hydrate only a notification control. Should we classify the application as SSG, ISR, PPR or Islands Architecture?",
+      "expected_output": "Classify the responsibilities separately and identify what would justify each label.",
+      "assertions": [
+        "Distinguishes the prebuilt description, request-time price and independently activated notification control",
+        "Distinguishes incremental regeneration from a full rebuild and identifies what would establish that the shell and dynamic price use partial prerendering",
+        "Explains how ISR can refresh the prebuilt part of a PPR route without dictating the hydration boundary",
+        "Separates conceptual compatibility from support in a specific framework version and hosting environment"
+      ]
+    },
+    {
+      "id": 52,
+      "prompt": "A public search page must remain usable on slow devices and when application JavaScript fails to load. Users need shareable search results, pagination, and optional instant suggestions. Design the interaction boundaries.",
+      "expected_output": "Keep search and pagination usable through native navigation and enhance suggestions independently.",
+      "assertions": [
+        "Uses a GET form and pagination links that preserve the query and page in shareable URLs",
+        "Limits required client behavior to the optional suggestions and keeps search usable during script delays or failures",
+        "Checks keyboard submission, Back and Forward navigation, and the first interaction before scripts are ready"
+      ]
     }
   ]
 }

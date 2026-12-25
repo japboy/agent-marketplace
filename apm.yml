@@ -41,6 +41,7 @@ marketplace:
       tags:
         - architecture
         - patterns
+        - rendering
         - monorepo
         - analytics
         - frontend
