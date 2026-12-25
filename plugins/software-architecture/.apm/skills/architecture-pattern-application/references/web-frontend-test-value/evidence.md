@@ -1,15 +1,15 @@
-# Reference
+# Web Frontend Test Evidence
 
-Use this reference for terminology, placement examples, and evidence. The [skill](../SKILL.md)
-contains the review workflow.
+Use the [assessment workflow](assessment.md) to decide where a test belongs. Consult this guide for
+terminology, placement examples, and supporting sources.
 
 ## Test Terminology Map
 
-![Frontend test terminology map linking concrete test examples to scope, size, names, and techniques](../assets/test-term-map.svg)
+![Web frontend test terminology map linking concrete test examples to scope, size, names, and techniques](../../assets/test-term-map.svg)
 
 Use this map to agree on what test labels mean in the review. Read across from a concrete test
 example. Aligned bands show plausible uses, and hatching marks where a different setup or source can
-change the classification. Follow the skill and rubric for recommendations.
+change the classification. Follow the workflow and rubric for recommendations.
 
 - **Scope** describes what the assertions validate. State which parts are under test, which
   dependencies are real or substituted, and where an end-to-end path starts and ends.

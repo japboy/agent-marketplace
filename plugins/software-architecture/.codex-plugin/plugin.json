@@ -1,7 +1,7 @@
 {
   "name": "software-architecture",
-  "version": "0.1.1",
-  "description": "Applies documented architecture patterns to workspace topology and route-state product analytics.",
+  "version": "0.2.0",
+  "description": "Guides software design, implementation and review with shared architectural principles and topic-specific patterns.",
   "author": {
     "name": "Yu Inao",
     "email": "84360+japboy@users.noreply.github.com",
@@ -14,15 +14,19 @@
     "architecture",
     "patterns",
     "monorepo",
-    "analytics"
+    "analytics",
+    "frontend",
+    "testing",
+    "xstate"
   ],
   "interface": {
     "displayName": "Software Architecture",
-    "shortDescription": "Architecture pattern application",
-    "longDescription": "Apply documented patterns to monorepo workspace layout and route-state product analytics, with explicit applicability and evidence.",
+    "shortDescription": "Software design principles and patterns",
+    "longDescription": "Apply architectural principles to software design and implementation decisions. Consult patterns for monorepo layout, route-state analytics, web frontend tests and XState when relevant.",
     "defaultPrompt": [
-      "Design this monorepo workspace layout.",
-      "Evaluate this route-state analytics architecture."
+      "Review how this design represents state and handles failure.",
+      "Assess the value of these web frontend tests.",
+      "Assess the architecture of this XState machine."
     ],
     "developerName": "Yu Inao",
     "category": "Developer Tools",

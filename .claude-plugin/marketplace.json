@@ -44,39 +44,17 @@
       "source": "./plugins/language-quality"
     },
     {
-      "name": "design-engineering",
-      "description": "Reverse-engineers implementations, design files, and documentation into reusable design systems.",
-      "version": "0.1.0",
-      "tags": [
-        "design-systems",
-        "reverse-engineering",
-        "documentation"
-      ],
-      "category": "Creativity",
-      "source": "./plugins/design-engineering"
-    },
-    {
-      "name": "web-engineering",
-      "description": "Reviews frontend tests, web standards, and XState architecture.",
-      "version": "0.2.1",
-      "tags": [
-        "frontend",
-        "testing",
-        "web-standards",
-        "xstate"
-      ],
-      "category": "Developer Tools",
-      "source": "./plugins/web-engineering"
-    },
-    {
       "name": "software-architecture",
-      "description": "Applies documented architecture patterns to workspace topology and route-state product analytics.",
-      "version": "0.1.1",
+      "description": "Guides software design, implementation and review with shared architectural principles and topic-specific patterns.",
+      "version": "0.2.0",
       "tags": [
         "architecture",
         "patterns",
         "monorepo",
-        "analytics"
+        "analytics",
+        "frontend",
+        "testing",
+        "xstate"
       ],
       "category": "Developer Tools",
       "source": "./plugins/software-architecture"

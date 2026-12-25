@@ -10,9 +10,7 @@ Plugin is an APM package that you can also install through Claude Code or Codex.
 | `workflow-tooling` | Maintain and extend agent workflows |
 | `software-delivery` | Refine plans and record delivered changes |
 | `language-quality` | Research terms, improve Japanese, and interpret remarks |
-| `design-engineering` | Reconstruct design systems from evidence |
-| `web-engineering` | Review Web implementation, tests, and architecture |
-| `software-architecture` | Apply documented architecture patterns |
+| `software-architecture` | Guide software design and review with shared principles and domain-specific patterns |
 
 ## Installation
 
@@ -49,13 +47,16 @@ claude plugin marketplace add japboy/agent-marketplace
 claude plugin install workflow-tooling@agent-marketplace
 ```
 
-## Architecture pattern migration
+## Migrating from retired Plugins
 
-`architecture-pattern-application` is now owned by `software-architecture`. It replaces
-`web-engineering:web-architecture-pattern-application` and includes both route-state product
-analytics and monorepo workspace layout. Install `software-architecture` and use
-`architecture-pattern-application` with APM or
-`software-architecture:architecture-pattern-application` with a native Plugin.
+If you used `frontend-test-value-assessment` or `xstate-architecture-review`, install
+`software-architecture`. Invoke `architecture-pattern-application` with APM or
+`software-architecture:architecture-pattern-application` with a native Plugin. This Skill selects
+the guidance for web frontend tests, XState architecture, monorepo layouts, or route-state product
+analytics based on your request.
+
+The `web-engineering` and `design-engineering` Plugins have been retired. The marketplace no longer
+includes `web-design-standards-review` or `design-system-reverse-engineering`.
 
 ## Maintaining the marketplace
 

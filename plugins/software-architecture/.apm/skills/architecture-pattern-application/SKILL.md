@@ -1,114 +1,87 @@
 ---
 name: architecture-pattern-application
 description: >
-  Apply documented architecture patterns to design and review decisions. Use for
-  monorepo or workspace directory layout, package placement and topology, or
-  route-state product analytics, URL-state contracts, measurement manifests,
-  and warehouse semantic models. Select only matching catalogue patterns;
-  unrelated architecture and build-tool configuration are outside this skill.
+  Use for software design, implementation, refactoring and review. Apply when writing a
+  function, patch or pseudocode that decides which outcome to produce, validates inputs,
+  handles edge cases or changes state, even for small code-only requests. Favor declarative,
+  self-describing rules, explicit state and predictable behavior in any language. Includes
+  guidance on workspace layout, web navigation analytics, web frontend tests and XState.
+  Skip mechanical edits, translation and tracing existing code without a design decision.
 metadata:
   author: "Yu Inao"
   author_email: "84360+japboy@users.noreply.github.com"
   copyright: "Copyright (c) 2026 Yu Inao."
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Architecture Pattern Application
 
-## Purpose
-
-Use this skill to apply a documented design pattern to a concrete architectural problem. Keep
-pattern-specific assumptions in the selected reference rather than treating them as universal
-architecture rules.
-
-The expected output is an architectural decision, critique, or pattern proposal that selects and
-applies the relevant reference pattern from this catalogue.
-
 ## Architectural Axioms
 
-Apply these axioms consistently:
+Use these questions as default preferences for design choices within the requested work. Weigh them
+against the project's requirements, constraints and evidence. Apply them silently during
+implementation. Explain the tradeoff when it affects the user's decision or a review finding. Avoid
+reciting the checklist or expanding the task into a separate architecture review.
 
-- Declarative
-- Self-describing
-- Deterministic
-- Explicit state
-- Finite state
-- Self-documenting
-- Exhaustive
-- Predictable
+- **Declarative** — Where does the model express the rule that governs behavior?
+- **Self-describing and self-documenting** — Can a reader infer roles and boundaries from the names
+  and structure?
+- **Deterministic** — Do the same inputs and state lead to the same decision?
+- **Explicit state** — Which facts affect the outcome, and where are they represented?
+- **Finite state** — Which distinct modes matter, and which combinations must be impossible?
+- **Exhaustive** — What happens in every relevant case, including failure and missing input?
+- **Predictable** — Can a consumer anticipate the observable result and verify it?
 
-Prefer designs where important behavior is derived from explicit models instead of scattered
-procedural side effects.
+## Decision Tree for Optional References
 
-## Working Model
+Identify each decision the user requests. Follow the matching branch for each, even when several
+apply to the same artifact. Open only the references whose conditions match. A technology mentioned
+in passing does not select a branch.
 
-Start by identifying the architectural level of the user's question:
+1. **Where should workspace members live?**
+   - For directory structure, package roles, ownership or consistency with workspace metadata, read
+     [Monorepo / Workspace Layout](references/monorepo-workspace-layout.md).
+   - Skip this branch for build tool selection or cache tuning alone.
+2. **What should URLs represent, and how should navigation become product measurements?**
+   - Read [Route-State-Based Product Analytics](references/route-state-product-analytics.md) only
+     when designing product-visible URL states or deriving measurements from web navigation. If the
+     metric depends solely on non-navigation events, use the axioms directly. A warehouse or
+     reporting requirement alone does not select this branch.
+   - Distinguish designing future URL states from adopting an existing route contract. Only the
+     latter requires evidence that current routes represent stable product states.
+3. **Which web frontend regressions should a test catch, and where?**
+   - For coverage, placement, rewriting or retiring a check, start with
+     [Web Frontend Test Value Assessment](references/web-frontend-test-value/assessment.md).
+   - To justify placement or prepare findings, use the
+     [rubric](references/web-frontend-test-value/rubric.md).
+   - For terminology, examples or source verification, consult the
+     [test evidence guide](references/web-frontend-test-value/evidence.md).
+4. **Does an XState model express and enforce the domain rules?**
+   - For states, events, decisions, effects or actor lifetimes, start with
+     [XState Architecture Assessment](references/xstate-architecture/assessment.md).
+   - To verify a modeling recommendation or runtime claim, consult the
+     [machine evidence guide](references/xstate-architecture/evidence.md).
+   - Only for actor ownership or subscription lifetime in React, read
+     [React ownership and subscription checks](references/xstate-architecture/assessment-react.md).
 
-- conceptual model
-- information architecture
-- application state
-- repository or workspace topology
-- runtime boundary
-- data or observability model
-- operational contract
-- governance or review policy
+For each decision outside these branches, use the axioms and project evidence directly. Skip
+reference loading and pattern labels for that decision. Complete the requested work in its usual
+format. If a missing fact could change the outcome, identify it and how to verify it.
 
-Then load only the reference files needed for that level. Do not import one reference pattern's
-assumptions into unrelated architecture decisions.
+## Resolve Each Selected Branch
 
-Match the request to catalogue entries before assessing evidence. If no entry matches, return one
-`not-applicable` result with the reason and stop without generic architecture advice.
+For implementation tasks, verify the changed behavior and relevant edge cases where executable.
+Preserve the requested output format. Report any blocked verification when reporting results. For
+design recommendations and assessments, label each selected pattern with its name and one status,
+even when all are deferred. Assess shared evidence separately for each decision.
 
-For each matched pattern, choose exactly one applicability state:
+- **`defer`** — If missing evidence prevents the requested decision, even when the topic matches,
+  give only the pattern name, status, reason, missing fact and artifact that would resolve it.
+  Continue with independent decisions.
+- **`applicable`** — Follow the selected reference's reporting guidance. Where it leaves the format
+  open, give the decision, rationale, model, risks and a concrete verification step. Keep individual
+  findings and unknowns within that result.
 
-- `applicable`: the project evidence is sufficient to apply this pattern.
-- `defer`: a required project fact is missing. Name the missing fact and the artifact that can
-  resolve it; stop recommendations for this pattern only.
-
-A deferred pattern does not suppress another pattern's supported recommendation. Keep evidence
-scoped to the decision it supports; if a missing fact is also required by another pattern, assess
-that dependency explicitly rather than assuming the other decision is ready.
-
-## Reference Catalog
-
-Match the task against this catalogue before loading references. When a request spans both entries,
-assess each separately and keep their evidence and applicability states distinct.
-
-| Reference | Use when |
-| - | - |
-| [Route-State-Based Product Analytics](references/route-state-product-analytics.md) | The task involves product analytics, tracking, declarative instrumentation, route transition logs, URL-as-state, IA-aligned route design, or DWH semantic modeling from web behavior logs. |
-| [Monorepo / Workspace Layout](references/monorepo-workspace-layout.md) | The task concerns directory layout, workspace member placement, unit versus role versus domain grouping, or filesystem and build metadata consistency across ecosystems. |
-
-## Review Stance
-
-When applying a pattern:
-
-1. Separate project facts, documented tool constraints, examples or conventions, and pattern
-   recommendations. Cite the selected reference and the supporting primary source for tool claims.
-2. Identify which reference pattern is being applied.
-3. Keep each reference pattern's scope explicit.
-4. Avoid applying a pattern merely because it is available.
-5. Surface tradeoffs, missing evidence, and unknowns explicitly.
-6. Prefer declarative, self-describing models over scattered procedural conventions.
-
-## Output Shape
-
-For each matched pattern, return a separate result labeled with its name. With multiple matches,
-retain every result, including when all are deferred; do not collapse them into one overall state.
-
-For each `applicable` result, prefer this structure:
-
-1. **Decision**: the recommended architecture or review outcome
-2. **Why**: the architectural rationale
-3. **Reference**: the catalogue pattern and source links supporting the decision
-4. **Model**: the explicit states, contracts, boundaries, or schemas involved
-5. **Risks**: ambiguity, coupling, refactoring hazards, or semantic drift
-6. **Checklist**: concrete validation questions
-7. **Applicability State**: `applicable`
-
-Keep the answer grounded in the actual project artifacts when reviewing a real codebase.
-
-For each `defer` result, include only the pattern name, applicability state, reason, missing fact,
-and resolving artifact. This restriction applies to that result, not the entire response.
-
-When no catalogue entry matches, return only `not-applicable` and the reason.
+Cite the selected pattern and project evidence. For tool or framework claims, link directly to the
+supporting official documentation or implementation alongside the claim. Distinguish documented
+requirements from examples and design recommendations.
