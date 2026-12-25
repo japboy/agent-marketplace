@@ -1,5 +1,5 @@
 ---
-name: architecture-pattern-application
+name: design-decision-making
 description: >
   Use for software design, implementation, refactoring and review. Apply when writing a
   function, patch or pseudocode that decides which outcome to produce, validates inputs,
@@ -12,10 +12,10 @@ metadata:
   author: "Yu Inao"
   author_email: "84360+japboy@users.noreply.github.com"
   copyright: "Copyright (c) 2026 Yu Inao."
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
-# Architecture Pattern Application
+# Design Decision-Making
 
 ## Architectural Axioms
 
