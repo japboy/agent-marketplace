@@ -10,7 +10,7 @@ Individual Skill workflows and runtime requirements remain owned by their `SKILL
 | `workflow-tooling` | Maintain and extend agent workflows | `agent-memory`, `agent-skill-authoring`, `handoff-context-summarization` |
 | `software-delivery` | Refine plans and record delivered changes | `git-commit-creation`, `github-pull-request-creation`, `github-issue-plan-refinement` |
 | `language-quality` | Research terms, improve Japanese, and interpret remarks | `japanese-naturalization`, `term-translation-research`, `interpretation` |
-| `software-architecture` | Guide software design and review with shared principles and domain-specific patterns | `architecture-pattern-application` |
+| `software-architecture` | Guide software design and review with shared principles and domain-specific patterns | `design-decision-making` |
 
 Plugin names express install intent in approximately two words. The marketplace already establishes
 the agent context, so Plugin names do not use an `agent-` prefix.

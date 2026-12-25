@@ -46,7 +46,7 @@
     {
       "name": "software-architecture",
       "description": "Guides software design, implementation and review with shared architectural principles and topic-specific patterns.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "tags": [
         "architecture",
         "patterns",

@@ -49,11 +49,13 @@ claude plugin install workflow-tooling@agent-marketplace
 
 ## Migrating from retired Plugins
 
+If you invoke `architecture-pattern-application` by name, replace it with `design-decision-making`.
+
 If you used `frontend-test-value-assessment` or `xstate-architecture-review`, install
-`software-architecture`. Invoke `architecture-pattern-application` with APM or
-`software-architecture:architecture-pattern-application` with a native Plugin. This Skill selects
-the guidance for web rendering, web frontend tests, XState architecture, monorepo layouts, or
-route-state product analytics based on your request.
+`software-architecture`. Invoke `design-decision-making` with APM or
+`software-architecture:design-decision-making` with a native Plugin. This Skill selects the guidance
+for web rendering, web frontend tests, XState architecture, monorepo layouts, or route-state product
+analytics based on your request.
 
 The `web-engineering` and `design-engineering` Plugins have been retired. The marketplace no longer
 includes `web-design-standards-review` or `design-system-reverse-engineering`.
