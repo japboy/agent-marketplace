@@ -4,7 +4,7 @@
   "newLineKind": "lf",
   "json": {
     "associations": [
-      "renovate.json5"
+      "./.github/renovate.json5"
     ]
   },
   "markdown": {
@@ -26,6 +26,7 @@
   "excludes": [
     "**/.git",
     "**/.venv",
+    ".serena",
     "repos"
   ],
   "plugins": [

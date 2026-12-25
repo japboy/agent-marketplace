@@ -8,7 +8,7 @@
       "name": "workflow-tooling",
       "source": {
         "source": "local",
-        "path": "./.agents/plugins/workflow-tooling"
+        "path": "./plugins/workflow-tooling"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -20,7 +20,7 @@
       "name": "software-delivery",
       "source": {
         "source": "local",
-        "path": "./.agents/plugins/software-delivery"
+        "path": "./plugins/software-delivery"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -32,7 +32,7 @@
       "name": "language-quality",
       "source": {
         "source": "local",
-        "path": "./.agents/plugins/language-quality"
+        "path": "./plugins/language-quality"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -44,7 +44,7 @@
       "name": "design-engineering",
       "source": {
         "source": "local",
-        "path": "./.agents/plugins/design-engineering"
+        "path": "./plugins/design-engineering"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -56,7 +56,7 @@
       "name": "web-engineering",
       "source": {
         "source": "local",
-        "path": "./.agents/plugins/web-engineering"
+        "path": "./plugins/web-engineering"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -68,7 +68,7 @@
       "name": "software-architecture",
       "source": {
         "source": "local",
-        "path": "./.agents/plugins/software-architecture"
+        "path": "./plugins/software-architecture"
       },
       "policy": {
         "installation": "AVAILABLE",

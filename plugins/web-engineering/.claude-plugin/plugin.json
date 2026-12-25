@@ -1,0 +1,20 @@
+{
+  "name": "web-engineering",
+  "version": "0.2.1",
+  "description": "Reviews frontend tests, web standards, and XState architecture.",
+  "author": {
+    "name": "Yu Inao",
+    "email": "84360+japboy@users.noreply.github.com",
+    "url": "https://github.com/japboy"
+  },
+  "repository": "https://github.com/japboy/agent-marketplace",
+  "skills": "./.apm/skills/",
+  "homepage": "https://github.com/japboy/agent-marketplace/tree/main/plugins/web-engineering",
+  "keywords": [
+    "frontend",
+    "testing",
+    "web-standards",
+    "xstate"
+  ],
+  "displayName": "Web Engineering"
+}

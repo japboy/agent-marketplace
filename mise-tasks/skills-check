@@ -13,7 +13,7 @@ cleanup() {
 trap cleanup EXIT HUP INT TERM
 
 if [ "$#" -eq 0 ]; then
-  find "$repo_root/.agents/plugins" -path '*/skills/*/SKILL.md' -type f -exec dirname {} \; >"$skill_list"
+  find "$repo_root/plugins" -path '*/.apm/skills/*/SKILL.md' -type f -exec dirname {} \; >"$skill_list"
   empty_message='No Plugin-owned Agent Skills found'
   empty_status=1
 else
@@ -25,13 +25,13 @@ else
     esac
 
     case "$relative_path" in
-      .agents/plugins/*/skills/*/*)
-        plugin_and_rest=${relative_path#.agents/plugins/}
+      plugins/*/.apm/skills/*/*)
+        plugin_and_rest=${relative_path#plugins/}
         plugin=${plugin_and_rest%%/*}
         skills_and_rest=${plugin_and_rest#*/}
-        skill_and_rest=${skills_and_rest#skills/}
+        skill_and_rest=${skills_and_rest#.apm/skills/}
         skill=${skill_and_rest%%/*}
-        skill_root="$repo_root/.agents/plugins/$plugin/skills/$skill"
+        skill_root="$repo_root/plugins/$plugin/.apm/skills/$skill"
 
         # A fully deleted Skill has no remaining root to validate. Partial
         # deletions, including SKILL.md deletion, retain the directory and are

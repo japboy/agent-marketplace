@@ -1,5 +1,5 @@
 [tools]
-apm = "0.33.0"
+apm = "1.0.1"
 dprint = "0.63.0"
 hk = "2.7.0"
 python = "3.15.0"
@@ -23,16 +23,16 @@ description = "Check repository prose policy"
 run = "git ls-files --cached --others --exclude-standard -z -- '*.md' '*.mdown' '*.markdown' '*.markdn' ':(exclude)tests/vale/fixtures/**' | xargs -0 vale --no-global --config=.vale.ini"
 
 [tasks.marketplace-build]
-description = "Generate both marketplace catalogs from apm.yml"
-run = "apm pack --offline"
+description = "Generate native plugin manifests and both catalogs from APM definitions"
+run = "uv run --locked python mise-tasks/marketplace.py"
 
 [tasks.marketplace-check]
-description = "Verify committed marketplace catalogs match apm.yml without writing"
-run = "apm pack --offline --check-clean"
+description = "Check generated manifests, plugin versions, and both catalogs without writing"
+run = "uv run --locked python mise-tasks/marketplace.py --check"
 
 [tasks.apm-test]
-description = "Verify APM catalog installation and frozen replay in isolated projects"
-run = "python tests/apm/test.py"
+description = "Verify direct APM installation and frozen replay in isolated projects"
+run = "uv run --locked python tests/apm/test.py"
 
 [tasks.check]
 description = "Run every read-only repository quality gate"

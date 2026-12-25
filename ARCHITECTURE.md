@@ -1,71 +1,67 @@
 # Agent Marketplace Architecture
 
 This document owns repository-level architecture. Plugin package invariants are owned by
-`.agents/plugins/ARCHITECTURE.md`.
+`plugins/ARCHITECTURE.md`.
 
 ## Purpose
 
-The repository distributes the same physical Agent Skills to Claude Code and Codex. A Plugin
-directory is the package, installation, versioning, and source of truth boundary. Product catalogs
-and manifests describe that boundary but do not duplicate its Skill files. APM provides an
-additional installation route using the same packages. Root `apm.yml` owns the marketplace
-definition.
+Each Plugin under `plugins/` is an APM package. Consumers can install it directly from its
+repository path. Claude Code and Codex users can also install the same Skills through native
+marketplaces. The native catalogs and Plugin manifests are generated from the package and
+marketplace definitions.
 
 ## Project structure
 
 ```text
 .
-├── .agents/
-│   └── plugins/
-│       ├── ARCHITECTURE.md
-│       ├── marketplace.json            # Codex catalog
-│       └── <plugin>/
-│           ├── .codex-plugin/plugin.json
-│           ├── .claude-plugin/plugin.json
-│           └── skills/<skill>/...
-├── .claude-plugin/
-│   └── marketplace.json                # Claude Code catalog
-├── apm.yml                             # APM producer and catalog source of truth
+├── apm.yml                             # Marketplace and ordered Plugin list
+├── plugins/
+│   ├── ARCHITECTURE.md
+│   └── <plugin>/
+│       ├── apm.yml                     # Plugin metadata and native interface
+│       ├── .apm/skills/<skill>/...     # Skill source
+│       ├── .codex-plugin/plugin.json   # Generated Codex manifest
+│       └── .claude-plugin/plugin.json  # Generated Claude Code manifest
+├── .agents/plugins/marketplace.json    # Generated Codex catalog
+├── .claude-plugin/marketplace.json     # Generated Claude Code catalog
 ├── mise-tasks/
 │   ├── hooks-install                   # Repository-local Git hook setup
+│   ├── marketplace.py                  # Shared helper for generation and drift checks
 │   └── skills-check                    # Full or affected Agent Skills validation
 ├── styles/
 │   └── AgentMarketplace/               # Repository-owned Vale rules
 ├── tests/
+│   ├── apm/                            # Installation and frozen replay
 │   └── vale/                           # Vale parser-scope fixtures
-├── .github/workflows/quality.yml       # Separate format, prose, and Skill CI gates
+├── .github/renovate.json5              # Finite dependency-update policy
+├── .github/workflows/quality.yml       # Format, prose, Skill, and distribution checks
 ├── hk.pkl                              # Git hook events and staged-file selection
 ├── .vale.ini                           # Repository-owned prose style entrypoint
 ├── dprint.json                         # Deterministic structured-file formatting
 ├── mise.toml                           # Native mise tools and declarative tasks
-├── renovate.json5                      # Finite dependency-update policy
 └── README.md
 ```
 
 ## Data flow
 
 ```text
-apm.yml ── apm pack ─┬─ .agents/plugins/marketplace.json
-                     └─ .claude-plugin/marketplace.json
-                                  │
-                                  └─ .agents/plugins/<plugin>/
-                                       ├─ .codex-plugin/plugin.json
-                                       ├─ .claude-plugin/plugin.json
-                                       └─ skills/*
+plugins/<plugin>/apm.yml + .apm/skills/ ── APM install ── consumer project
+            │
+            └─ Plugin metadata + root apm.yml ── native Plugin manifests
+root apm.yml ── APM pack ── Claude Code and Codex marketplace catalogs
 ```
 
-APM generates both catalogs from the ordered `marketplace.packages` declarations in `apm.yml`. Both
-catalogs resolve their sources from the repository root and point to the same
-`./.agents/plugins/<plugin>` directories. Installed products copy or cache those self-contained
-directories; no installed Plugin depends on a path outside its own root.
+Both catalogs resolve their sources from the repository root. Each entry points to the same
+`./plugins/<plugin>` directory for both products. Both Plugin manifests reference `./.apm/skills/`,
+so a change to a Skill reaches all installation paths from one source.
 
 ```text
 Repository Markdown/JSON/YAML ── dprint check/fmt ── structural state
 Repository Markdown ───────────── Vale check ─────── prose policy
 Plugin-owned SKILL.md ── skills-ref ───────── Agent Skills format
 Plugin topology ──────── architecture review ─ package ownership contract
-apm.yml ──────────────── apm pack --check-clean ─ generated catalog consistency
-Generated catalog ────── isolated APM install ── Skill deployment and frozen replay
+Distribution inputs ──── marketplace-check ───── generated manifests and catalogs
+APM packages ─────────── isolated APM install ── Skill deployment and frozen replay
 ```
 
 Renovate validates each ordinary dependency update on its own candidate branch:
@@ -86,11 +82,11 @@ manual / CI ── all Skill roots ┘
 
 ## Invariants
 
-- `.agents/plugins/<plugin>/` is the physical SSOT for every distributed Skill.
-- Every Skill has exactly one owning Plugin and retains its own `SKILL.md`, scripts, references,
-  assets, and evaluation fixtures.
-- A Plugin contains both product manifests. Their common identity, version, description, publisher,
-  repository, and keywords remain equivalent.
+- Every Skill has one source directory at `plugins/<plugin>/.apm/skills/<skill>/` containing
+  `SKILL.md`, scripts, references, assets, and evaluation fixtures as needed.
+- Each Plugin's `apm.yml` owns its identity, version, description, author, repository, and targets.
+  Its `x-agent-marketplace-native-interface` block supplies the display name, short and long
+  descriptions, and suggested prompts.
 - Root `apm.yml` is the source of truth for marketplace identity, publisher, ordering, source paths,
   categories, and tags. Catalog JSON files are committed outputs of the pinned APM generator.
 - Catalogs are thin routing and classification layers. They expose the same ordered Plugin set and
@@ -103,9 +99,8 @@ manual / CI ── all Skill roots ┘
   projections. They are ignored by Git and never used for package installation.
 - Licensing state does not define Plugin grouping. The repository, Plugin manifests, catalogs, and
   Skill frontmatter represent one repository-wide state described in `Licensing state`.
-- `mise-tasks/` owns thin, executable adapters around locked repository tools. Substantial
-  automation belongs in `apps/`, reusable language APIs belong in `packages/`, and child Git
-  submodules belong in `repos/`.
+- `mise-tasks/` contains executable file tasks and non-executable helper scripts shared by tasks.
+- Child Git submodules belong in `repos/`.
 - Root `mise.toml` owns pinned development tools, direct single-command tasks, and the declarative
   read-only quality-gate graph. The repository has no Node.js runtime or JavaScript package-manager
   dependency.
@@ -116,9 +111,9 @@ manual / CI ── all Skill roots ┘
   and stashing, so validation never mutates the working tree.
 - Document quality has two explicit owners: dprint owns deterministic Markdown, JSON,
   JSONC-compatible Renovate JSON5, and YAML formatting, while the repository Vale style owns
-  Markdown prose policy without automatic correction. `renovate.json5` deliberately uses the JSONC
-  subset of JSON5 and is explicitly associated with dprint's JSON plugin. The official Agent Skills
-  reference CLI owns Skill format validation.
+  Markdown prose policy without automatic correction. `.github/renovate.json5` deliberately uses the
+  JSONC subset of JSON5 and is explicitly associated with dprint's JSON plugin. The official Agent
+  Skills reference CLI owns Skill format validation.
 - dprint formats Markdown tables with one space around cell text and a short separator to keep
   source lines compact on narrow screens and reduce padding in agent inputs.
 - Vale follows its native repository layout: `.vale.ini` is the root entrypoint, `styles/` is the
@@ -130,7 +125,7 @@ manual / CI ── all Skill roots ┘
   its Aqua backend verifies upstream release checksums. APM uses mise's GitHub backend and its
   upstream release checksum verification. uv resolves `skills-ref` from the root development
   dependency group and lockfile. CI, hooks, and local commands use the same state.
-- Root `renovate.json5` owns dependency discovery and update policy. Its enabled manager list is
+- `.github/renovate.json5` owns dependency discovery and update policy. Its enabled manager list is
   exhaustive for the repository: native managers own GitHub Actions, mise, and PEP 621 declarations;
   custom regex managers own uv's required version, duplicated hk versions, and dprint plugin
   versions with their content digests. The uv requirement uses PyPI's `uv` package name because PEP
@@ -175,9 +170,10 @@ The root `pyproject.toml` owns Python metadata and dependencies, not repository 
 standard `[project.scripts]` table declares installed Python console entry points whose values are
 Python object references; uv therefore requires the project to define a build system before those
 entry points can be installed. This repository does not introduce a Python package and build backend
-solely to wrap `agentskills`. Declarative repository commands instead belong to mise tasks: trivial
-commands and dependency-only aggregates live in `mise.toml`, while non-trivial adapters remain mise
-file tasks.
+solely to wrap `agentskills`. `mise.toml` defines single commands and task dependencies. The
+`marketplace-build` and `marketplace-check` tasks invoke the same non-executable helper,
+`mise-tasks/marketplace.py`, through `uv run --locked python`. Only `marketplace-check` passes
+`--check`.
 
 File tasks are thin executable adapters. They resolve the repository root independently of the
 caller's working directory, use portable POSIX shell where practical, and orchestrate locked tools
@@ -198,10 +194,10 @@ marketplace-check`, and `mise run apm-test` are independent read-only gates. The
 task enumerates every Plugin-owned Skill when called without arguments; hk passes only staged paths
 under Skill roots during pre-commit. Both paths invoke the locked official Agent Skills reference
 CLI. Cross-product directory, ownership, catalog, manifest, and licensing-state rules are
-architecture review contracts owned by `.agents/plugins/ARCHITECTURE.md`; the repository does not
-reimplement product schema validation. APM catalog drift and installation checks are automated.
-Codex and Claude product validators remain release checks documented in
-`.agents/plugins/ARCHITECTURE.md`.
+architecture review contracts owned by `plugins/ARCHITECTURE.md`; the repository does not
+reimplement product schema validation. Native manifest and catalog drift and installation checks are
+automated. Codex and Claude product validators remain release checks documented in
+`plugins/ARCHITECTURE.md`.
 
 The Quality workflow runs on pushes, including Renovate candidate branches before a PR exists. The
 GitHub ruleset for `main` requires the format, prose, Skill, and APM distribution jobs to pass and
@@ -209,43 +205,31 @@ requires PR branches to be up to date with `main` before merge.
 
 ## APM distribution
 
-`apm.yml` is a producer manifest with a `marketplace:` block, not a consumer dependency aggregator.
-Each local package source points to the existing Plugin root. No `.apm/` copy, per-Plugin APM
-manifest, or dependency on this repository itself is required. Consumer manifests and lockfiles
-remain in consuming projects; running `apm install` in this producer is not the authoring workflow.
+Root `apm.yml` declares a marketplace with local sources under `plugins/`. The
+`marketplace.versioning.strategy` setting is `per_package`, so each Plugin keeps its own version
+when the marketplace or another Plugin changes. Consumers select the Plugin by its repository path.
+Consumer dependency declarations, lockfiles, and installed Skills belong in the consuming project.
 
-`mise run marketplace-build` uses the APM version pinned in `mise.toml` to run `apm pack --offline`.
-The official Claude and Codex output profiles own serialization and product defaults. `mise run
-marketplace-check` uses the native `--check-clean` gate to regenerate in memory and detect semantic
-JSON drift without writing. dprint owns the committed formatting. Generation requires no network
-resolution because all catalog sources are local. YAML anchors share the marketplace version and
-description between package-level metadata and the explicit marketplace overrides needed to emit
-them in Claude JSON.
+`x-agent-marketplace-native-interface` is a top-level extension in each Plugin's `apm.yml`. APM
+preserves this data under `extensions` in the dependency's `apm.lock.yaml` entry without
+interpreting or validating the values. The repository's generator reads the extension from the
+Plugin manifest to supply the native presentation details.
 
-The native generator intentionally changes these presentation details from the hand-authored
-catalogs:
+`mise run marketplace-build` generates the native Plugin manifests and both catalogs. The generator
+in `mise-tasks/marketplace.py` runs `apm pack --offline` for each Plugin in a temporary directory
+containing only its `apm.yml`. This keeps existing generated manifests out of the inputs. It then
+sets the Skill path, derives the homepage from the repository and Plugin path, uses the catalog tags
+as keywords, and fills in product-specific fields from the extension and the catalog category. At
+the repository root, `apm pack --offline --check-versions` validates versions and renders the Claude
+Code and Codex catalogs. Commit these outputs so native clients can discover the Plugins without
+running a build. `mise run marketplace-check` checks the generated JSON for drift without rewriting
+the files. dprint checks formatting separately.
 
-- Codex `interface.displayName` equals `agent-marketplace`; the installed marketplace identifier
-  remains `agent-marketplace`. APM does not support an independent display-name override.
-- Claude catalog `$schema` and explicit `strict: true` are omitted. Claude's documented default is
-  `strict: true`, so Plugin manifests retain authority for their component definitions.
-- Plugin ordering, source paths, categories, Claude tags, and Codex `AVAILABLE` / `ON_INSTALL`
-  policies are preserved. Individual Plugin versions remain owned by their manifests.
-
-The APM integration gate copies the producer into a temporary directory and reads its generated
-catalog to install every local package source in a separate consumer. It installs every entry for
-Claude and Codex, compares each Skill's files with the source bytes, and repeats installation with
-`--frozen`. No Skill scripts are executed. The test avoids `marketplace add`, which APM 0.30.0
-writes to the user-level marketplace registry even when `APM_HOME` is set. Named marketplace
-resolution was checked separately during migration. This proves packaging and deployment, not
-successful execution of every Skill or support for other agent runtimes. Skills use bare names in
-the deployed directories, so users should avoid installing the same Skill through both APM and a
-native Plugin in one project.
-
-APM warns that the existing Claude manifest SchemaStore URI is unrecognized, then classifies the
-package by its supported Claude structure. Pack also warns about absent license metadata; this is
-consistent with `LicenseUndecided` and must not be silenced by inventing license terms. Neither
-warning prevents the verified distribution workflow.
+`mise run apm-test` installs local Plugins in an isolated consumer for Claude Code and Codex,
+compares deployed Skill files with their sources, and repeats installation with `--frozen`. This
+checks local delivery and replay. It does not exercise remote repository resolution or execute Skill
+scripts. APM deploys Skills under their bare names. Installing the same Skill through a native
+Plugin and APM in one project risks duplicate discovery.
 
 ## Official references
 
@@ -268,8 +252,7 @@ warning prevents the verified distribution workflow.
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Claude Code Plugins reference](https://code.claude.com/docs/en/plugins-reference)
 - [GitHub repository licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+- [APM manifest extension keys](https://github.com/microsoft/apm/blob/v1.0.1/docs/src/content/docs/reference/manifest-schema.md#312-extension-keys)
 - [APM marketplace authoring](https://microsoft.github.io/apm/reference/manifest-schema/#7-marketplace-authoring-block)
 - [APM pack and read-only drift checks](https://microsoft.github.io/apm/reference/cli/pack/)
-- [APM output profiles](https://github.com/microsoft/apm/blob/v0.30.0/src/apm_cli/marketplace/output_profiles.py)
-- [APM output mapping](https://github.com/microsoft/apm/blob/v0.30.0/src/apm_cli/marketplace/output_mappers.py)
-- [Claude marketplace strict default](https://code.claude.com/docs/en/plugin-marketplaces#strict-mode)
+- [APM marketplace package layouts and versioning](https://github.com/microsoft/apm/blob/v1.0.1/docs/src/content/docs/producer/publish-to-a-marketplace.mdx)

@@ -1,0 +1,19 @@
+name: software-architecture
+version: 0.1.1
+description: Applies documented architecture patterns to workspace topology and route-state product analytics.
+author:
+  name: Yu Inao
+  email: 84360+japboy@users.noreply.github.com
+  url: https://github.com/japboy
+repository: https://github.com/japboy/agent-marketplace
+targets:
+  - claude
+  - codex
+
+x-agent-marketplace-native-interface:
+  displayName: Software Architecture
+  shortDescription: Architecture pattern application
+  longDescription: Apply documented patterns to monorepo workspace layout and route-state product analytics, with explicit applicability and evidence.
+  defaultPrompt:
+    - Design this monorepo workspace layout.
+    - Evaluate this route-state analytics architecture.

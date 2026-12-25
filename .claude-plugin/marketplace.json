@@ -9,46 +9,56 @@
   "plugins": [
     {
       "name": "workflow-tooling",
+      "description": "Provides repository-shared memory, Agent Skill authoring, and conversation handoff workflows.",
+      "version": "0.1.1",
       "tags": [
         "memory",
         "agent-skills",
         "handoff"
       ],
       "category": "Developer Tools",
-      "source": "./.agents/plugins/workflow-tooling"
+      "source": "./plugins/workflow-tooling"
     },
     {
       "name": "software-delivery",
+      "description": "Provides atomic Git commits, reviewer-oriented GitHub pull requests, and iterative issue plan refinement workflows.",
+      "version": "0.2.1",
       "tags": [
         "git",
         "github",
         "planning"
       ],
       "category": "Developer Tools",
-      "source": "./.agents/plugins/software-delivery"
+      "source": "./plugins/software-delivery"
     },
     {
       "name": "language-quality",
+      "description": "Research established terminology, rewrite Japanese naturally, and interpret remarks across languages and roles.",
+      "version": "0.2.2",
       "tags": [
         "japanese",
         "translation",
         "terminology"
       ],
       "category": "Communication",
-      "source": "./.agents/plugins/language-quality"
+      "source": "./plugins/language-quality"
     },
     {
       "name": "design-engineering",
+      "description": "Reverse-engineers implementations, design files, and documentation into reusable design systems.",
+      "version": "0.1.0",
       "tags": [
         "design-systems",
         "reverse-engineering",
         "documentation"
       ],
       "category": "Creativity",
-      "source": "./.agents/plugins/design-engineering"
+      "source": "./plugins/design-engineering"
     },
     {
       "name": "web-engineering",
+      "description": "Reviews frontend tests, web standards, and XState architecture.",
+      "version": "0.2.1",
       "tags": [
         "frontend",
         "testing",
@@ -56,10 +66,12 @@
         "xstate"
       ],
       "category": "Developer Tools",
-      "source": "./.agents/plugins/web-engineering"
+      "source": "./plugins/web-engineering"
     },
     {
       "name": "software-architecture",
+      "description": "Applies documented architecture patterns to workspace topology and route-state product analytics.",
+      "version": "0.1.1",
       "tags": [
         "architecture",
         "patterns",
@@ -67,7 +79,7 @@
         "analytics"
       ],
       "category": "Developer Tools",
-      "source": "./.agents/plugins/software-architecture"
+      "source": "./plugins/software-architecture"
     }
   ]
 }
