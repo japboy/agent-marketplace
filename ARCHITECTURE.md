@@ -26,10 +26,10 @@ marketplace definitions.
 ├── .claude-plugin/marketplace.json     # Generated Claude Code catalog
 ├── mise-tasks/
 │   ├── hooks-install                   # Repository-local Git hook setup
+│   ├── marketplace.py                  # Shared helper for generation and drift checks
 │   └── skills-check                    # Full or affected Agent Skills validation
 ├── styles/
 │   └── AgentMarketplace/               # Repository-owned Vale rules
-├── apps/marketplace.py                 # Native manifest and catalog generation
 ├── tests/
 │   ├── apm/                            # Installation and frozen replay
 │   └── vale/                           # Vale parser-scope fixtures
@@ -99,9 +99,8 @@ manual / CI ── all Skill roots ┘
   projections. They are ignored by Git and never used for package installation.
 - Licensing state does not define Plugin grouping. The repository, Plugin manifests, catalogs, and
   Skill frontmatter represent one repository-wide state described in `Licensing state`.
-- `mise-tasks/` owns thin, executable adapters around locked repository tools. Substantial
-  automation belongs in `apps/`, reusable language APIs belong in `packages/`, and child Git
-  submodules belong in `repos/`.
+- `mise-tasks/` contains executable file tasks and non-executable helper scripts shared by tasks.
+- Child Git submodules belong in `repos/`.
 - Root `mise.toml` owns pinned development tools, direct single-command tasks, and the declarative
   read-only quality-gate graph. The repository has no Node.js runtime or JavaScript package-manager
   dependency.
@@ -171,9 +170,10 @@ The root `pyproject.toml` owns Python metadata and dependencies, not repository 
 standard `[project.scripts]` table declares installed Python console entry points whose values are
 Python object references; uv therefore requires the project to define a build system before those
 entry points can be installed. This repository does not introduce a Python package and build backend
-solely to wrap `agentskills`. Declarative repository commands instead belong to mise tasks: trivial
-commands and dependency-only aggregates live in `mise.toml`, while non-trivial adapters remain mise
-file tasks.
+solely to wrap `agentskills`. `mise.toml` defines single commands and task dependencies. The
+`marketplace-build` and `marketplace-check` tasks invoke the same non-executable helper,
+`mise-tasks/marketplace.py`, through `uv run --locked python`. Only `marketplace-check` passes
+`--check`.
 
 File tasks are thin executable adapters. They resolve the repository root independently of the
 caller's working directory, use portable POSIX shell where practical, and orchestrate locked tools
@@ -216,7 +216,7 @@ interpreting or validating the values. The repository's generator reads the exte
 Plugin manifest to supply the native presentation details.
 
 `mise run marketplace-build` generates the native Plugin manifests and both catalogs. The generator
-in `apps/marketplace.py` runs `apm pack --offline` for each Plugin in a temporary directory
+in `mise-tasks/marketplace.py` runs `apm pack --offline` for each Plugin in a temporary directory
 containing only its `apm.yml`. This keeps existing generated manifests out of the inputs. It then
 sets the Skill path, derives the homepage from the repository and Plugin path, uses the catalog tags
 as keywords, and fills in product-specific fields from the extension and the catalog category. At

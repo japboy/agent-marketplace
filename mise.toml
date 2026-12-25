@@ -24,11 +24,11 @@ run = "git ls-files --cached --others --exclude-standard -z -- '*.md' '*.mdown' 
 
 [tasks.marketplace-build]
 description = "Generate native plugin manifests and both catalogs from APM definitions"
-run = "uv run --locked python apps/marketplace.py"
+run = "uv run --locked python mise-tasks/marketplace.py"
 
 [tasks.marketplace-check]
 description = "Check generated manifests, plugin versions, and both catalogs without writing"
-run = "uv run --locked python apps/marketplace.py --check"
+run = "uv run --locked python mise-tasks/marketplace.py --check"
 
 [tasks.apm-test]
 description = "Verify direct APM installation and frozen replay in isolated projects"
