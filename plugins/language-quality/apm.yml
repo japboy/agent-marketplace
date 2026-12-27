@@ -13,8 +13,8 @@ targets:
 x-agent-marketplace-native-interface:
   displayName: Language Quality
   shortDescription: Terminology research and interpreting
-  longDescription: Research established English and Japanese terminology and interpret participant or agent responses for the listener's next decision.
+  longDescription: Check which terms are established in each language or region. Interpret a participant's or agent's response for the listener's next decision.
   defaultPrompt:
-    - Research the established Japanese translation for this term.
+    - Which translation of this term is best supported for my target audience?
     - Relay the engineer's proposal to Sales so they understand the goal, conditions, and any requested response.
     - Interpret your draft answer for me so I can tell what was verified and what decision you need.

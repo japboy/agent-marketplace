@@ -32,7 +32,7 @@ marketplace:
       source: ./plugins/language-quality
       category: Communication
       tags:
-        - japanese
+        - multilingual
         - translation
         - terminology
     - name: software-architecture
