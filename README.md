@@ -9,7 +9,7 @@ Plugin is an APM package that you can also install through Claude Code or Codex.
 | - | - |
 | `workflow-tooling` | Maintain and extend agent workflows |
 | `software-delivery` | Refine plans and record delivered changes |
-| `language-quality` | Research terms, improve Japanese, and interpret remarks |
+| `language-quality` | Research terms and interpret remarks |
 | `software-architecture` | Guide software design and review with shared principles and domain-specific patterns |
 
 ## Installation

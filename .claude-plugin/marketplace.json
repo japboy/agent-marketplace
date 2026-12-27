@@ -33,8 +33,8 @@
     },
     {
       "name": "language-quality",
-      "description": "Research established terminology, rewrite Japanese naturally, and interpret remarks across languages and roles.",
-      "version": "0.2.2",
+      "description": "Research established terminology and interpret remarks across languages and roles.",
+      "version": "0.3.0",
       "tags": [
         "japanese",
         "translation",
