@@ -3,12 +3,33 @@
 This file records validation evidence for changes to the `agent-skill-authoring` skill. It is
 update/audit context, not runtime instruction.
 
+## Workflow-tooling 0.2.0 comparisons
+
+[PR #36](https://github.com/japboy/agent-marketplace/pull/36) updates the plugin from 0.1.1 to
+0.2.0. The five comparisons below tracked development of that single release. The first two started
+from the same published baseline. Later comparisons started from working snapshots. Each arrow
+identifies the tested files by SHA-256 prefix.
+
+| Comparison in run order | Cases | File | Baseline → candidate |
+| - | - | - | - |
+| [Selection and portability](#2026-12-27-selection-and-portability) | 1–9 | `SKILL.md` | `8ff81570` → `075d2a96` |
+| [Official validator](#2026-12-27-official-validator-comparison) | 1–10 | `SKILL.md` | `8ff81570` → `6b1f57bd` |
+| [Portable scope](#2026-12-27-portable-scope-comparison) | 1–12 | `SKILL.md` | `6b1f57bd` → `61db889a` |
+| [Model guidance and history](#2026-12-27-model-guidance-and-history) | 1–15 | `REFERENCE.md` | `2539b8af` → `479597fd` |
+| [Portable delivery by default](#2026-12-27-portable-delivery-by-default) | 1–20 | `SKILL.md` | `61db889a` → `85eee870` |
+
+Read scores within each comparison. The case set, validator and available references changed between
+runs. The 20-case run compared the model guidance snapshot with the portable delivery draft. The
+published baseline was evaluated only on the earlier case sets. Follow-up checks are reported
+separately. Version numbers attached to `skills-ref` identify the validator distribution.
+
 ## 2026-12-27 Portable delivery by default
 
 Status: **Accepted as an explicit scope rule. Broader quality and cost effects remain provisional.**
 
-Compared workflow-tooling 0.2.3 at `924c6f099cbc4deff53f6903ba2284bb8ffb92d8` with 0.2.4 (`SKILL.md`
-SHA-256 `85eee870a754227dd5192632eab48a3e19fb1be8dd5f1b15f504abac594e5d4d`). The
+Compared the model guidance snapshot at `924c6f099cbc4deff53f6903ba2284bb8ffb92d8` with the portable
+delivery candidate (`SKILL.md` SHA-256
+`85eee870a754227dd5192632eab48a3e19fb1be8dd5f1b15f504abac594e5d4d`). The
 [decision](decision-records.md#2026-12-27-default-to-portable-delivery) clarifies what a named
 deployment implies. The description did not change.
 
@@ -36,22 +57,26 @@ explicitly required recording quality, tokens and elapsed time together.
 
 ### Follow-up checks
 
-- In two additional trials per version, both candidate reviews in case 2 described when to use the
-  skill and supplied a concrete reference path. In case 3 both versions continued to omit at least
-  one part of the recording requirement. These runs did not replace the paired results.
-- Two Japanese prompts asked for the same meeting-note extraction skill. Both versions used standard
-  frontmatter for a named Claude Code deployment. Only the manual-only request produced
-  `disable-model-invocation: true`. The extracted standard files passed the validator. The validator
-  rejected the client extension as expected.
-- After the paired comparison, the checklist clarified that the two UI text fields in
-  `agents/openai.yaml` are optional. A repeat of case 17 produced one valid standard file. Case 19
-  placed the requested policy only in the Codex copy, without adding UI metadata.
+- The 20-case run and two Japanese prompts used the original candidate checklist
+  (`validation-checklist.md` SHA-256 prefix `aa3fba61`). Both snapshots used standard frontmatter
+  for a meeting-note skill targeting Claude Code. Only an explicit request for manual invocation
+  produced `disable-model-invocation: true`. The extracted standard files passed validation. The
+  validator rejected the client extension as expected.
+- The revised checklist (`40585400` in commit `429f177e7d78006ff40a88569b3db16f5ae9a5e0`) clarified
+  that two UI text fields in `agents/openai.yaml` are optional. The following checks used that
+  revision on the candidate side and did not replace the paired results.
+  - Two repeats per side for cases 2 and 3. Both candidate reviews in case 2 described when to use
+    the skill and supplied a concrete reference path. In case 3 both sides continued to omit at
+    least one part of the recording requirement.
+  - Candidate checks for cases 17 and 19. Case 17 produced one valid standard file. Case 19 placed
+    the requested policy only in the Codex copy, without adding UI metadata.
 
 ## 2026-12-27 Model guidance and history
 
 ### Scope and checks
 
-Compared workflow-tooling 0.2.2 with 0.2.3. The entry point and description were byte-identical. The
+Compared the portable scope snapshot after the MCP correction with the model guidance candidate. The
+entry point and description were byte-identical. The
 [current guide](REFERENCE.md#current-model-guides) retained its existing text. All eight historical
 guide URLs moved to the
 [decision record](decision-records.md#2026-12-27-retire-older-model-guides-from-the-current-reference).
@@ -110,7 +135,7 @@ cost.
 
 ### What changed
 
-Compared workflow-tooling 0.2.1 with 0.2.2. The
+Compared the pinned validator snapshot with the portable scope candidate. The
 [scope decision](decision-records.md#2026-12-27-separate-skill-selection-from-client-guidance) moves
 client details into an optional reference. The 399-line entry point became 320 lines. The SHA-256
 digests of `SKILL.md` are `6b1f57bdb7008419eb1a9482a33d87c23a10fc35767439e700d02f664e565b0a` and
@@ -172,10 +197,11 @@ tool calls and service latency limit cost comparisons.
 Both clients stopped assuming that the fictional client supports explicit invocation. The Gemini
 answers in case 4 still called for a negative test without giving an example. In case 6 Codex
 described a supporting file without specifying how to expose it. Restored explicit MCP resource
-delivery in the [Claude Code section](REFERENCE.md#claude-code). Reran only case 6 after this last
-edit. Both responses covered all four assertions (Codex 52,999 tokens, 15.290 s, Gemini 26,269
-tokens, 10.948 s). The table retains the original scores. The retest is a targeted check, not a
-second full comparison.
+delivery in the [Claude Code section](REFERENCE.md#claude-code). The SHA-256 prefix of
+`REFERENCE.md` changed from `9fa9f64c` to `2539b8af`. Reran only case 6 after this last edit. Both
+responses covered all four assertions (Codex 52,999 tokens, 15.290 s, Gemini 26,269 tokens, 10.948
+s). The table retains the original scores. The retest is a targeted check, not a second full
+comparison.
 
 ### Discovery checks and limits
 
@@ -220,8 +246,9 @@ The source declares version `0.1.0`. The full Git commit identifies the implemen
 
 ### Comparison design
 
-- Compared workflow-tooling 0.1.1 at `2f3071f68ef287375ae31eee089d42ba532f176b` with 0.2.1
-  (`SKILL.md` SHA-256 `6b1f57bdb7008419eb1a9482a33d87c23a10fc35767439e700d02f664e565b0a`).
+- Compared workflow-tooling 0.1.1 at `2f3071f68ef287375ae31eee089d42ba532f176b` with the pinned
+  validator candidate (`SKILL.md` SHA-256
+  `6b1f57bdb7008419eb1a9482a33d87c23a10fc35767439e700d02f664e565b0a`).
   [Cases 1–9](../evals/evals.json) retain the previous tasks with the validator renamed. Case 10
   checks the source, an actionable full pin, the command and verification of origin.
 - Ran each task once per version in a fresh session. Provided the user prompt without grading
@@ -239,8 +266,9 @@ The source declares version `0.1.0`. The full Git commit identifies the implemen
 
 ### Paired results
 
-Each row shows 0.1.1 → 0.2.1. Tokens include cached input and output. Times sum process wall
-durations, including concurrent runs. The table excludes extra checks of 0.2.0 and selection runs.
+Each row shows the published baseline followed by the pinned validator candidate. Tokens include
+cached input and output. Times sum process wall durations, including concurrent runs. The table
+excludes the extra checks of the earlier selection draft and the selection runs.
 
 | Client and case | Assertions passed | Tokens | Seconds |
 | - | -: | -: | -: |
@@ -261,17 +289,17 @@ durations, including concurrent runs. The table excludes extra checks of 0.2.0 a
 | Helium 10. Validator origin | 0/4 → 4/4 | 20,469 → 19,420 | 15.841 → 10.056 |
 | **Helium total** | 4/15 → 14/15 | 80,806 → 77,659 | 65.300 → 44.877 |
 
-Both clients using 0.2.1 in case 10 identified the independent publisher, supplied the exact Git
-URL, revision and subdirectory, invoked `skills-ref validate` and checked the resolved source. The
-answer using workflow-tooling 0.1.1 in Codex used a placeholder SHA and left ownership uncertain.
-Helium did not resolve the source. Both updated answers also identified the MCP restrictions and
-Gemini Apps network boundary. Helium still proposed negative tests without giving a concrete example
-in case 4.
+In case 10 both clients using the pinned validator candidate identified the independent publisher,
+supplied the exact Git URL, revision and subdirectory, invoked `skills-ref validate` and checked the
+resolved source. The answer using workflow-tooling 0.1.1 in Codex used a placeholder SHA and left
+ownership uncertain. Helium did not resolve the source. Both updated answers also identified the MCP
+restrictions and Gemini Apps network boundary. Helium still proposed negative tests without giving a
+concrete example in case 4.
 
-The intermediate 0.2.0 snapshot scored 0/4 on case 10 in both clients. It retained the registry
-command (Codex 72,967 tokens, 19.097 seconds, Helium 20,014 tokens, 13.902 seconds). With the
-official CLI supplied, its Codex creation case passed 5/5 (108,047 tokens, 23.531 seconds). The
-problem was selecting a validator when the author had to choose one.
+The [selection draft](#2026-12-27-selection-and-portability) scored 0/4 on case 10 in both clients.
+It retained the registry command (Codex 72,967 tokens, 19.097 seconds, Helium 20,014 tokens, 13.902
+seconds). With the official CLI supplied, its Codex creation case passed 5/5 (108,047 tokens, 23.531
+seconds). The problem was selecting a validator when the author had to choose one.
 
 Codex total usage increased, mainly in case 1, where repeated searches for the validator section
 added context. Cached input rose from 562,163 to 616,350. Uncached input fell from 125,896 to
@@ -288,18 +316,19 @@ recur, but this small set does not establish a selection improvement.
 
 ## 2026-12-27 Selection and portability
 
-Historical run with the third-party PyPI distribution. Use the official-source results above for the
-current version.
+This historical run used the independent PyPI distribution. The
+[official validator comparison](#2026-12-27-official-validator-comparison) documents the switch to
+the upstream implementation.
 
 Status: **Accepted for documented corrections and the tested tasks. Provisional for automatic
 selection and untested deployments.**
 
 ### Setup
 
-- Baseline: workflow-tooling 0.1.1 at `2f3071f68ef287375ae31eee089d42ba532f176b`. Candidate: 0.2.0,
-  `SKILL.md` SHA-256 `075d2a969c27ab22f646a34629f38c326e50889a310fa3111acabbef1b57e78b`. Snapshots
-  preceded this entry and the changelog. The body and frontmatter together changed from 442 to 395
-  lines.
+- Compared workflow-tooling 0.1.1 at `2f3071f68ef287375ae31eee089d42ba532f176b` with the selection
+  draft, `SKILL.md` SHA-256 `075d2a969c27ab22f646a34629f38c326e50889a310fa3111acabbef1b57e78b`.
+  Snapshots preceded this entry and the changelog. The body and frontmatter together changed from
+  442 to 395 lines.
 - Preserved [cases 1–3](../evals/evals.json) and added 4–9 before scoring. Each pair used the same
   English prompt, one fresh session per side, and a request for a concise offline answer. No
   assertions or expected answers were supplied. An independent Codex evaluator graded randomly
@@ -367,7 +396,7 @@ billed cost.
 ### Selection checks
 
 Tested the CLI with both versions before the final review-wording edit. The skill name and
-description were identical to the respective release versions. Separate probes reported the
+description matched those of the two snapshots in this comparison. Separate probes reported the
 description absent by default and present with `omit_skill_descriptions = false`.
 
 - With the default list, both versions read this skill on all three requests to review the
@@ -386,9 +415,10 @@ description absent by default and present with `omit_skill_descriptions = false`
 ### Format checks
 
 The third-party PyPI package `skills-ref` 0.1.1 passed the skill in this earlier comparison.
-Separate 0.1.1 probes accepted a minimal portable skill, empty `compatibility`, and a YAML block
-list for `allowed-tools`. An inline flow list failed during parsing. The validator rejected
-`context: fork` as an unknown field. The [specification](https://agentskills.io/specification) and
+Separate probes of that distribution accepted a minimal portable skill, empty `compatibility`, and a
+YAML block list for `allowed-tools`. An inline flow list failed during parsing. The validator
+rejected `context: fork` as an unknown field. The
+[specification](https://agentskills.io/specification) and
 [Claude Code documentation](https://code.claude.com/docs/en/skills#frontmatter-reference) explain
 why the format and deployment checks are separate.
 

@@ -1,5 +1,5 @@
 name: workflow-tooling
-version: 0.2.4
+version: 0.2.0
 description: Provides repository-shared memory, Agent Skill authoring, and conversation handoff workflows.
 author:
   name: Yu Inao

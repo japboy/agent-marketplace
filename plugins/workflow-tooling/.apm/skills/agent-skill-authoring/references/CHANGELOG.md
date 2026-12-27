@@ -7,58 +7,24 @@ instruction for creating or updating skills.
 Use this file to answer "what changed and when?" Keep evidence, rationale, and rejected alternatives
 in the detailed record files linked from each entry.
 
-## 2026-12-27 Portable delivery by default
+## 2026-12-27 — workflow-tooling 0.2.0
 
-Status: **Accepted for scope.**
+Status: **Accepted for portable authoring and validation. Broader quality, selection and cost
+effects remain provisional.**
 
-- Workflow-tooling 0.2.4 treats a named deployment as a compatibility target. Only an explicit
-  request for a client feature warrants adding extensions. Preserve existing behavior on updates.
-- Added [cases 16–20](../evals/evals.json) and recorded the
-  [comparison and limits](evaluation-notes.md#2026-12-27-portable-delivery-by-default).
-
-## 2026-12-27 Model guidance and history
-
-Status: **Accepted for the organization of references. No performance improvement claimed.**
-
-- Workflow-tooling 0.2.3 keeps the
-  [current guidance and migration checks](REFERENCE.md#current-model-guides) separate from the
-  [rationale and historical sources](decision-records.md#2026-12-27-retire-older-model-guides-from-the-current-reference).
-  Existing evaluation settings and observations remain in the dated records.
-- Added three [evaluation cases](../evals/evals.json). See the
-  [paired results and limitations](evaluation-notes.md#2026-12-27-model-guidance-and-history).
-
-## 2026-12-27 Portable scope
-
-Status: **Accepted for scope and structure. Provisional for broader behavioral claims.**
-
-- Workflow-tooling 0.2.2 describes skill authoring and selection without listing products. The entry
-  point explains when to check the deployment and how to handle an unlisted agent.
-- Moved client details to [optional guidance](REFERENCE.md#optional-client-guidance). Kept the
-  common review and evaluation checks independent of particular clients.
-- Added two [cases](../evals/evals.json) and recorded the
-  [paired results and targeted retest](evaluation-notes.md#2026-12-27-portable-scope-comparison).
-
-## 2026-12-27 Official validator
-
-Status: **Accepted for the official source and tested tasks.**
-
-- Replaced the independently published PyPI distribution with the
-  [pinned upstream validator](decision-records.md#2026-12-27-pin-the-official-reference-validator).
-  Use `skills-ref validate` and verify the resolved Git source.
-- Added a provenance case and repeated the comparison with the same official CLI for all generated
-  skills. See [results and limits](evaluation-notes.md#2026-12-27-official-validator-comparison).
-
-## 2026-12-27
-
-Status: **Accepted for documented corrections and tested tasks. Provisional for automatic selection
-and other deployments.**
-
-- Updated selection guidance for name-only listings and separated portable validation from client
-  checks. Covered ChatGPT, Codex, Claude Code delivery methods, Gemini Apps and Antigravity.
-- Updated model references, added six regression cases and checked two revisions after observing
-  missing validation prompts and vague review advice.
-- [Comparison and limitations](evaluation-notes.md#2026-12-27-selection-and-portability) cover Codex
-  CLI and a text-only Gemini Helium comparison.
+- Default to a [portable skill](decision-records.md#2026-12-27-default-to-portable-delivery) even
+  when the user names a client. Add extensions only for explicitly requested behavior and preserve
+  intentional features during updates.
+- Check discovery, invocation and resource access against the
+  [target deployment](REFERENCE.md#optional-client-guidance). Keep
+  [current model guidance](REFERENCE.md#current-model-guides) separate from
+  [historical sources](decision-records.md#2026-12-27-retire-older-model-guides-from-the-current-reference).
+- Use the
+  [pinned upstream validator](decision-records.md#2026-12-27-pin-the-official-reference-validator)
+  for both project and standalone validation.
+- Expanded the [evaluation suite](../evals/evals.json) from 3 to 20 cases. The
+  [comparison index](evaluation-notes.md#workflow-tooling-020-comparisons) identifies the snapshots,
+  results and limitations for each run.
 
 ## 2026-11-18
 
