@@ -113,5 +113,3 @@ terminology management only when requested.
 Record `R4 Complete` internally once the evidence supports the decision and you have checked scope,
 freshness and conflicts. Record `R4 Unverified` if permitted research leaves a necessary claim
 unresolved. Preserve verified findings alongside any gaps. Keep pending questions open.
-
-For skill evaluation only, use the [test cases](evals/evals.json).
