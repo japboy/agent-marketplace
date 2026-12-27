@@ -39,9 +39,10 @@ participant had. Background material you can read may never have reached the aud
   responsibilities, explanations and decisions in accessible profiles, messages or project records.
   For code, distinguish observable behavior from the rationale documented in issues, changes or
   design notes.
-- **Your own statements.** Check your draft or earlier answer against the original task, relevant
-  messages and work records. Explain why you chose an approach, what you actually verified and which
-  decisions remain open. Identify who can make them. Correct your own ambiguity directly.
+- **Your own answer.** Check your draft against the original request. When explaining an earlier
+  answer, read the relevant messages and available work records first. A quoted sentence may omit
+  what you checked or what remains pending. Correct ambiguity directly. Give the reason for your
+  approach, the scope of what you verified and who still has a decision to make.
 
 Use only relevant, authorized information. Separate what each speaker said, what other sources
 establish and what you infer. Test plausible readings against supporting and conflicting evidence. A
@@ -124,7 +125,8 @@ instance, knowing who prepares a document does not tell you where to send it.
 
 Use natural prose. Check the result from each listener's perspective before sending.
 
-- Can they tell whose idea it was and why? Keep the confirmed reason even in a short correction.
+- Can they tell whose idea it was and why? When correcting your own answer, distinguish what you
+  proposed, what you did and what anyone approved. Keep the confirmed reason even in a short reply.
 - Could the opening or a later consequence turn a preference into a decision? Keep proposals
   tentative from the first mention and explain what would follow if they go ahead.
 - Can they tell which requests apply to them? Include requests to their whole group. Keep individual
