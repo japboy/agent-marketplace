@@ -7,6 +7,15 @@ instruction for creating or updating skills.
 Use this file to answer "what changed and when?" Keep evidence, rationale, and rejected alternatives
 in the detailed record files linked from each entry.
 
+## 2026-12-27 Portable delivery by default
+
+Status: **Accepted for scope.**
+
+- Workflow-tooling 0.2.4 treats a named deployment as a compatibility target. Only an explicit
+  request for a client feature warrants adding extensions. Preserve existing behavior on updates.
+- Added [cases 16–20](../evals/evals.json) and recorded the
+  [comparison and limits](evaluation-notes.md#2026-12-27-portable-delivery-by-default).
+
 ## 2026-12-27 Model guidance and history
 
 Status: **Accepted for the organization of references. No performance improvement claimed.**

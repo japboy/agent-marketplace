@@ -76,17 +76,22 @@ length limits. It accepts Unicode alphanumeric characters. The
 [parser](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref/src/skills_ref/parser.py)
 also accepts lowercase `skill.md` and converts metadata map entries to strings. Check the exact
 `SKILL.md` filename, nonempty `compatibility` when present, original `metadata` string map and
-`allowed-tools` syntax separately. Validate the portable directory before adding client-only fields.
+`allowed-tools` syntax separately. Validate the portable directory separately from client variants.
 Test resource access, selection and output quality in the target client.
 
 ## Optional Client Guidance
+
+Default to a portable skill that follows the Agent Skills specification. A named client or
+deployment target guides compatibility checks only. Add client-specific fields, files, syntax or
+behavior only when the user explicitly requests them. If they request both variants, keep extensions
+in the client variant and test each separately.
 
 Consult only the sections relevant to the requested deployment. These examples cover
 [ChatGPT and Codex](#chatgpt-and-codex), [Claude Code](#claude-code) and
 [Gemini Apps and Google Antigravity](#gemini-apps-and-google-antigravity). For any other client,
 check its current documentation and implementation for discovery, invocation, permissions, resources
 and packaging. Test the delivered skill in the intended environment and record any behavior you
-could not verify. Keep the portable baseline independent of client extensions.
+could not verify.
 
 ### Client Validation Helpers
 
@@ -170,15 +175,15 @@ dependencies:
 The file is an optional OpenAI extension. In Codex, `allow_implicit_invocation` defaults to `true`;
 setting it to `false` blocks implicit matching while preserving explicit `$skill` invocation.
 
-Keep `default_prompt` short and aligned with the intended invocation. Use the generator for initial
-metadata. For an existing file, edit the relevant fields directly to preserve other interface
-values, invocation policy, and tool dependencies. The bundled
+Generate this file only for explicitly requested OpenAI features. Keep `default_prompt` short and
+aligned with the intended invocation. Edit existing files directly to preserve unrelated interface
+values, invocation policy and tool dependencies. The bundled
 [generator writes the whole file](https://github.com/openai/codex/blob/rust-v0.169.1/codex-rs/skills/src/assets/samples/skill-creator/scripts/generate_openai_yaml.py#L169-L191).
 
 #### Bundled Codex Helpers
 
-Invoke [`$skill-creator`](https://learn.chatgpt.com/docs/build-skills#create-a-skill) to use the
-built-in workflow. When invoking a helper directly, the
+For explicitly requested Codex features, use the built-in
+[`$skill-creator`](https://learn.chatgpt.com/docs/build-skills#create-a-skill) or its helpers. The
 [Codex CLI implementation](https://github.com/openai/codex/blob/rust-v0.169.1/codex-rs/skills/src/lib.rs#L58-L85)
 places the bundled skill under:
 
@@ -193,7 +198,8 @@ When these paths resolve to regular readable files, useful files are:
 - `scripts/quick_validate.py`
 - `references/openai_yaml.md`
 
-Use the portable creation and validation workflow when these bundled files are unavailable.
+Check helper output for unrequested extensions before delivery. If the helpers are unavailable, use
+the standard authoring workflow and verify any requested extensions separately.
 
 ### Claude Code
 
@@ -263,16 +269,16 @@ Check where the skill comes from and how the user invokes it:
 
 - Check personal `~/.claude/skills/`, project `.claude/skills/`, `<plugin>/skills/` and managed
   locations. Files under `.claude/commands/` can also provide commands.
-- For workflows with side effects, consider disabling automatic invocation. Under
+- For workflows with side effects, check whether automatic invocation is appropriate. Under
   [Claude Code's permission rules](https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill),
   `allowed-tools` pre-approves matching calls for the invoking turn. Other tools remain subject to
   policy. Check `disallowed-tools` separately. Use a space-separated string for the
   [standard format](https://agentskills.io/specification#allowed-tools-field).
 - [Dynamic context injection](https://code.claude.com/docs/en/skills#inject-dynamic-context) runs
   `` !`command` `` and ` ```! ` fenced commands before Claude receives the skill. Keep commands
-  deterministic, use `${CLAUDE_SKILL_DIR}` for bundled files and check whether the session permits
+  deterministic, verify any `${CLAUDE_SKILL_DIR}` references and check whether the session permits
   shell execution.
-- Use `context: fork` for independent tasks that can run without the main conversation history. The
+- Check that a task using `context: fork` can run without the main conversation history. The
   subagent receives the skill as its prompt. It runs in the background by default. Use `background:
   false` when the result is needed in the same turn or the task requires a tool unavailable in the
   background. See the
@@ -576,7 +582,7 @@ For skill updates or audits only, see:
 3. Treating Claude Code plugin examples as if they define the portable standard
 4. Claiming `examples/` is forbidden when the standard allows extra files/directories
 5. Treating style preferences such as imperative voice as hard spec rules
-6. Omitting metadata required for a requested client integration
+6. Omitting metadata required for an explicitly requested client feature
 7. Accepting skill edits without evidence, bounded scope, or a validation gate
 8. Shipping reviewer-only notes, rejected edits, or benchmark details as runtime instructions
    without a clear task-time purpose

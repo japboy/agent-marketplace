@@ -1,7 +1,13 @@
 # Skill Validation Checklist
 
-Start with portable format and shared quality. For substantial changes, apply the update review.
-Check client behavior only for the requested targets. Skip unrelated product sections.
+Start with portable format and shared quality. For substantial changes, apply the update review. Use
+named clients and deployment targets only to select compatibility checks.
+
+- [ ] the default deliverable follows the Agent Skills specification
+- [ ] the user explicitly requested any new client-specific fields, files, syntax or behavior
+- [ ] when both variants are requested, only the client variant includes extensions
+- [ ] reviews identify existing extensions and their portability impact. Preserve them unless the
+      user requests a change.
 
 ## Agent Skills Standard
 
@@ -197,7 +203,7 @@ output format, or product portability.
 - vague or misleading `description`
 - missing referenced files
 - product-specific conventions misrepresented as standard requirements
-- missing integration for a requested client
+- adding an unrequested client extension or omitting an explicitly requested one
 - behavior-changing update accepted without evidence or validation
 - portable workflow depends on a feature unavailable in a target client
 - one vendor's model-specific prompting guidance presented as a portable authoring rule
@@ -236,7 +242,8 @@ and a representative run to check the applicable behavior.
 - [ ] verify required tools, permissions, bundled resources and extensions in that environment
 - [ ] distinguish documented behavior from observations and record any gaps in coverage
 
-Continue only with the sections that match the target.
+Continue only with the sections that match the target. Check extensions only when already present or
+explicitly requested.
 
 ## ChatGPT and Codex
 
@@ -259,9 +266,11 @@ Check the [OpenAI sources](REFERENCE.md#chatgpt-and-codex) for the intended clie
 
 ### `agents/openai.yaml`
 
+Check this file only if present or required for an explicitly requested OpenAI feature.
+
 - [ ] check ChatGPT desktop UI metadata separately from Codex invocation policy and dependencies
-- [ ] `interface.display_name` is user-facing and accurate
-- [ ] `interface.short_description` is concise and accurate
+- [ ] `interface.display_name`, if present, is user-facing and accurate
+- [ ] `interface.short_description`, if present, is concise and accurate
 - [ ] `interface.icon_small`, if present, points to a valid small icon asset
 - [ ] `interface.icon_large`, if present, points to a valid large icon asset
 - [ ] `interface.brand_color`, if present, is an intentional brand color
@@ -295,7 +304,7 @@ Use the [Claude sources](REFERENCE.md#claude-code) for the intended distribution
 
 - [ ] check claude.ai uploads and the Skills API against their accepted fields. Test synced skills
       under the intended account and session settings.
-- [ ] for MCP skills, verify supporting files through MCP resources. Remove dependencies on ignored
+- [ ] for MCP skills, verify supporting files through MCP resources. Report dependencies on ignored
       features such as `allowed-tools`, `model`, `effort`, `context`, hooks and shell injection.
 - [ ] personal, project, plugin, or enterprise location is intentional
 - [ ] parent-directory and nested `.claude/skills` discovery are considered for monorepos
@@ -332,7 +341,7 @@ Use the [Claude sources](REFERENCE.md#claude-code) for the intended distribution
 - [ ] `` !`command` `` or ` ```! ` dynamic context injection is used only when Claude Code-specific
       execution is intended
 - [ ] injected commands are deterministic and least-privilege
-- [ ] `${CLAUDE_SKILL_DIR}` is used when bundled files must be referenced reliably
+- [ ] references using `${CLAUDE_SKILL_DIR}` resolve to the intended bundled files
 - [ ] settings that disable skill shell execution are considered
 - [ ] extra directories such as `examples/` are intentional and documented
 

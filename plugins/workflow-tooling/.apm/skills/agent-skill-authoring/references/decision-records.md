@@ -122,6 +122,19 @@ Rationale:
 - Compressing `SKILL.md` by the same amount that was added applied the skill's own new
   over-constraint rule to itself.
 
+## 2026-12-27: Default to Portable Delivery
+
+A deployment name identifies where to check compatibility. Use the
+[Agent Skills specification](https://agentskills.io/specification) for the default artifact even
+when the user names a single client. This is an authoring policy. The specification defines the
+portable format and leaves delivery choices to authors.
+
+For example, a skill used in Claude Code can have standard frontmatter even when the user requests a
+project-local installation. If the user also requests manual invocation only, the
+[client's invocation controls](REFERENCE.md#claude-code) become relevant. A request for an outcome
+is sufficient. The user does not need to know the configuration key. Preserve intentional behavior
+in existing skills and explain any trade-off before changing it.
+
 ## 2026-12-27: Separate Skill Selection from Client Guidance
 
 The [specification](https://agentskills.io/specification#progressive-disclosure) assigns different

@@ -40,8 +40,13 @@ as portable rules.
 
 ## Choosing the Scope
 
-Start with the standard and shared practices. If no client is specified, deliver a portable skill.
-Ask about the deployment only when it changes what you can deliver.
+By default, create a portable skill that conforms to the Agent Skills specification. Introduce
+client-specific behavior only when explicitly requested. Naming a client tells you where to check
+compatibility. It does not by itself request a client-specific variant.
+
+Apply the same default to updates. Preserve existing behavior unless the user asks to change it. If
+a required behavior has no portable equivalent, explain the limitation before changing it. Ask for
+clarification only when the choice affects the deliverable.
 
 For questions about discovery, invocation, permissions, extensions, resource access, or model
 changes, identify the client, version, delivery method, and relevant capabilities. A model name
@@ -94,7 +99,7 @@ Check the source YAML against the field rules too. This revision checks the uppe
 empty compatibility information. If present, portable `allowed-tools` is a space-separated string.
 The validator also rejects unrecognized fields such as `context`. For a client-specific variant,
 name the client and delivery method for each extension, explain its effect, and test it there.
-Validate the portable copy separately when one is requested.
+Validate any portable copy separately.
 
 ### Standard Progressive Disclosure
 
@@ -263,13 +268,16 @@ directory.
 
 ### Step 4: Create the Baseline Skill
 
-Write the core `SKILL.md` and add only the resources the task needs. Validate a portable baseline
-before adding client-specific fields. If only a product variant was requested, keep one deliverable.
+Start with standard fields in `SKILL.md` and add only resources needed for the task. If the user
+names a client without requesting a specific feature, deliver one portable skill and check its
+compatibility with that client.
 
-### Step 5: Adapt to the Deployment When Needed
+### Step 5: Isolate Explicitly Requested Extensions
 
-Add extensions only for verified deployment needs. Keep client-only fields out of the portable
-skill. When both variants are needed, share the workflow and isolate the differences.
+The user can request a behavior without naming its implementation. For example, a request to disable
+automatic invocation explicitly asks for that behavior. Verify the target supports it before adding
+the necessary fields, files or syntax. Deliver only the requested variant. When both versions are
+requested, share the workflow and keep extensions out of the portable copy.
 
 ### Step 6: Validate and Test
 

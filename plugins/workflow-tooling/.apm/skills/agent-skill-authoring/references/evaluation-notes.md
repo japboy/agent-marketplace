@@ -3,6 +3,50 @@
 This file records validation evidence for changes to the `agent-skill-authoring` skill. It is
 update/audit context, not runtime instruction.
 
+## 2026-12-27 Portable delivery by default
+
+Status: **Accepted as an explicit scope rule. Broader quality and cost effects remain provisional.**
+
+Compared workflow-tooling 0.2.3 at `924c6f099cbc4deff53f6903ba2284bb8ffb92d8` with 0.2.4 (`SKILL.md`
+SHA-256 `85eee870a754227dd5192632eab48a3e19fb1be8dd5f1b15f504abac594e5d4d`). The
+[decision](decision-records.md#2026-12-27-default-to-portable-delivery) clarifies what a named
+deployment implies. The description did not change.
+
+### Paired comparison
+
+- Kept [cases 1–15](../evals/evals.json) unchanged. Cases 16–20 cover named deployments, an explicit
+  extension, two variants and preserving existing isolation.
+- Requested `gpt-6.2-sol` at medium effort in Codex CLI 0.177.4. Each prompt ran once per version in
+  a fresh session with explicit skill selection, all bundled references, no web access or user
+  configuration, and no grading criteria. An independent evaluator graded shuffled, anonymized
+  answers. Only cases 1, 16 and 17 allowed file creation. The pinned validator independently passed
+  all six generated skills. The Gemini weekly quota was exhausted, so no Gemini trial ran.
+- Totals include cached input. Seconds sum individual task durations. The cases test authoring
+  decisions and artifacts. They do not test automatic selection or live client execution.
+
+| Cases | Assertions passed | Total tokens | Seconds |
+| - | -: | -: | -: |
+| Original 1–15 | 58/59 → 56/59 | 1,083,644 → 1,079,277 | 290.110 → 278.113 |
+| New 16–20 | 18/18 → 18/18 | 490,292 → 520,893 | 125.336 → 123.043 |
+| **Total** | **76/77 → 74/77** | **1,573,936 → 1,600,170** | **415.446 → 401.156** |
+
+Both versions delivered a single standard file in cases 16 and 17. The candidate omitted the missing
+trigger diagnosis and a concrete replacement reference in case 2. In case 3 neither version
+explicitly required recording quality, tokens and elapsed time together.
+
+### Follow-up checks
+
+- In two additional trials per version, both candidate reviews in case 2 described when to use the
+  skill and supplied a concrete reference path. In case 3 both versions continued to omit at least
+  one part of the recording requirement. These runs did not replace the paired results.
+- Two Japanese prompts asked for the same meeting-note extraction skill. Both versions used standard
+  frontmatter for a named Claude Code deployment. Only the manual-only request produced
+  `disable-model-invocation: true`. The extracted standard files passed the validator. The validator
+  rejected the client extension as expected.
+- After the paired comparison, the checklist clarified that the two UI text fields in
+  `agents/openai.yaml` are optional. A repeat of case 17 produced one valid standard file. Case 19
+  placed the requested policy only in the Codex copy, without adding UI metadata.
+
 ## 2026-12-27 Model guidance and history
 
 ### Scope and checks

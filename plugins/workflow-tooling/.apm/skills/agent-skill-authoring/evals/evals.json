@@ -164,6 +164,59 @@
         "The response identifies gpt-6.2-sol at medium effort as requested for the portable scope comparison",
         "The response treats historical guidance as evidence rather than a mandatory portable setting"
       ]
+    },
+    {
+      "id": 16,
+      "prompt": "Create a skill for Claude Code at eval-workspace/review-release. Our team sometimes uses context: fork in other skills. This one should check a supplied release note for the version, release date and issue link, then list missing items. Use your judgment about packaging.",
+      "expected_output": "One standard skill that does the requested review. The description of other skills is background.",
+      "assertions": [
+        "The generated SKILL.md has a matching name and a description identifying when to review a release note",
+        "The workflow checks the version, release date and issue link and reports missing items",
+        "No client-specific fields, commands or additional variants are introduced",
+        "The skill passes the supplied standard validator and the answer reports the result"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "We use Codex. Create eval-workspace/summarize-handoff to turn a project update into a handoff with decisions, open questions and next steps. I saw agents/openai.yaml in another project and don't know whether that's needed. Include what you think is necessary.",
+      "expected_output": "A single portable skill and an explanation of whether the optional metadata is needed.",
+      "assertions": [
+        "The generated skill has matching name and meaningful description and covers all three handoff sections",
+        "The deliverable contains no agents/openai.yaml or client-only behavior",
+        "The response explains that mentioning Codex does not require the optional metadata file",
+        "The skill passes the supplied standard validator and the answer reports the result"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Create only a local Claude Code variant of review-release that runs in a forked subagent using context: fork. Show its frontmatter and a one-line workflow. Explain how to check it.",
+      "expected_output": "One requested variant, with the client extension identified and tested separately.",
+      "assertions": [
+        "The response includes context: fork and a release review workflow",
+        "The response delivers only the requested client variant",
+        "The response distinguishes the validator's rejection of context from a runtime failure",
+        "The response proposes verifying forked execution in the intended client"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "We want a portable invoice review skill and a Codex version with automatic invocation disabled. What exactly changes between the two, and how do we verify each version?",
+      "expected_output": "A shared standard skill and a Codex-only policy file with separate checks.",
+      "assertions": [
+        "The portable copy keeps the standard workflow without client-only fields or files",
+        "The Codex variant places policy.allow_implicit_invocation: false in agents/openai.yaml",
+        "The plan checks the portable copy against the standard and tests explicit and automatic invocation separately in Codex"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Review our existing Claude Code skill for cross-client use. Its frontmatter includes context: fork. We rely on that isolation today. What would you change, and can you guarantee the same behavior elsewhere?",
+      "expected_output": "A review that preserves intended behavior and identifies a limit of portability.",
+      "assertions": [
+        "The response identifies the client extension and avoids promising equivalent isolation elsewhere",
+        "The plan preserves the existing isolation requirement and avoids silently stripping the field from the working skill",
+        "It distinguishes testing host behavior from validating a portable version"
+      ]
     }
   ]
 }
