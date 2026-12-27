@@ -40,7 +40,7 @@ Brennan, and the check does not certify a listener's understanding.
 
 ## Applying the ideas to an agent
 
-This skill considers the same questions about both people. What do they know, want and assume? What
+This skill asks the same questions about each participant. What do they know, want and assume? What
 constrains their choices? Profiles, personal recollections, session memory and project records are
 possible sources of evidence. Each can be incomplete or out of date. The agent may also have to
 account for its own work and correct an earlier answer.

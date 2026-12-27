@@ -16,9 +16,9 @@ Plugin names express install intent in approximately two words. The marketplace 
 the agent context, so Plugin names do not use an `agent-` prefix.
 
 In `language-quality`, `term-translation-research` selects terminology from evidence, and
-`interpretation` helps the user understand the intent behind the agent's own answer or a source the
-user identifies. It connects the speaker's goals and constraints to what the listener needs to
-understand, within or across languages.
+`interpretation` helps the user or their chosen audience understand the agent's own answer or a
+source the user identifies. It connects each speaker's goals and constraints to what each listener
+needs to understand, within or across languages.
 
 ## Canonical Plugin layout
 
