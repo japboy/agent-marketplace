@@ -11,22 +11,34 @@ description: >
 # Term Translation Research
 
 Define the concept before comparing words. Support each recommendation with evidence for the
-intended audience. Mark unsupported candidates `unverified`.
+intended audience. Keep research stages, status codes and confidence ratings internal unless the
+user explicitly asks for them.
 
-## R0 Defined
+## R0 Define the request
 
-Identify the source term and language, the target language or languages, the field, the audience and
-where the wording will appear. Record the region, script and jurisdiction when relevant. Define the
-concept in one sentence and distinguish it from other senses of the same word.
+Read the request, surrounding text, relevant conversation and supplied materials first. Respect
+limits on questions, sources and searches. Identify the source term, language pair, audience and
+use. Check the field, region, script and jurisdiction when they affect the choice.
 
-If a missing detail would change the decision, ask one concise question when allowed. Otherwise
-state any assumptions and keep unresolved meanings separate.
+Use the evidence to distinguish plausible meanings. A term's popularity cannot establish what the
+speaker meant. Check whether the remaining uncertainty would change the requested result.
 
-## R1 SearchPlanned
+- If the context identifies the meaning, proceed. If several readings support the same wording, give
+  that wording without claiming the intended sense is known.
+- If different readings require different wording and the user needs a single choice, ask one
+  focused question when possible. Request a detail that separates the readings, such as the original
+  sentence or where the label appears. Wait before choosing. Apply the reply to the original request
+  and reassess any remaining ambiguity.
+- If the meaning is still open and clarification is unavailable, prohibited or unnecessary because
+  the user wants alternatives, give conditional options and explain what remains unknown. If no
+  option is supportable, say what is missing.
 
-Respect the user's limits on sources and searches. Inspect supplied material first. Prefer primary
-sources that document the exact concept and wording for the audience. Keep these usage layers
-separate.
+When the context is clear but usage is uncertain, investigate it within the permitted sources.
+
+## R1 Plan the search
+
+Prefer primary sources that document the exact concept and wording for the audience. Keep these
+usage layers separate.
 
 - **Domain-specific** — Check the organization's own glossary, policy, records or published wording
   for local definitions and naming constraints.
@@ -43,7 +55,7 @@ Before searching, budget up to three authoritative sources per applicable layer 
 checks for conflicts or freshness across the task. Extend the budget once only if the user requests
 broader research or a material contradiction requires it. State the extension and reason.
 
-## R2 EvidenceCollected
+## R2 Collect evidence
 
 Look for what the target community calls the concept in its own language and script. Search by
 definition as well as by candidate, including local variants. Check each requested locale
@@ -52,21 +64,27 @@ unverified. A translation through another language is only a lead until checked 
 language.
 
 For each candidate, record the language pair, locale, audience, layer, publisher, entry or passage,
-and how it supports or conflicts with the proposed meaning. Link directly to the evidence beside the
-claim. For private or supplied material, use a precise file, section or record identifier when a
-link is unavailable. Search counts, machine translations and generated summaries are leads only.
+and how it supports or conflicts with the proposed meaning. Record a direct link or, for private or
+supplied material, a precise file, section or record identifier. Search counts, machine translations
+and generated summaries are leads only.
+
+For a named source, locate the entry for the target term and check the definition against the source
+term. If a lookup fails, try the publisher's other language view or a shared record identifier
+within budget. Cite the exact entry and any separate provision needed for the explanation. If the
+entry remains inaccessible, disclose that limit.
 
 Record publication or update dates when available, retrieval and verification dates, and freshness
 (`current`, `stale`, `unknown`, or `not-time-sensitive`). Check for superseded editions, competing
 meanings, acronyms and labels already in use.
 
-## R3 CandidatesCompared
+## R3 Compare candidates
 
 Compare meaning, authority, adoption, clarity and conflicts for each audience and locale. Apply
 binding terminology within its scope. When labels collide, preserve the established meaning and
 qualify or rename the other label. Explain any disagreement between sources.
 
-Assign one status per candidate in each context.
+Internally assign one status per candidate in each context. A single local usage supports only a
+claim about that usage.
 
 | Status | Evidence for the decision |
 | - | - |
@@ -80,23 +98,20 @@ Assign one status per candidate in each context.
 Rate confidence separately. Use `high` for current, authoritative evidence matching the concept and
 scope, `medium` for sound but limited support, and `low` for weak, indirect or missing evidence.
 
-## R4 Decision
+## R4 Give the translation
 
-Lead with the wording the reader can use in the requested context. Give the established term when
-one fits. If the evidence supports only a provisional translation, label it as such. If the meaning
-is unresolved, show which interpretation each plausible translation would convey.
+Lead with the wording the reader can use. Follow the requested length and format. If the user asks
+for a term alone, give just the term when the evidence supports it. Otherwise explain the decisive
+evidence briefly. Link to the supporting passage beside the claim or identify the supplied record.
+Describe material uncertainty in the reader's language, including when a suggestion is provisional
+or applies only to one community.
 
-Explain briefly how the wording preserves the intended meaning for the audience, citing the decisive
-evidence. Give the status and confidence for each recommendation. When alternatives matter, explain
-the difference in meaning, register or usage that changes the choice. Show the term in a short
-phrase or sentence when that makes the distinction clearer.
+When alternatives matter, explain which difference in meaning, register or usage changes the choice.
+A short example or comparison table can clarify regional or audience differences. Discuss
+terminology management only when requested.
 
-Use a table when it clarifies how the choice varies by audience or locale. Include only the
-distinctions relevant to their decision. Discuss terminology management only when requested.
-
-State any material uncertainty and explain why research stopped. Use `R4 Complete` when the
-recommendation meets its evidence threshold, scope is clear, and freshness, conflicts and material
-contradictions are accounted for. Use `R4 Unverified` when a required check or claim remains
-unsupported within the permitted research budget. Preserve verified findings for other locales.
+Record `R4 Complete` internally once the evidence supports the decision and you have checked scope,
+freshness and conflicts. Record `R4 Unverified` if permitted research leaves a necessary claim
+unresolved. Preserve verified findings alongside any gaps. Keep pending questions open.
 
 For skill evaluation only, use the [test cases](evals/evals.json).
