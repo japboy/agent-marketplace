@@ -1,112 +1,115 @@
 ---
 name: term-translation-research
 description: >
-  Research evidence-backed translations and established terms across
-  domain-specific, industry, and general usage. Use when selecting
-  English/Japanese terminology, validating standard translations, resolving
-  product wording collisions, or proposing audience-specific term usage with
-  citations.
+  Research and compare term translations for any language pair. Use when
+  checking whether a term is established, choosing wording by region or
+  audience, or resolving terminology conflicts with cited evidence.
+  For ordinary passage translation or rewriting, use the relevant writing
+  workflow instead.
 ---
 
 # Term Translation Research
 
-Use this skill to recommend term translations with explicit evidence, audience scope, and adoption
-status. Treat "domain-specific", "industry", and "general" usage as separate layers rather than
-collapsing them into one answer.
+Define the concept before comparing words. Support each recommendation with evidence for the
+intended audience. Keep research stages, status codes and confidence ratings internal unless the
+user explicitly asks for them.
 
-## Core Rules
+## Define the request
 
-- Ground every recommendation in cited sources or explicitly mark it `unverified`.
-- Prefer official, primary, and product-maintained sources over secondary summaries.
-- Separate a concept decision from a wording decision: first define the concept, then compare
-  candidate terms.
-- Do not call a wording an established term merely because it is understandable or frequent in
-  search results.
-- Use finite candidate statuses: `established`, `preferred`, `acceptable`, `descriptive`, `avoid`,
-  or `unverified`.
-- Always classify proposals into local fixes and fundamental solutions.
+Read the request, surrounding text, relevant conversation and supplied materials first. Respect
+limits on questions, sources and searches. Identify the source term, language pair, audience and
+use. Check the field, region, script and jurisdiction when they affect the choice.
 
-Research follows a finite state machine:
+Use the evidence to distinguish plausible meanings. A term's popularity cannot establish what the
+speaker meant. Check whether the remaining uncertainty would change the requested result.
 
-- `R0 Defined`
-- `R1 SearchPlanned`
-- `R2 EvidenceCollected`
-- `R3 CandidatesCompared`
-- `R4 Complete` or `R4 Unverified`
+- If the context identifies the meaning, proceed. If several readings support the same wording, give
+  that wording without claiming the intended sense is known.
+- If different readings require different wording and the user needs a single choice, ask one
+  focused question when possible. Request a detail that separates the readings, such as the original
+  sentence or where the label appears. Wait before choosing. Apply the reply to the original request
+  and reassess any remaining ambiguity.
+- If the meaning is still open and clarification is unavailable, prohibited or unnecessary because
+  the user wants alternatives, give conditional options and explain what remains unknown. If no
+  option is supportable, say what is missing.
 
-Before searching, set a finite evidence budget. By default, inspect at most three high-authority
-sources for each applicable usage layer plus two targeted collision or freshness checks across the
-task. Extend the budget once only when the user requests broader research or a material
-contradiction cannot otherwise be classified; state the extension and its reason.
+When the context is clear but usage is uncertain, investigate it within the permitted sources.
 
-## Workflow
+## Plan the search
 
-1. Define the term problem.
-   - Identify source term, target language, concept definition, domain, target audience, product
-     surface, and known collisions.
-   - If the user provides an internal page, glossary, repository, or design artifact, treat it as
-     domain-specific evidence and inspect it before public sources.
-   - If the missing context would change the recommendation, ask one concise question. Otherwise
-     proceed and list assumptions.
+Prefer primary sources that document the exact concept and wording for the audience. Keep these
+usage layers separate.
 
-2. Gather evidence by layer.
-   - Domain-specific: internal glossaries, product UI, code identifiers, Notion pages, design files,
-     support docs, and brand guidelines.
-   - Industry: standards bodies, government ministries, international organizations, professional
-     associations, academic glossaries, and product-maintained terminology portals.
-   - General: dictionaries, public-sector explainers, general audience guides, style guides, and
-     mainstream usage.
-   - Use search counts, blogs, and generated summaries only as weak supporting evidence, never as
-     the deciding source.
-   - Record publication or update date, retrieval date, last verification date, and freshness status
-     when the source exposes them.
+- **Domain-specific** — Check the organization's own glossary, policy, records or published wording
+  for local definitions and naming constraints.
+- **Industry** — Check the responsible regulator, standards body, professional association or
+  discipline's publications for usage in that field and jurisdiction.
+- **General** — Check target-language dictionaries, regional corpora and material written for the
+  intended readers for familiar wording and possible misunderstandings.
 
-3. Load the detailed reference when making a recommendation.
-   - Use [REFERENCE.md](references/REFERENCE.md) for the source hierarchy, evidence fields, status
-     definitions, red flags, and output schema.
-   - Load only the relevant sections if the task is narrow.
+When you need a starting point for public research, consult the relevant section of the
+[source directory](references/REFERENCE.md). Choose sources outside the directory whenever they
+better match the language, region or field.
 
-4. Compare candidates.
-   - For each candidate, check concept fit, source authority, adoption breadth, audience clarity,
-     collision risk, brand/product fit, and date freshness.
-   - Distinguish "technically correct for specialists" from "clear for general users".
-   - When two terms collide, prefer preserving the higher-authority established term and rename the
-     lower-authority product or general label.
+Before searching, budget up to three authoritative sources per applicable layer and two additional
+checks for conflicts or freshness across the task. Extend the budget once only if the user requests
+broader research or a material contradiction requires it. State the extension and reason.
 
-5. Recommend usage by audience.
-   - If one candidate is clearly established for the target layer, recommend it.
-   - If no established term exists, say so and propose a `preferred` or `descriptive` alternative
-     with caveats.
-   - If specialist and general-audience needs differ, provide a use-by-audience table rather than
-     forcing one term.
+## Collect evidence
 
-6. Stop with an explicit terminal state.
-   - Use `R4 Complete` when the concept, audience, and usage layer are explicit; the selected status
-     meets the evidence rule in `references/REFERENCE.md`; collision and freshness checks are
-     complete; and material contradictions are resolved or disclosed.
-   - Use `R4 Unverified` when the evidence budget is exhausted and any required source, concept
-     match, collision result, or freshness result remains missing. Report the missing evidence
-     instead of continuing open-ended search.
+Look for what the target community calls the concept in its own language and script. Search by
+definition as well as by candidate, including local variants. Check each requested locale
+independently. A source-language definition can establish the meaning while leaving the translation
+unverified. A translation through another language is only a lead until checked in the target
+language.
 
-## Output Shape
+For each candidate, record the language pair, locale, audience, layer, publisher, entry or passage,
+and how it supports or conflicts with the proposed meaning. Record a direct link or, for private or
+supplied material, a precise file, section or record identifier. Search counts, machine translations
+and generated summaries are leads only.
 
-Use the compact shape for one term, one audience, and no material collision:
+For a named source, locate the entry for the target term and check the definition against the source
+term. If a lookup fails, try the publisher's other language view or a shared record identifier
+within budget. Cite the exact entry and any separate provision needed for the explanation. If the
+entry remains inaccessible, disclose that limit.
 
-1. **Decision**: term, audience, status, confidence, and terminal state.
-2. **Why**: short evidence-backed rationale.
-3. **Local Fixes** and **Fundamental Solutions**: include `none` when no proposal is warranted.
-4. **Unknowns**: omit only in `R4 Complete` when none remain.
+Record publication or update dates when available, retrieval and verification dates, and freshness
+(`current`, `stale`, `unknown`, or `not-time-sensitive`). Check for superseded editions, competing
+meanings, acronyms and labels already in use.
 
-Use the substantive shape when comparing multiple candidates or audiences, or when there is a
-collision, regulatory constraint, material contradiction, or stale evidence:
+## Compare candidates
 
-1. **Decision**: recommended term, target audience, and status.
-2. **Use By Audience**: domain-specific, industry, and general usage.
-3. **Evidence Matrix**: candidate, layer, status, source authority, fit, risks.
-4. **Local Fixes**: immediate wording or collision-resolution choices.
-5. **Fundamental Solutions**: glossary, termbase, naming policy, or review workflow changes that
-   address root causes.
-6. **Unknowns**: missing sources, stale evidence, or follow-up validation.
-7. **Terminal State**: `R4 Complete` or `R4 Unverified` and the stopping reason.
+Compare meaning, authority, adoption, clarity and conflicts for each audience and locale. Apply
+binding terminology within its scope. When labels collide, preserve the established meaning and
+qualify or rename the other label. Explain any disagreement between sources.
 
-Keep citations close to the claim they support. Prefer concise paraphrase over long quotations.
+Internally assign one status per candidate in each context. A single local usage supports only a
+claim about that usage.
+
+| Status | Evidence for the decision |
+| - | - |
+| `established` | The governing source prescribes this wording for this concept, or independent authoritative sources show consistent use in the target community. |
+| `preferred` | Evidence favors this choice for the stated audience, but wider adoption is uncertain. |
+| `acceptable` | The wording fits the concept and has no material conflict, with limited support for choosing it over alternatives. |
+| `descriptive` | A plain explanation helps readers understand the concept. Identify it as an explanation. |
+| `avoid` | Evidence shows a different meaning, obsolete usage, a naming conflict or a misleading implication. |
+| `unverified` | Evidence is missing, too old or too ambiguous to support a decision. |
+
+Rate confidence separately. Use `high` for current, authoritative evidence matching the concept and
+scope, `medium` for sound but limited support, and `low` for weak, indirect or missing evidence.
+
+## Give the translation
+
+Lead with the wording the reader can use. Follow the requested length and format. If the user asks
+for a term alone, give just the term when the evidence supports it. Otherwise explain the decisive
+evidence briefly. Link to the supporting passage beside the claim or identify the supplied record.
+Describe material uncertainty in the reader's language, including when a suggestion is provisional
+or applies only to one community.
+
+When alternatives matter, explain which difference in meaning, register or usage changes the choice.
+A short example or comparison table can clarify regional or audience differences. Discuss
+terminology management only when requested.
+
+Stop researching once the evidence supports the decision and you have checked scope, freshness and
+conflicts. If you reach the limits of permitted research with a necessary claim still unresolved,
+stop and state what remains unverified. Keep verified findings and leave pending questions open.
