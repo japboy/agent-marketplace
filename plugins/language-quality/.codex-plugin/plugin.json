@@ -1,6 +1,6 @@
 {
   "name": "language-quality",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Research established terminology and interpret remarks across languages and roles.",
   "author": {
     "name": "Yu Inao",
@@ -18,10 +18,10 @@
   "interface": {
     "displayName": "Language Quality",
     "shortDescription": "Terminology research and interpreting",
-    "longDescription": "Check which terms are established in each language or region. Interpret a participant's or agent's response for the listener's next decision.",
+    "longDescription": "Check which terms are established in each language or region. Understand the intent behind a message, document, code change, or agent response.",
     "defaultPrompt": [
       "Which translation of this term is best supported for my target audience?",
-      "Relay the engineer's proposal to Sales so they understand the goal, conditions, and any requested response.",
+      "Help me understand why the engineer proposed this change and what they need from me.",
       "Interpret your draft answer for me so I can tell what was verified and what decision you need."
     ],
     "developerName": "Yu Inao",

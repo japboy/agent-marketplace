@@ -1,13 +1,13 @@
 # Interpretation References
 
-Use this source map when reviewing or changing the skill. For a live interpretation task, follow
-`SKILL.md` and the evidence in the actual exchange. These publications motivate the workflow; they
-do not establish the facts of a particular conversation or prove that the skill improves outcomes.
+The sources below motivate the approach. Only evidence from the actual exchange and its context can
+establish what a particular speaker meant.
 
 ## Conceptual sources
 
-The term predates Hermans's book. Pennington uses it in 1987 while citing earlier programming-plan
-research; the earliest coinage is not established here. See the
+This skill borrows *plan knowledge* from program comprehension. In conversation, it asks which
+connection between a goal and a choice one person knows and the other may need. For the original
+programming context, see the
 [full text of Pennington's paper](https://www.cs.kent.edu/~jmaletic/cs69995-PC/papers/pennington87.pdf),
 pp. 307–309.
 
@@ -22,15 +22,15 @@ pp. 307–309.
 
 - NAATI,
   [*Interpreter Certification: Knowledge, Skills and Attributes*](https://www.naati.com.au/wp-content/uploads/2020/02/Knowledge-Skills-and-Attributes_Interpreter.pdf)
-  (2016), §§5.5 and 5.6.1: thematic competence covers the subject, terminology, setting, audience,
-  and interlocutors. Discourse analysis includes understanding what participants use language to
-  achieve. These directly support gathering relevant context and identifying a speaker's purpose.
+  (2016), §§5.5, 5.6.1 and 5.6.2. Thematic competency covers the subject, terminology, setting,
+  audience and interlocutors. Discourse analysis identifies what participants use language to
+  achieve. Discourse management includes asking about unclear expressions and letting the other
+  party know when this happens.
 - AUSIT,
   [*Code of Ethics and Code of Conduct*](https://ausit.org/wp-content/uploads/2024/09/AUSIT-Code-of-Ethics-and-Code-of-Conduct.pdf)
-  (2012), §§5.1–5.4, 6.1, and 7.4: accurate transfer preserves content and intent without adding or
-  omitting anything; practitioners seek clarification where possible, request background material,
-  and keep interpreting distinct from advice. These support avoiding invented listener requests and
-  keeping any advice visibly separate from the relay.
+  (2012), §§5.1–5.4, 6.1, 7.4, Int1 and Int8. Practitioners seek background material, preserve
+  content and intent, request clarification where possible and keep interpreting distinct from
+  advice. Int8 addresses requests for repetition, rephrasing or explanation in dialogue.
 
 Both documents address professional human interpretation, principally between languages. Neither
 specifies same-language mediation, an agent interpreting its own answer, or use of session memory.
@@ -38,29 +38,12 @@ AUSIT Int12 also leaves judgments about participants' understanding to the parti
 not the basis for the skill's grounding check. The grounding rationale above comes from Clark and
 Brennan, and the check does not certify a listener's understanding.
 
-## Skill design decisions
+## Applying the ideas to an agent
 
-The sources above inform the goal-and-means reading, listener adaptation, accurate transfer, and
-grounding loop. The following are this skill's operational choices for an AI-mediated session, not
-procedures specified by those sources:
+This skill considers the same questions about both people. What do they know, want and assume? What
+constrains their choices? Profiles, personal recollections, session memory and project records are
+possible sources of evidence. Each can be incomplete or out of date. The agent may also have to
+account for its own work and correct an earlier answer.
 
-- Treat the source remark or answer and the listener as inputs, and use relevant session history or
-  accessible memory when needed to understand the listener's context.
-- Permit the agent's own draft or prior answer to be the source and the user to be the listener.
-- Separate a ready-to-use relay from unresolved questions, advice, and other clarification.
-- Preserve the distinction between the speaker's goal, a proposal or condition, and an action
-  actually requested of the listener; do not create a request from the listener's role alone.
-- Correct a material misunderstanding using the available source and check only what matters for the
-  current decision. Treat informed disagreement as evidence of understanding, not as a failure to
-  understand.
-
-For the comparisons, observed failures, and remaining limits of these choices, see
-[evaluation-notes.md](evaluation-notes.md).
-
-## Skill format and evaluation
-
-The [Agent Skills specification](https://agentskills.io/specification) permits a `references/`
-directory alongside `SKILL.md`. Its
-[evaluation guidance](https://agentskills.io/skill-creation/evaluating-skills) recommends comparing
-a skill against a baseline or previous version on the same prompts. These are authoring sources, not
-evidence for the interpretation theory above.
+The analogy with plan knowledge guides the investigation. The listener's purpose determines how much
+context belongs in the answer. These are design choices for this skill.

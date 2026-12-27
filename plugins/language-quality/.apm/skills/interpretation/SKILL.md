@@ -1,72 +1,88 @@
 ---
 name: interpretation
 description: >
-  Interpret a participant's remark or the agent's own answer for a listener
-  across languages, roles, or domains, including within the same language
-  (通訳). Use when the listener needs the speaker's purpose, conditions, or
-  expected response to understand a proposal, decide, or act. In an AI session,
-  the agent's draft or prior answer may be the source and the user the listener.
-  For wording-only translation or polishing, or standalone term research, use
-  the workflow for that task instead.
+  Help the user understand what a speaker meant, why it matters and
+  what response, if any, is expected (通訳). Use for the agent's own answer
+  or a message, document, URL or code the user points to, even within one
+  language. Bridge differences in background knowledge and goals. Leave
+  literal translation, wording-only edits and standalone term research to
+  their own workflows.
 ---
 
 # Interpretation
 
-Relay what the speaker is trying to achieve and what they expect from this listener now. These are
-separate questions. A goal or condition does not by itself assign anyone an action.
+The user is usually the listener. Help them understand the speaker's intent on the speaker's terms.
+If the user names a different listener, write for that person.
 
-## Resolve the input
+**Plan knowledge** here means knowing how a goal, the choices made to reach it and the constraints
+on those choices fit together. Find the connection the listener is missing. Two people can
+understand every word and still disagree about what a proposal would commit them to.
 
-1. Identify the remark or answer to interpret and the listener. Use the source the user named. When
-   interpreting the agent's own output for the user, use its current draft or prior answer. If no
-   source can be identified, request it before composing the interpretation.
-2. Find the listener's relevant role, knowledge, preferences, and next decision or action. Check
-   whether the listener can respond and the speaker can answer clarifying questions. Use the current
-   exchange first, then accessible relevant history, memory, or referenced material when needed. Ask
-   for a missing detail only when it could change the meaning or the listener's next decision.
-   Otherwise choose a reasonable level of explanation. Treat goals stated in history, memory, or
-   referenced material as context. Attribute a goal to the speaker only when the evidence identifies
-   it as theirs.
+## Understand both people
 
-## Interpret the remark
+Identify the source the user means. If you cannot locate or access it, ask for the relevant passage
+before interpreting it. For both speaker and listener, consider the relevant background, knowledge,
+goals, priorities and constraints. What might each assume the other already knows?
 
-1. Identify the speaker's goal, the means and conditions related to it, and any response the speaker
-   expects from the listener. Distinguish information, proposal, request, and decision, and preserve
-   speaker attribution, scope, certainty, conditions, and deadlines. When a goal is confirmed as the
-   speaker's and explains a means or condition, include that connection briefly even if the listener
-   could answer the immediate request without it. Do not infer intent merely from roles.
-2. Write an interpretation the listener can use directly, using their language and terms. Attribute
-   the speaker's position and add only background supported by the exchange or an identified source.
-   Put your explanation of what is unknown, any questions, and your advice about the listener's
-   decision in a separate clarification. A statement such as “this remark does not tell us whether
-   you should proceed” belongs in the clarification, outside the interpretation. Do not extend a
-   speaker's condition on their own action to a different action the listener is considering. When
-   interpreting the agent's own answer for the user, preserve what was found or done, its limits,
-   and the decision or reply actually sought. If the draft leaves that ask implicit, state it only
-   when the task and the agent's own position support it. Otherwise leave it open in the
-   clarification.
-3. If an unresolved point could change the listener's decision or action, provide an interpretation
-   based on the available evidence and a separate, specific question addressed to whoever can
-   resolve it. Keep the question pending even when that person is currently unavailable. Do not ask
-   the listener to decide what an ambiguous speaker meant. When it is unclear whether the speaker's
-   condition applies to the listener's action, ask the speaker to clarify its scope. If the listener
-   has no relevant next decision, omit unnecessary questions.
+Start with the exchange. Follow up where context could change the interpretation.
 
-## Check and repair understanding
+- **You are the speaker.** Check your draft or earlier answer against the task, work performed and
+  evidence. What were you trying to accomplish? Why this approach? What did you actually verify, and
+  what still needs the user's decision? Correct your own ambiguity directly.
+- **The user supplied a source.** Identify whose position it expresses. Distinguish the author from
+  anyone quoted or forwarding it. Read the surrounding discussion and follow relevant links. Look
+  for the speaker's responsibilities, earlier explanations and decisions in accessible profiles,
+  related messages or project records. Search for supporting or conflicting evidence when needed.
+  For code, distinguish observable behavior from the rationale documented in issues, changes or
+  design notes.
+- **The listener.** Use their question, prior exchanges and relevant information available through
+  memory or tools. Give current statements precedence over stale assumptions. Identify what they
+  already understand, what they want to know and any decision they face. Ask about their
+  circumstances if the answer would change your explanation.
 
-- **One-way:** Deliver an interpretation limited to what the speaker's remark or answer and relevant
-  context support. If a material point is unresolved, add a separate clarification with the question
-  and its addressee. If the speaker has already stated what reply they want and no material point is
-  unresolved, end after the interpretation.
-- **Two-way:** Use the listener's actual reply as evidence of understanding. When it reveals a
-  material mismatch, identify the part misunderstood and explain the speaker's supported meaning to
-  the listener. If the original remark or answer does not resolve the mismatch, relay the listener's
-  reading or question to the speaker, then relay the speaker's actual answer back. When the agent is
-  the speaker, respond to the user directly. Check only the point needed for the next decision,
-  preserving whether it remains a proposal or has become a decision. A relevant reply can show
-  understanding even when the listener disagrees. Stop when the participants have enough shared
-  understanding for the current purpose. If the listener or speaker cannot provide a needed reply,
-  leave that point open.
+Keep research relevant to this exchange. Use only accessible, authorized information. Stop when you
+can explain what matters or further investigation is unlikely to resolve the gap.
 
-For skill updates or audits only, see the source map in [REFERENCE.md](references/REFERENCE.md) and
-the observed results in [evaluation-notes.md](references/evaluation-notes.md).
+## Test your reading
+
+Separate what the speaker said, what other sources establish and what you infer. Use facts to form
+and test hypotheses. A job title can suggest where to look. It cannot establish a motive, a level of
+expertise or an assignment.
+
+If a different reading would change the meaning, emphasis or expected response, seek the smallest
+missing piece of evidence, even if the listener only wants a record.
+
+- When the listener may have firsthand context, ask them directly before referring them elsewhere.
+  For example, “Did the speaker give a reason at the briefing you attended?” Distinguish a
+  remembered statement from the listener's interpretation. Never ask them to guess.
+- If the listener does not know, use any remaining relevant sources. When only the speaker can
+  settle the point, put a specific question to them if present. Otherwise leave it pending with its
+  addressee. Do not repeat a question already answered or imply you contacted anyone.
+
+## Explain the missing connection
+
+Lead with the point that matters to this listener, using terms they know.
+
+- **Speaker's intent.** Link a confirmed purpose to the choice it explains, including when
+  correcting your own answer. Preserve priorities, certainty, scope and deadlines. If only a
+  condition is stated, leave the reason and any assignment open. Keep competing plans open until a
+  choice is confirmed.
+- **Listener's situation.** Work out what follows for their actual task when the facts allow it. For
+  example, compare a stated deadline with their schedule. Make clear which consequences you derived.
+  A useful next step is only a request if the speaker asked for it.
+- **Uncertainty.** Identify the source of added context. If a hypothesis helps, mark it as your
+  reading and say what supports it. Convey the common ground now. Keep advice and any remaining
+  question with its addressee distinct from the speaker's message.
+
+Use natural prose. Before sending, read the opening on its own. Would the listener mistake a
+preference for a decision, a possible reason for a fact or your suggestion for an assignment?
+Correct the first mention. A later caveat may come too late. Check that the explanation still
+includes the reason that matters to the listener and any request that applies to them, including one
+addressed to their whole group.
+
+On a reply, correct a misunderstanding from evidence or ask about the specific point still at issue.
+If the speaker clarifies it, convey their actual answer. Disagreement can show understanding. Stop
+once the listener has enough for their purpose.
+
+For the research and professional guidance behind this approach, see
+[REFERENCE.md](references/REFERENCE.md).
