@@ -156,19 +156,25 @@ output format, or product portability.
 - [ ] previous and candidate skills are compared on the same representative tasks. Changes based on
       observed failures also face held-out prompts before claiming generalization.
 - [ ] each run starts from a clean context, without leftover authoring context
-- [ ] each claim has a decision criterion and an appropriate check, review question or measure
-- [ ] required constraints are checked independently of overall preference or aggregate scores
-- [ ] reviews identify the audience, reviewer, relevant evidence from each version and practical
-      effect, including material disagreements
-- [ ] counts of passed checks include a denominator. Unverified requirements remain visible.
-- [ ] benchmarks plan and report token use and duration per run for both versions. Missing values
-      have reasons and unsupported differences are omitted.
-- [ ] a confirmed violation of a required constraint rules out adoption
-- [ ] each accepted claim has supporting evidence. Unresolved claims remain provisional with a
-      specific follow-up. Missing cost evidence blocks any decision that depends on it.
+- [ ] before comparing versions, identify each claim, its source, decision criterion and whether
+      adoption requires it. Distinguish explicit requirements from assumptions. A fixed output
+      format alone cannot establish an operational rule.
+- [ ] evaluate artifact correctness, actual task performance and automatic discovery separately
+- [ ] use optional `assertions` for objective checks. Derive review questions from `expected_output`
+      or an optional `evals/review-guide.md`. Mixed cases report both kinds of evidence.
+- [ ] qualitative reviews identify the audience, reviewer, limits on independence, evidence from
+      both outputs, practical effect and unresolved disagreements
+- [ ] counts include denominators and list unverified items separately
+- [ ] benchmarks report tokens and duration per run on both sides. Explain missing measurements and
+      omit unsupported differences.
+- [ ] record each claim's outcome, evidence and limits. Reject a candidate that violates a required
+      constraint. Pending required evidence keeps adoption provisional with a specific next check.
+      An aggregate score cannot override either result.
 
 ### Records and Traceability
 
+- [ ] apply the same version of cases and criteria to both snapshots. Preserve raw results and
+      historical judgments. Record any reassessment under revised criteria separately.
 - [ ] changelogs, evaluation notes, rejected edits, and decision records live in `references/` or
       another explicitly documented record location
 - [ ] `CHANGELOG.md`, if present, records each change as `provisional`, `accepted`, or `rejected`

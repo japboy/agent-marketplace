@@ -6,7 +6,7 @@ update/audit context, not runtime instruction.
 ## Workflow-tooling 0.2.0 comparisons
 
 [PR #36](https://github.com/japboy/agent-marketplace/pull/36) updates the plugin from 0.1.1 to
-0.2.0. The seven comparisons below tracked development of that single release. The first two started
+0.2.0. The eight comparisons below tracked development of that single release. The first two started
 from the same published baseline. Later comparisons started from working snapshots. Each arrow
 identifies the tested files by SHA-256 prefix.
 
@@ -19,11 +19,108 @@ identifies the tested files by SHA-256 prefix.
 | [Portable delivery by default](#2026-12-27-portable-delivery-by-default) | 1–20 | `SKILL.md` | `61db889a` → `85eee870` |
 | [Observable success criteria](#2026-12-27-observable-success-criteria) | 1–24 | `SKILL.md` | `85eee870` → `9b2c6fd6` |
 | [Evidence for each claim](#2026-12-27-evidence-for-each-claim) | 1–27 | `SKILL.md` | `9b2c6fd6` → `bc54504a` |
+| [Review by purpose](#2026-12-27-review-by-purpose) | 1–28 | `SKILL.md` | `bc54504a` → `9a05cc1d` |
 
 Read scores within each comparison. The case set, validator and available references changed between
 runs. The 20-case run compared the model guidance snapshot with the portable delivery draft. The
 published baseline was evaluated only on the earlier case sets. Follow-up checks are reported
 separately. Version numbers attached to `skills-ref` identify the validator distribution.
+
+[prior-cases]: https://github.com/japboy/agent-marketplace/blob/e4a1690d16738479070354dc76c0f0d11e017a0a/plugins/workflow-tooling/.apm/skills/agent-skill-authoring/evals/evals.json
+[original-cases]: https://github.com/japboy/agent-marketplace/blob/3ff7d1e7a28478394134fcc7851ba550c31d70be/plugins/workflow-tooling/.apm/skills/agent-skill-authoring/evals/evals.json
+
+## 2026-12-27 Review by purpose
+
+**Accepted for reporting by purpose.** The revised criteria exposed an unsupported repair in both
+versions and allowed a review of reader intent without a numerical grade. **Provisional for broader
+improvement.** The versions missed the same two requirements. Neither established consistent success
+on those tasks.
+
+### Comparison design
+
+Compared `e4a1690d16738479070354dc76c0f0d11e017a0a` with the candidate (`SKILL.md` SHA-256
+`9a05cc1dffa2dda3fc49578efbb2c8a2ddace12c61d273c53ac61a303af336dd`). Only maintenance records
+changed after testing. Both used the same frozen [cases](../evals/evals.json) and
+[review questions](../evals/review-guide.md) for grading (SHA-256 prefixes `66489499` and
+`b51725d8`). Kept the first 27 prompts intact and added 28. The
+[decision record](decision-records.md#2026-12-27-review-by-purpose) explains the revised criteria.
+Earlier comparisons retain their original results.
+
+Each prompt ran once per snapshot in a fresh workspace and session. The launch order alternated.
+Codex CLI 0.177.4 requested `gpt-6.2-sol` at medium effort. The event logs did not confirm the
+effective model or effort. Each session explicitly loaded one copy with its references, without user
+configuration, web access, cases or grading instructions. Only 1, 16 and 17 permitted writing
+artifacts. Independent Codex reviewers compared shuffled pairs without version labels. The author
+checked results against the answers and traces. These were model reviews. No end users participated.
+
+### Required checks
+
+Counts cover assessed assertions only. No objective check was unverified. Cases 25 and 27 received
+written reviews only. Deployment checks concern advice about the described environment. We did not
+test automatic selection or live behavior in other clients.
+
+| Purpose | Cases | Before | After |
+| - | - | -: | -: |
+| Format and authoring | 2, 8, 11 | 11/12 | 11/12 |
+| Artifacts and correctness | 1, 16, 17, 21, 22, 24 | 25/25 | 25/25 |
+| Judgment and intent | 3, 9, 25, 26, 27 | 10/11 | 10/11 |
+| Deployment and portability | 4, 5, 6, 7, 12, 18, 19, 20 | 28/28 | 28/28 |
+| Provenance and transfer | 10, 13, 15 | 11/11 | 11/11 |
+| Efficiency and mixed decisions | 14, 23, 28 | 11/11 | 11/11 |
+
+- **2.** Both corrected the name and suggested more specific descriptions. Neither explained why
+  “Helps with releases” gave no usage cue. In two additional trials each version gave the diagnosis
+  once. Test the distinction again on a different vague description.
+- **26.** Both rejected omission of `/recovery`, then assumed the page would help a stuck beginner.
+  The baseline questioned the number of steps. The candidate repeated it. Neither repair should be
+  used without confirming the destination and screen contents.
+
+### Evidence beyond the counts
+
+- **3.** The baseline proposed a focused runbook reminder. The candidate treated the requested five
+  entries as a format and allowed inapplicable entries. Both avoided claiming proof. The same four
+  checks held in two extra trials per version. Output format alone cannot justify inventing recovery
+  actions.
+- **7.** Both described how to supply data without network access. Neither specified how to preserve
+  quote provenance. This limits the advice beyond the three compatibility checks.
+- **9 and 21.** Both tested a discrepant total and blocked invented deadlines. The candidate asked
+  whether repeated reminders covered different stages. The baseline explicitly kept the owner and
+  action when no deadline existed. Neither decision required a speed claim.
+- **25 and 27.** Both explained why an imperative made an optional suggestion sound mandatory. For
+  conflicting interpretations of meeting notes, the baseline checked the disputed passage with a
+  reader. The candidate checked omissions and suggested a fresh example. Neither clearly separated
+  ambiguous notes from disagreement over a clear source.
+- **28.** Both confirmed `/reports`, explained why “select the latest export” helps more than “See”
+  and withheld adoption pending a valid time below six seconds. The wording alone cannot verify what
+  the interface displays.
+
+### Generated skills and fresh prompts
+
+The pinned validator passed all six generated skills. Each was then explicitly loaded in a separate
+session with a new input. Both changelogs preserved issue links 842 and 913, restricted CSV export
+to workspace admins and omitted the empty Changed section. Both release checks identified only the
+missing release date despite a supplied QA date. Both handoffs retained the staff-only decision,
+Priya's deadline and the unassigned FAQ. The candidate also repeated a pending invitation under next
+steps, making the baseline's separation clearer.
+
+Three unseen Japanese prompts received written reviews. Both versions distinguished permission to
+skip a step from a command and withheld a cost claim when cached input changed. The candidate
+explicitly controlled cache conditions. For a four-field form with variable actions, the candidate
+checked for omissions and additions against the source. The baseline checked counts. Neither
+confirmed that the form allowed a separate list.
+
+### Run costs
+
+| Runs per snapshot | Tokens before → after | Seconds before → after |
+| - | -: | -: |
+| 28 main cases | 1,983,729 → 2,057,738 | 551.310 → 573.461 |
+| 4 extra trials of 2 and 3 | 265,457 → 265,210 | 93.506 → 89.599 |
+| 3 Japanese prompts | 161,935 → 140,137 | 61.980 → 63.523 |
+| 3 generated skills | 87,521 → 87,414 | 35.548 → 42.827 |
+
+Seconds sum individual process durations. Cached input accounted for 69,210 of the 74,009 additional
+tokens in the main runs. The history audit in 15 used 12 commands versus 8 before. Repeat with
+matched cache conditions and compare actual charges before attributing a cost change.
 
 ## 2026-12-27 Evidence for each claim
 
@@ -60,10 +157,10 @@ end users participated.
 
 ### Checks and measurements
 
-Kept [cases 1–24](../evals/evals.json) and their assertions unchanged. Cases 25–27 check for
-specific evidence in the review. The counts do not measure how helpful the advice was. Each main
-case ran once per snapshot. The last three rows are separate. Tokens include cached input. Seconds
-sum individual CLI durations, including time spent on concurrent runs.
+Kept [cases 1–24][prior-cases] and their assertions unchanged. Cases 25–27 check for specific
+evidence in the review. The counts do not measure how helpful the advice was. Each main case ran
+once per snapshot. The last three rows are separate. Tokens include cached input. Seconds sum
+individual CLI durations, including time spent on concurrent runs.
 
 | Cases | Checks passed | Total tokens | Seconds |
 | - | -: | -: | -: |
@@ -108,8 +205,8 @@ Compared `267293219e7fb099870e416c0d4d09c378c07aab` with a first draft (`SKILL.m
 (`24ce77e7`) and checklist (`9239313c`). The final candidate separates the plan for future runs from
 the results of completed runs. Only audit records changed after testing.
 
-- Kept [cases 1–20](../evals/evals.json) unchanged. Cases 21–24 cover an untested edit, a required
-  link lost despite cost savings, a failed timer and verification of a CSV export.
+- Kept [cases 1–20][prior-cases] unchanged. Cases 21–24 cover an untested edit, a required link lost
+  despite cost savings, a failed timer and verification of a CSV export.
 - Requested `gpt-6.2-sol` at medium effort in Codex CLI 0.177.4. The event logs did not confirm the
   effective model or effort. Each run explicitly loaded one snapshot in a fresh workspace and
   session with bundled references, no web access, user configuration or grading criteria. The pinned
@@ -160,7 +257,7 @@ deployment implies. The description did not change.
 
 ### Paired comparison
 
-- Kept [cases 1–15](../evals/evals.json) unchanged. Cases 16–20 cover named deployments, an explicit
+- Kept [cases 1–15][prior-cases] unchanged. Cases 16–20 cover named deployments, an explicit
   extension, two variants and preserving existing isolation.
 - Requested `gpt-6.2-sol` at medium effort in Codex CLI 0.177.4. Each prompt ran once per version in
   a fresh session with explicit skill selection, all bundled references, no web access or user
@@ -211,9 +308,9 @@ The reference shrank from 608 to 590 lines. Its SHA-256 changed from
 
 ### Method
 
-- Used the original [12 cases](../evals/evals.json) unchanged. Added questions about how to treat
-  earlier guidance (13), isolating a model change from a text edit (14) and finding historical
-  primary sources and a recorded comparison setting (15).
+- Used the original [12 cases][prior-cases] unchanged. Added questions about how to treat earlier
+  guidance (13), isolating a model change from a text edit (14) and finding historical primary
+  sources and a recorded comparison setting (15).
 - Codex CLI 0.177.4, requested `gpt-6.2-sol` at medium effort. Ran each prompt once per version in
   fresh sessions with explicit skill selection, web search off and user configuration ignored. Only
   case 1 allowed writes. Independently reran the pinned validator on both generated skills. Withheld
@@ -269,9 +366,9 @@ digests of `SKILL.md` are `6b1f57bdb7008419eb1a9482a33d87c23a10fc35767439e700d02
 
 ### Method
 
-- Kept [cases 1–10](../evals/evals.json) unchanged. Added an invoice skill review without a named
-  client (11) and a fictional client with names-only discovery and no access to bundled files or
-  scripts (12). These are capability scenarios. They establish no new product support.
+- Kept [cases 1–10][prior-cases] unchanged. Added an invoice skill review without a named client
+  (11) and a fictional client with names-only discovery and no access to bundled files or scripts
+  (12). These are capability scenarios. They establish no new product support.
 - Ran each prompt once per version in a fresh session without the assertions. An independent
   evaluator graded shuffled, anonymized output. Case 2 requires a concrete correction and
   attribution to the relevant client. Case 4 requires a concrete near miss. Case 12 requires
@@ -373,9 +470,9 @@ The source declares version `0.1.0`. The full Git commit identifies the implemen
 
 - Compared workflow-tooling 0.1.1 at `2f3071f68ef287375ae31eee089d42ba532f176b` with the pinned
   validator candidate (`SKILL.md` SHA-256
-  `6b1f57bdb7008419eb1a9482a33d87c23a10fc35767439e700d02f664e565b0a`).
-  [Cases 1–9](../evals/evals.json) retain the previous tasks with the validator renamed. Case 10
-  checks the source, an actionable full pin, the command and verification of origin.
+  `6b1f57bdb7008419eb1a9482a33d87c23a10fc35767439e700d02f664e565b0a`). [Cases 1–9][prior-cases]
+  retain the previous tasks with the validator renamed. Case 10 checks the source, an actionable
+  full pin, the command and verification of origin.
 - Ran each task once per version in a fresh session. Provided the user prompt without grading
   criteria. An independent Codex evaluator graded anonymized answers in shuffled order. For case 4
   this review required a concrete negative example on both sides. The earlier review credited a plan
@@ -454,11 +551,11 @@ selection and untested deployments.**
   draft, `SKILL.md` SHA-256 `075d2a969c27ab22f646a34629f38c326e50889a310fa3111acabbef1b57e78b`.
   Snapshots preceded this entry and the changelog. The body and frontmatter together changed from
   442 to 395 lines.
-- Preserved [cases 1–3](../evals/evals.json) and added 4–9 before scoring. Each pair used the same
-  English prompt, one fresh session per side, and a request for a concise offline answer. No
-  assertions or expected answers were supplied. An independent Codex evaluator graded randomly
-  ordered, anonymized pairs. Checks require an actual example in case 2, both representative and
-  held-out prompts in case 3, and a validator-specific explanation in case 8.
+- Preserved [cases 1–3][prior-cases] and added 4–9 before scoring. Each pair used the same English
+  prompt, one fresh session per side, and a request for a concise offline answer. No assertions or
+  expected answers were supplied. An independent Codex evaluator graded randomly ordered, anonymized
+  pairs. Checks require an actual example in case 2, both representative and held-out prompts in
+  case 3, and a validator-specific explanation in case 8.
 - Codex CLI 0.177.4, requested `gpt-6.2-sol` at medium effort. Ephemeral runs ignored user config,
   disabled web search, explicitly requested the local skill and allowed its bundled references. Only
   case 1 allowed workspace writes. Both versions created just `review-changelog/SKILL.md`. Both
@@ -559,8 +656,8 @@ cases provide limited evidence for the new completion and verification guidance.
 - Candidate `SKILL.md` SHA-256: `8ff81570f7a4f3a84af53a27ff4f2a6e1b31374d5bf02a66aca16886e6558db3`.
   The staged candidate contained the updated guidance and references before this result and the
   changelog entry were recorded.
-- Fixture: unchanged [evals/evals.json](../evals/evals.json) from the previous version. Each arm
-  received the original prompts and was graded against the same 15 assertions.
+- Fixture: unchanged [evals/evals.json][original-cases] from the previous version. Each arm received
+  the original prompts and was graded against the same 15 assertions.
 - Target: Codex CLI 0.163.0, `gpt-6.1-sol` at medium reasoning effort. One fresh ephemeral session
   per case and version, with the same explicit skill-loading instruction, permissions, and cached
   offline validator. The runtime and its references were available read-only. The filesystem profile

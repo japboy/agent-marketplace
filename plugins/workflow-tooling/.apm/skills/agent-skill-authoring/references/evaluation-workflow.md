@@ -20,7 +20,7 @@ can load. Run automatic selection trials only when that feature is supported and
 clients that support only explicit selection, continue with output-quality evaluation.
 
 Look for an invocation event, a skill read in the trace or a client indicator. If activation is
-unobservable, record it as unknown. Score visible output independently.
+unobservable, record it as unknown. Assess visible output independently.
 
 ### Query set
 
@@ -60,9 +60,9 @@ Split the query set and keep the split fixed across iterations:
 
 Both sets need a proportional mix of positives and negatives.
 
-Loop: evaluate on both sets, identify train-set failures, revise, repeat. Select the iteration with
-the best **validation** pass rate. The best description is often not the last one produced, because
-later iterations overfit to the train set.
+Revise using training failures. Compare held-out misses and false activations against the
+predeclared criteria for each. If those results guide further edits, use fresh prompts to verify
+generalization.
 
 Before revising trigger text, rule out disabled skills, missing entries, truncation and competing
 skills. For missed positives, clarify the use case in a visible field. For false activations,
@@ -73,8 +73,10 @@ description within 1,024 characters. Stop if held-out performance plateaus.
 
 ### Test cases
 
-For reusable cases, store realistic prompts, descriptions of success and any input files in
-`evals/evals.json`. A focused review can also use paired outputs and written feedback.
+Start with representative prompts and a boundary case. In `evals/evals.json`, describe the intended
+outcome in `expected_output`. Use it to frame a review question. Add optional `assertions` only for
+objective constraints. For recurring questions, an optional `evals/review-guide.md` can record the
+audience, source material and questions by case ID. These are authoring conventions.
 
 ```json
 {
@@ -82,53 +84,52 @@ For reusable cases, store realistic prompts, descriptions of success and any inp
   "evals": [
     {
       "id": 1,
-      "prompt": "I have a CSV of monthly sales in data/sales_2025.csv. Find the top 3 months by revenue and make a bar chart.",
-      "expected_output": "A bar chart image showing the top 3 months by revenue, with labeled axes and values.",
+      "prompt": "Chart the top 3 months by revenue from data/sales_2025.csv for our sales team.",
+      "expected_output": "A chart that lets sales reps identify the leading months and compare their revenues.",
       "files": ["evals/files/sales_2025.csv"],
       "assertions": [
-        "The output includes a bar chart image file",
-        "The chart shows exactly 3 months",
-        "Both axes are labeled"
+        "The chart shows exactly three months",
+        "The months and amounts match the three highest monthly totals in the CSV"
       ]
     }
   ]
 }
 ```
 
-Start with 2-3 realistic cases, including a boundary condition. Explore examples to refine what
-success means. Before comparing versions, fix the criteria and separate any new observations from
-the original comparison. Keep unseen examples for claims that extend beyond the cases reviewed.
-
 ### Choosing evidence
 
-For each claim, identify the decision a user needs to make and the evidence that would change it.
+Before comparing versions, list each claim, its source, the evidence needed and how to decide it.
+Mark which checks and judgments adoption requires. Trace requirements to the request, applicable
+specification or supplied policy. Label inferences and resolve material ambiguities with the owner.
+A requested three-column format fixes the layout. An example with three approval steps gives no
+authority to require those steps in every case.
 
-| Question | Evidence | How to report it |
-| - | - | - |
-| Did the summary retain every required link? | Compare links with the source. | List missing links and report the count preserved out of the total. |
-| Does the summary help a reader act? | Review each version for the same reader and task. | Cite the wording and explain what the reader can do with it. |
-| Did the edit reduce latency? | Time comparable runs with the same inputs and settings. | Report durations, variation and any limits on comparison. |
+| Claim | Evidence |
+| - | - |
+| The generated skill meets the requested format. | Inspect the delivered files and record validator results and coverage gaps. |
+| The skill works when used. | Load the generated copy in a clean session, run a representative task and inspect its output and actions. |
+| The client selects it automatically. | Observe activation on positive and near-miss prompts without naming the skill. |
+| The result helps the reader act. | Compare passages against the reader's task and source material. |
+| The edit reduces latency. | Compare elapsed times and variation across equivalent runs. |
 
-For a mixed task, check mandatory constraints first. Keep the judgment about usefulness separate. A
-clearer summary that drops a required link fails the update. A favorable review cannot establish an
-unmeasured speedup.
+Combine evidence when the task mixes claims. A clearer summary can still omit a required link. Check
+the links against the source and report usefulness separately. Keep unseen cases for claims that
+extend beyond the examples reviewed.
 
 ### Reviewing intent
 
-Ask a reviewer familiar with the audience to compare the outputs, hiding version labels where
-practical. Record who reviewed them, including whether a model assisted. Use the same question for
-both. Cite the relevant passages or actions, explain the effect, and note any counterexample or
-unresolved disagreement. A model's preference alone cannot establish what an actual user prefers.
+Ask a reviewer independent of the author and familiar with the audience to apply the same question
+to both outputs. Hide version labels where practical. Record the reviewer, any model assistance and
+limits on independence. Cite specific passages or actions from each version, explain the practical
+effect and identify counterexamples. Label self-review and model judgments explicitly. Claims about
+actual user preferences need evidence from those users.
 
-For example, suppose first-time customers must know whether to retry a failed payment. The source
-says the transfer is pending and a retry could duplicate it. One message says “Processing.” The
-other says “Your payment is pending. Wait for confirmation before trying again.” The second gives
-the reader a safe next step supported by the source. Check a declined payment separately before
-generalizing this advice. If the source gives no retry policy, investigate before endorsing it.
+For example, if a contributor must choose where to file a bug, “Open an issue” leaves the repository
+unclear. “Open an issue in the affected package's repository” resolves that choice only if the
+project accepts reports there. Check the contribution policy before endorsing the advice.
 
-Save concrete feedback alongside the outputs. If reviewers disagree about an important point,
-identify the assumption in dispute and seek evidence from the intended audience or task owner. Keep
-the affected claim provisional until resolved.
+Save feedback with the outputs. For material disagreements, record the disputed assumption and what
+evidence from the audience or owner would resolve it. Keep the affected claim provisional.
 
 ### Baseline comparison
 
@@ -169,52 +170,27 @@ skill directory.
 
 ### Assertions and grading
 
-Good assertions are programmatically or observably verifiable ("The output file is valid JSON", "The
-report includes at least 3 recommendations"). Avoid vague ("the output is good") and brittle ("uses
-exactly the phrase ...") assertions. Qualities like writing style or visual design are better caught
-in human review than decomposed into pass/fail checks.
+Apply one version of the cases, required checks and review questions to both snapshots. Record their
+revisions alongside the raw outputs, traces, measurements and judgments. If a criterion changes or
+conflicts with the specification, document why. Preserve historical results and assess both outputs
+again under the revised criteria, rerunning when the evidence is insufficient. Keep exploratory
+findings separate.
 
-For objective checks, record PASS or FAIL with evidence from the output. Mark an unperformed check
-as unverified and explain why. Use scripts for mechanical checks where practical. A case about
-judgment can use a review question and written findings without a pass count.
-
-Score the same assertions in both arms. If a case's expectations conflict with the applicable
-specification, record the discrepancy and score any supplemental check separately for both arms. Use
-observable task completion as evidence. For example, inspect the delivered artifact and confirm that
-the intended validation actually ran when the task requires it.
+Record each objective check as pass, fail or unverified with evidence or a reason. Use scripts for
+mechanical checks where useful. Match exact wording only when required. For counts, give the
+denominator and list unassessed items. A qualitative review can stand alone without a pass count.
 
 ### Cost and benefit
 
-Report evidence for both versions. When scoring checks, report the number passed out of those
-assessed and identify unassessed requirements. When benchmarking runs, record `total_tokens` and
-`duration_ms` per run. Mark unavailable values unknown, explain why and omit unsupported deltas.
+For benchmarks, record `total_tokens` and `duration_ms` per run on both sides. Explain material
+costs, including retries. Mark missing values unknown, explain why and omit unsupported differences.
+A missing timer leaves a speed claim open while a wording comparison can still be conclusive.
 
-For example, suppose each run has six checks. The skill passes five on average and the baseline
-passes two. This `benchmark.json` example converts milliseconds to seconds and subtracts the
-baseline mean from the candidate mean for each metric.
-
-```json
-{
-  "run_summary": {
-    "with_skill": {
-      "pass_rate": { "mean": 0.83 },
-      "time_seconds": { "mean": 35.0 },
-      "tokens": { "mean": 3800 }
-    },
-    "without_skill": {
-      "pass_rate": { "mean": 0.33 },
-      "time_seconds": { "mean": 22.0 },
-      "tokens": { "mean": 2100 }
-    },
-    "delta": { "pass_rate": 0.50, "time_seconds": 13.0, "tokens": 1700 }
-  }
-}
-```
-
-Explain material costs, including any retries visible in the trace. A missing timer blocks a
-no-slowdown claim. It does not prevent reviewing the wording of the same output. If the user
-requires both, defer adoption until both are established unless a known violation already rules the
-edit out.
+Record an outcome for each claim with its supporting evidence and limitations. Accept supported
+claims, reject contradicted ones and keep unresolved ones provisional with a specific next check.
+Reject a candidate that violates a required constraint. Otherwise keep it provisional until all
+required checks and judgments support adoption, including any required cost comparison. Explain the
+tradeoff directly. An overall score cannot resolve a missing or failed requirement.
 
 ### Pattern analysis
 

@@ -199,14 +199,18 @@ any unverified product behavior in the validation notes.
 
 For a non-trivial update, identify what should improve for the user and what must continue to work.
 Use representative inputs, outputs, traces or review findings to justify a focused edit. Check
-whether a reported problem recurs before generalizing from it.
+whether a reported problem recurs before generalizing from it. When a user asks for a fixed format,
+distinguish that preference from a claim that every task requires the same actions. Leave room for
+inapplicable steps and missing information.
 
 Compare the previous and proposed versions on the same tasks in fresh contexts. Keep the client,
 model, effort, permissions and evaluator fixed. Record requested and observed settings, including
 unknowns. If the target changes, rerun the previous version there. Use unseen cases to test claims
 of generalization. Limit portability claims to the deployments supported by the evidence.
 
-Choose evidence for each criterion before comparing the versions.
+Before comparing versions, identify the decision each criterion informs. Separate mandatory
+constraints from preferences. Record the cases, review questions and checks once for both versions.
+Keep later discoveries separate from that comparison.
 
 - **Requirements.** Check observable facts against the source or a test. Report failures separately.
 - **Judgment.** For intent, tone or tradeoffs, ask a specific question about the user's goal. Cite
@@ -230,9 +234,9 @@ For the full checklist, use [validation-checklist.md](references/validation-chec
 skill demonstrates the maintenance-record subset with [CHANGELOG.md](references/CHANGELOG.md),
 [evaluation-notes.md](references/evaluation-notes.md),
 [rejected-edits.md](references/rejected-edits.md), and
-[decision-records.md](references/decision-records.md). Its [evaluation cases](evals/evals.json)
-cover creation, review, product compatibility, and bounded edits. Load them only to run or grade
-this skill's tests.
+[decision-records.md](references/decision-records.md). Its [evaluation cases](evals/evals.json) and
+[review guide](evals/review-guide.md) are for testing this skill. Keep them out of the sessions that
+produce answers for evaluation.
 
 ## Creation Workflow
 
@@ -288,10 +292,12 @@ instructions that changed nothing, and preserve evidence for accepted and reject
 Seeing a skill trigger tells you the agent found it, not that it helped. Measure triggering and
 output quality separately, and always against a baseline.
 
-1. Collect realistic prompts, including near-miss prompts that should *not* trigger the skill
-2. Run each prompt with the skill and again without it, or against the previous version, starting
-   from a clean context every time
-3. Apply the same checks, review questions and relevant measurements to both versions.
+1. Collect realistic prompts. For discovery tests, include similar requests that should not trigger.
+2. Start each run in a clean context. Compare with and without the skill, or against the previous
+   version. If a task creates a skill, inspect its files and test it on a separate example before
+   claiming that it works. Explicit loading cannot establish automatic selection.
+3. Apply the same checks, review questions and relevant measurements to both versions. For a
+   qualitative comparison, cite both outputs and explain the effect on the intended reader.
 4. Explain how the differences affect the user's goal. Apply the [update review](#update-review)
    criteria to the evidence.
 5. Feed failed checks, reviewer notes, and execution traces into the next bounded revision
@@ -321,7 +327,8 @@ When an update needs a comparison, include the following in the answer.
   decide. For benchmarks, specify how to capture token use and elapsed time per run.
 - **Results.** Cite the relevant outputs and explain the judgment. Give denominators for counts of
   checks passed and units for measurements. Explain gaps and omit unsupported differences. If a
-  decision depends on missing evidence, say how to obtain it.
+  decision depends on missing evidence, say how to obtain it. Report findings by purpose. A combined
+  score can hide a failed requirement.
 
 For updates, record the evidence supporting `provisional`, `accepted`, or `rejected` for each claim.
 Use [validation-checklist.md](references/validation-checklist.md) for the final review.

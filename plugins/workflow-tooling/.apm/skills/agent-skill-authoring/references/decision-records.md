@@ -122,6 +122,28 @@ Rationale:
 - Compressing `SKILL.md` by the same amount that was added applied the skill's own new
   over-constraint rule to itself.
 
+## 2026-12-27: Review by Purpose
+
+The [previous comparison](evaluation-notes.md#2026-12-27-evidence-for-each-claim) exposed two
+problems. Cases 3, 9 and 21 made routine advice depend on benchmark reporting. Case 26 passed every
+check even though the suggested repair assumed what an undocumented link did.
+
+Keep the 27 prompts for continuity. Freeze the [criteria](../evals/evals.json) and
+[review questions](../evals/review-guide.md) before a comparison. The six groups organize this suite
+by the decisions an author makes. They are local conventions. The
+[official evaluation guide](https://agentskills.io/skill-creation/evaluating-skills#writing-assertions)
+supports objective assertions alongside human review.
+
+Check the preservation of required behavior directly. For 3, a requested number of fields can
+coexist with fewer applicable actions. For 9 and 21, require evidence for claimed savings and test
+the underlying task even when there is no efficiency claim. For 26, check the proposed repair as
+well as the release decision. For 25 and 27, keep the review in words. Case 28 asks which
+conclusions remain possible when only one required measurement is missing.
+
+Record results under the criteria actually applied. Historical scores cannot establish the effect of
+changing the criteria. Use the [paired comparison](evaluation-notes.md#2026-12-27-review-by-purpose)
+to assess both snapshots on the same basis.
+
 ## 2026-12-27: Choose Evidence for Each Claim
 
 The [SkillOpt paper](https://arxiv.org/abs/2605.23904v2) uses improvement on a held-out score to
