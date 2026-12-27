@@ -122,6 +122,21 @@ Rationale:
 - Compressing `SKILL.md` by the same amount that was added applied the skill's own new
   over-constraint rule to itself.
 
+## 2026-12-27: Choose Evidence for Each Claim
+
+The [SkillOpt paper](https://arxiv.org/abs/2605.23904v2) uses improvement on a held-out score to
+select edits during optimization. We retired that framework from general authoring guidance. It
+remains part of the history of earlier reviews. The
+[Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills#writing-assertions)
+reserves assertions for objective checks and recommends human review for qualities that resist a
+pass/fail test.
+
+Use the [evaluation workflow](evaluation-workflow.md#choosing-evidence) to distinguish required
+behavior, judgments about usefulness and measured claims. A review can establish which sample gives
+clearer directions without timing data. It cannot establish a speedup. A missing required step still
+rules out the edit. Keep comparable inputs, independent review and evidence for decisions, including
+conflicting results. The review states are local maintenance conventions.
+
 ## 2026-12-27: Default to Portable Delivery
 
 A deployment name identifies where to check compatibility. Use the

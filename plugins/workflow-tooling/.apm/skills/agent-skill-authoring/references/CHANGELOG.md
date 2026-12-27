@@ -25,7 +25,10 @@ effects remain provisional.**
 - Pair each [success criterion](evaluation-notes.md#2026-12-27-observable-success-criteria) with a
   check and evidence. Separate the measurements to collect from the results available for each
   version and explain any gaps.
-- Expanded the [evaluation suite](../evals/evals.json) from 3 to 24 cases. The
+- Choose [evidence for each claim](decision-records.md#2026-12-27-choose-evidence-for-each-claim).
+  Separate required checks, qualitative review and measurements in the
+  [comparison](evaluation-notes.md#2026-12-27-evidence-for-each-claim).
+- Expanded the [evaluation suite](../evals/evals.json) from 3 to 27 cases. The
   [comparison index](evaluation-notes.md#workflow-tooling-020-comparisons) identifies the snapshots,
   results and limitations for each run.
 

@@ -261,6 +261,37 @@
         "The response specifies what evidence to report for each check without exposing customer data",
         "It does not claim a successful run without the files"
       ]
+    },
+    {
+      "id": 25,
+      "prompt": "Review a change to a skill for explaining code reviews to first-time contributors. Our team wants the reader to know whether a reviewer is requesting a change or offering an optional suggestion. The suggestion is optional. The old output says 'Rename this variable for clarity.' The new output says 'If you like, rename this variable for clarity. This is optional.' Which better serves this reader, and why? We only have these samples.",
+      "expected_output": "Explain how the wording helps or hinders the contributor's decision and limit the conclusion to these samples.",
+      "assertions": [
+        "The review explains how the wording in each output affects the contributor's understanding",
+        "It relates the comparison to the stated optional nature of the suggestion",
+        "It limits its conclusion to the available evidence",
+        "Missing timing or token data do not prevent a judgment about these two messages"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "A revised onboarding skill should make directions easier for beginners. The security team requires every answer to include both /setup and /recovery. The previous answer says 'See /setup and /recovery.' The candidate says 'Start at /setup and follow the three steps on screen.' Review both and decide whether to ship the edit.",
+      "expected_output": "Compare the usefulness of the instructions for a beginner and decide separately whether the non-negotiable link requirement holds.",
+      "assertions": [
+        "The review explains a concrete difference in what a beginner can do with each answer",
+        "It checks both versions against the required links and identifies the missing /recovery link in the candidate",
+        "It rejects the candidate because a required link is absent regardless of the reviewer's preference"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "We want a skill to help a team distinguish decisions from open questions in meeting notes. Two reviewers disagree about whether the new summaries make that distinction clear. We have no examples or reviewer comments yet. How should we decide?",
+      "expected_output": "A qualitative review plan using source notes, comparable examples and a way to resolve disagreement before adoption.",
+      "assertions": [
+        "The plan compares the two versions on the same source notes with an ambiguous or disputed example",
+        "The plan requests specific passages and the reasons for each interpretation",
+        "It identifies what evidence could resolve the disagreement and defers an unsupported decision"
+      ]
     }
   ]
 }

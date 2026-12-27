@@ -156,17 +156,16 @@ output format, or product portability.
 - [ ] previous and candidate skills are compared on the same representative tasks. Changes based on
       observed failures also face held-out prompts before claiming generalization.
 - [ ] each run starts from a clean context, without leftover authoring context
-- [ ] the plan specifies how to record pass counts or rates with the number of checks assessed,
-      total tokens and duration per run for both baseline and candidate
-- [ ] the report gives all three results for both versions, marks unavailable values as unknown with
-      a reason and omits unsupported deltas
-- [ ] the quality gain is judged against the token and time cost it adds
-- [ ] acceptance criterion is documented
-- [ ] rejected or inconclusive results block or narrow the change
-- [ ] a behavior-changing candidate missing required quality or cost evidence stays `provisional`
-      until the specified follow-up check resolves the gap
-- [ ] open-ended domains use documented human or model-based review when automatic verification is
-      unavailable
+- [ ] each claim has a decision criterion and an appropriate check, review question or measure
+- [ ] required constraints are checked independently of overall preference or aggregate scores
+- [ ] reviews identify the audience, reviewer, relevant evidence from each version and practical
+      effect, including material disagreements
+- [ ] counts of passed checks include a denominator. Unverified requirements remain visible.
+- [ ] benchmarks plan and report token use and duration per run for both versions. Missing values
+      have reasons and unsupported differences are omitted.
+- [ ] a confirmed violation of a required constraint rules out adoption
+- [ ] each accepted claim has supporting evidence. Unresolved claims remain provisional with a
+      specific follow-up. Missing cost evidence blocks any decision that depends on it.
 
 ### Records and Traceability
 
@@ -176,8 +175,7 @@ output format, or product portability.
       and links to detailed records rather than duplicating evidence or rationale
 - [ ] rejected edits and reasons are recorded when they inform future reviews
 - [ ] accepted behavioral changes can be traced to evidence or rationale
-- [ ] reviewer/optimizer-only notes are not shipped as runtime instructions unless they help task
-      execution
+- [ ] maintenance notes stay separate from instructions needed to perform the task
 - [ ] chronological history is not copied into `SKILL.md` as task instructions
 - [ ] protected or durable guidance is not overwritten by local cleanup edits
 
@@ -185,8 +183,7 @@ output format, or product portability.
 
 - [ ] `SKILL.md` size remains inspectable after the update
 - [ ] bulky evidence, rationale, and time-ordered history live outside runtime instructions
-- [ ] training/review cost is paid before deployment and does not require extra optimizer calls at
-      runtime
+- [ ] evaluation work does not add unnecessary steps to the deployed workflow
 - [ ] cross-product or cross-harness transfer is tested or explicitly marked as unverified
 
 ## Severity Guide
@@ -217,7 +214,7 @@ output format, or product portability.
 - underused supporting files
 - stale product metadata
 - unrecorded rejected edits when they would help future reviews
-- behavior-changing update accepted without recording its token and time cost
+- omitting available token or timing data from a requested benchmark
 - instructions that restate behavior the agent already performs reliably
 
 ## Useful Commands

@@ -73,8 +73,8 @@ description within 1,024 characters. Stop if held-out performance plateaus.
 
 ### Test cases
 
-Store in `evals/evals.json` inside the skill directory. A test case is a realistic prompt, a
-human-readable description of success, and optional input files.
+For reusable cases, store realistic prompts, descriptions of success and any input files in
+`evals/evals.json`. A focused review can also use paired outputs and written feedback.
 
 ```json
 {
@@ -95,20 +95,51 @@ human-readable description of success, and optional input files.
 }
 ```
 
-Start with 2-3 cases. Vary phrasing, cover at least one boundary condition, and use realistic
-context. Write assertions **after** seeing the first round of outputs; what "good" looks like is
-usually not knowable in advance.
+Start with 2-3 realistic cases, including a boundary condition. Explore examples to refine what
+success means. Before comparing versions, fix the criteria and separate any new observations from
+the original comparison. Keep unseen examples for claims that extend beyond the cases reviewed.
+
+### Choosing evidence
+
+For each claim, identify the decision a user needs to make and the evidence that would change it.
+
+| Question | Evidence | How to report it |
+| - | - | - |
+| Did the summary retain every required link? | Compare links with the source. | List missing links and report the count preserved out of the total. |
+| Does the summary help a reader act? | Review each version for the same reader and task. | Cite the wording and explain what the reader can do with it. |
+| Did the edit reduce latency? | Time comparable runs with the same inputs and settings. | Report durations, variation and any limits on comparison. |
+
+For a mixed task, check mandatory constraints first. Keep the judgment about usefulness separate. A
+clearer summary that drops a required link fails the update. A favorable review cannot establish an
+unmeasured speedup.
+
+### Reviewing intent
+
+Ask a reviewer familiar with the audience to compare the outputs, hiding version labels where
+practical. Record who reviewed them, including whether a model assisted. Use the same question for
+both. Cite the relevant passages or actions, explain the effect, and note any counterexample or
+unresolved disagreement. A model's preference alone cannot establish what an actual user prefers.
+
+For example, suppose first-time customers must know whether to retry a failed payment. The source
+says the transfer is pending and a retry could duplicate it. One message says “Processing.” The
+other says “Your payment is pending. Wait for confirmation before trying again.” The second gives
+the reader a safe next step supported by the source. Check a declined payment separately before
+generalizing this advice. If the source gives no retry policy, investigate before endorsing it.
+
+Save concrete feedback alongside the outputs. If reviewers disagree about an important point,
+identify the assumption in dispute and seek evidence from the intended audience or task owner. Keep
+the affected claim provisional until resolved.
 
 ### Baseline comparison
 
 Run each case **with the skill** and **without it** to measure the skill's contribution. For an
 update, compare snapshots of the **candidate** and **previous version**, including any referenced
 files. Record the versions and use the same model, effort, client, permissions, evaluator, case
-inputs, and assertions for both.
+inputs and review criteria for both.
 
-In the comparison plan, pair each success criterion with an observable check and the evidence that
-would show it passed. For both baseline and candidate, specify how to record the number of checks
-passed out of those assessed, total tokens and elapsed time per run.
+For a benchmark, plan how to capture total tokens and elapsed time per run for each version. Decide
+which measurements affect acceptance. When the task only calls for a review of supplied outputs, use
+the available evidence and limit conclusions to what it establishes.
 
 Every run must start with a clean context. Leftover context from authoring the skill masks gaps in
 the written instructions. Use a fresh session and workspace per run. Verify that discovery or
@@ -133,7 +164,8 @@ csv-analyzer-workspace/
     `-- benchmark.json
 ```
 
-Only `evals/evals.json` is authored by hand; the rest is produced during the run.
+In this example the author supplies the cases. Store run artifacts and review notes outside the
+skill directory.
 
 ### Assertions and grading
 
@@ -142,9 +174,9 @@ report includes at least 3 recommendations"). Avoid vague ("the output is good")
 exactly the phrase ...") assertions. Qualities like writing style or visual design are better caught
 in human review than decomposed into pass/fail checks.
 
-Grading records PASS/FAIL with evidence that quotes or references the actual output. Require
-concrete evidence for a PASS; a section titled "Summary" containing one vague sentence is a FAIL.
-Use scripts rather than LLM judgment for mechanical checks.
+For objective checks, record PASS or FAIL with evidence from the output. Mark an unperformed check
+as unverified and explain why. Use scripts for mechanical checks where practical. A case about
+judgment can use a review question and written findings without a pass count.
 
 Score the same assertions in both arms. If a case's expectations conflict with the applicable
 specification, record the discrepancy and score any supplemental check separately for both arms. Use
@@ -153,9 +185,9 @@ the intended validation actually ran when the task requires it.
 
 ### Cost and benefit
 
-Report the results for both baseline and candidate. For each run, record the pass count or rate with
-the number of checks assessed, `total_tokens` and `duration_ms`. Mark each unavailable value as
-unknown, explain why and omit any delta that lacks comparable measurements.
+Report evidence for both versions. When scoring checks, report the number passed out of those
+assessed and identify unassessed requirements. When benchmarking runs, record `total_tokens` and
+`duration_ms` per run. Mark unavailable values unknown, explain why and omit unsupported deltas.
 
 For example, suppose each run has six checks. The skill passes five on average and the baseline
 passes two. This `benchmark.json` example converts milliseconds to seconds and subtracts the
@@ -179,12 +211,10 @@ baseline mean from the candidate mean for each metric.
 }
 ```
 
-Judge the change against the task's quality and cost criteria. Include tool calls and repeated
-checks when they explain a time or token increase. If required quality or cost evidence is missing,
-keep the change provisional and name the measurement still needed.
-
-For version comparison, add a **blind A/B**: present both outputs to a judge without revealing which
-version produced them. Two outputs can pass every assertion and still differ in overall quality.
+Explain material costs, including any retries visible in the trace. A missing timer blocks a
+no-slowdown claim. It does not prevent reviewing the wording of the same output. If the user
+requires both, defer adoption until both are established unless a known violation already rules the
+edit out.
 
 ### Pattern analysis
 
@@ -210,7 +240,7 @@ Use failed checks, reviewer feedback and traces to choose one bounded revision a
   X, NEVER do Y".
 - **Bundle repeated work** into `scripts/` when runs keep reinventing it.
 
-Stop when feedback is consistently empty or iterations stop producing measurable improvement.
+Stop when further iterations yield no new evidence of improvement.
 
 ## Optional Client Examples
 

@@ -17,8 +17,7 @@ Create and review skills by separating four layers clearly:
 2. **Shared authoring practices**: Recommendations from standard-site authoring guidance and
    cross-product experience, not spec requirements
 3. **Product-specific practices**: Behavior specific to a client and how the skill is delivered
-4. **Evidence-based iteration**: Evaluation and review criteria for updating existing skills from
-   measured results
+4. **Evidence-based iteration**: Evaluate changes using observed results and reasoned reviews
 
 Never present a product-specific convention or a recommended practice as if it were part of the
 Agent Skills standard.
@@ -31,8 +30,7 @@ Use these sources in this order:
 2. Agent Skills standard-site authoring and evaluation guidance for recommended practice
 3. Product documentation for the target client and delivery method
 4. Product-maintained example repositories for implementation patterns
-5. Research sources such as SkillOpt, and vendor model-prompting guides, for additional review
-   rationale
+5. Vendor model-prompting guides for additional context about the target model
 
 Standard-site authoring guidance is authoritative for practice but adds no validation rules. Vendor
 model-prompting guides describe one model on one harness; cite them as fixed-target evidence, never
@@ -168,11 +166,11 @@ For each instruction, ask whether the agent would get this wrong without it. If 
 - **Match specificity to fragility.** Be prescriptive where an operation is fragile or a sequence is
   mandatory. Where several approaches work, state the outcome and the reason instead of the steps,
   and leave the path to the agent.
-- **Use observable verification.** For each success criterion, specify the passing result, the check
-  that verifies it and the evidence to report. For example, if every link must resolve, run a link
-  checker and report the number checked and any broken targets. Pass only if all links were checked
-  and none were broken. Run the check before reporting success and explain any blocker. Use target
-  runs to identify repeated rules and generic re-checks that can be removed.
+- **Use observable verification.** For each criterion, say what would demonstrate success and how to
+  verify it. For example, check every link and report any broken targets. For audience fit, review a
+  passage against the reader's needs and explain the effect of the wording. Run the applicable
+  checks before reporting success and explain any blocker. Use target runs to identify repeated
+  rules and generic re-checks that can be removed.
 - **State success criteria and stopping conditions.** Define the requested deliverables and the
   evidence that each is complete. Continue through recoverable failures within scope and existing
   authorization. Report a blocker when the remaining work needs missing input or permission, or when
@@ -199,42 +197,34 @@ any unverified product behavior in the validation notes.
 
 ## Update Review
 
-Use this section when updating or reviewing an existing skill. The axes combine standard-site
-evaluation guidance with SkillOpt, which treats a skill as an external, trainable text state for a
-fixed target model and harness. Use them for review discipline; none of them are format
-requirements.
+For a non-trivial update, identify what should improve for the user and what must continue to work.
+Use representative inputs, outputs, traces or review findings to justify a focused edit. Check
+whether a reported problem recurs before generalizing from it.
 
-For non-trivial updates, check these axes:
+Compare the previous and proposed versions on the same tasks in fresh contexts. Keep the client,
+model, effort, permissions and evaluator fixed. Record requested and observed settings, including
+unknowns. If the target changes, rerun the previous version there. Use unseen cases to test claims
+of generalization. Limit portability claims to the deployments supported by the evidence.
 
-- **Fixed target**: Record client version, delivery, visible fields, invocation, tools, evaluator,
-  and requested and observed model and effort. Mark unknown values explicitly. When the target
-  changes, rerun the unchanged skill there before testing edits.
-- **Evidence**: Base edits on representative prompts, trajectories, logs, outputs, verifier results,
-  or reviewer judgments.
-- **Success/failure separation**: Repair systematic failures and preserve reusable success patterns
-  without merging anecdotal one-offs into rules.
-- **Bounded edits**: Prefer small add/delete/replace changes over rewrites, and treat deletion as a
-  first-class edit rather than a cleanup step.
-- **Validation gate**: Compare both versions on identical representative tasks in fresh sessions
-  with the same model, harness, effort, and evaluator. Reserve held-out prompts to check
-  generalization before adopting a rule based on observed failures.
-- **Explicit review state**: Classify a behavior-changing candidate as `provisional` until the
-  validation gate passes, then as `accepted` or `rejected`. A provisional update may be distributed
-  when an immediate correction is required, but do not claim that it improves behavior and keep its
-  follow-up evaluation explicit.
-- **Cost accounting**: In any acceptance plan, specify how to record checks passed out of the total,
-  total tokens and elapsed time per run for both versions. A deletion can earn acceptance by
-  preserving required behavior at lower cost. Reject regressions in required checks.
-- **Rejected edits**: Record rejected changes and why, when that will help future reviews.
-- **Record/runtime separation**: Put changelogs, evaluation notes, rejected edits, and decision
-  records in `references/`; promote only validated runtime rules into `SKILL.md`.
-- **Traceability**: Keep the evidence behind accepted changes recoverable without turning history
-  into task instructions.
-- **Generalization**: Encode reusable procedures, tool policies, applicability conditions, output
-  constraints, and failure modes, not task-specific answers.
-- **Transfer**: If the skill claims portability, test or document each intended product or harness.
-- **Compactness**: Keep runtime instructions inspectable; keep bulky evidence and reviewer rationale
-  out of activation-time instructions.
+Choose evidence for each criterion before comparing the versions.
+
+- **Requirements.** Check observable facts against the source or a test. Report failures separately.
+- **Judgment.** For intent, tone or tradeoffs, ask a specific question about the user's goal. Cite
+  both outputs and explain the practical difference. A reasoned review can establish improvement
+  without a numerical score.
+- **Measurements.** Measure quantities in comparable units. Track total tokens and elapsed time for
+  each version when benchmarking runs. Require cost evidence for efficiency claims or budgets.
+
+Combine these methods when relevant. Decide each claim separately.
+
+- `accepted` when required behavior holds and the evidence shows the intended benefit, accounting
+  for material tradeoffs. Equivalent quality at lower cost can justify a deletion.
+- `rejected` when the edit breaks a requirement or the evidence rules out the intended benefit.
+- `provisional` when required evidence is missing or conflicting. Name the check that could resolve
+  it. An urgent correction can ship provisionally without claiming proven improvement.
+
+Keep review evidence and useful reasons for rejecting alternatives in maintenance records under
+`references/`. Keep only guidance needed for the task in the active instructions.
 
 For the full checklist, use [validation-checklist.md](references/validation-checklist.md). This
 skill demonstrates the maintenance-record subset with [CHANGELOG.md](references/CHANGELOG.md),
@@ -301,13 +291,12 @@ output quality separately, and always against a baseline.
 1. Collect realistic prompts, including near-miss prompts that should *not* trigger the skill
 2. Run each prompt with the skill and again without it, or against the previous version, starting
    from a clean context every time
-3. Record pass rate together with token count and duration for both sides
-4. Require preserved checks and either better quality at justified cost or equal quality at lower
-   cost
+3. Apply the same checks, review questions and relevant measurements to both versions.
+4. Explain how the differences affect the user's goal. Apply the [update review](#update-review)
+   criteria to the evidence.
 5. Feed failed checks, reviewer notes, and execution traces into the next bounded revision
 
-Until step 4 passes, label the candidate `provisional`; syntax validation alone does not change that
-state to `accepted`.
+Format validation alone cannot establish a behavioral improvement.
 
 Context left over from authoring a skill hides gaps in the written instructions. Evaluate in a fresh
 session or subagent with minimal leaked context: pass the skill and a user-like request, do not tell
@@ -328,11 +317,11 @@ referenced files exist and necessary scripts work. State which checks remain unv
 
 When an update needs a comparison, include the following in the answer.
 
-- **Plan.** Even if no runs exist, state what to record for each version on every run. Count checks
-  passed out of those assessed, read total tokens from the usage log and measure elapsed time.
-- **Results.** For completed runs, report those three values for both versions with units. Mark
-  missing measurements as unknown, explain why and omit unsupported differences. If a decision
-  depends on a missing value, keep the change provisional and say how to obtain it.
+- **Plan.** State what to preserve and improve, what evidence to collect for each version and how to
+  decide. For benchmarks, specify how to capture token use and elapsed time per run.
+- **Results.** Cite the relevant outputs and explain the judgment. Give denominators for counts of
+  checks passed and units for measurements. Explain gaps and omit unsupported differences. If a
+  decision depends on missing evidence, say how to obtain it.
 
 For updates, record the evidence supporting `provisional`, `accepted`, or `rejected` for each claim.
 Use [validation-checklist.md](references/validation-checklist.md) for the final review.

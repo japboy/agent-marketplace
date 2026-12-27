@@ -6,7 +6,7 @@ update/audit context, not runtime instruction.
 ## Workflow-tooling 0.2.0 comparisons
 
 [PR #36](https://github.com/japboy/agent-marketplace/pull/36) updates the plugin from 0.1.1 to
-0.2.0. The six comparisons below tracked development of that single release. The first two started
+0.2.0. The seven comparisons below tracked development of that single release. The first two started
 from the same published baseline. Later comparisons started from working snapshots. Each arrow
 identifies the tested files by SHA-256 prefix.
 
@@ -18,11 +18,85 @@ identifies the tested files by SHA-256 prefix.
 | [Model guidance and history](#2026-12-27-model-guidance-and-history) | 1–15 | `REFERENCE.md` | `2539b8af` → `479597fd` |
 | [Portable delivery by default](#2026-12-27-portable-delivery-by-default) | 1–20 | `SKILL.md` | `61db889a` → `85eee870` |
 | [Observable success criteria](#2026-12-27-observable-success-criteria) | 1–24 | `SKILL.md` | `85eee870` → `9b2c6fd6` |
+| [Evidence for each claim](#2026-12-27-evidence-for-each-claim) | 1–27 | `SKILL.md` | `9b2c6fd6` → `bc54504a` |
 
 Read scores within each comparison. The case set, validator and available references changed between
 runs. The 20-case run compared the model guidance snapshot with the portable delivery draft. The
 published baseline was evaluated only on the earlier case sets. Follow-up checks are reported
 separately. Version numbers attached to `skills-ref` identify the validator distribution.
+
+## 2026-12-27 Evidence for each claim
+
+**Decision.** The
+[choice of evidence](decision-records.md#2026-12-27-choose-evidence-for-each-claim) is **accepted**
+for the reviewed intent examples. Broader quality, user preference and efficiency claims remain
+**provisional**.
+
+Compared `d69dfe35acbd6a204263f1db294f4bf44ff35b6f` with the staged candidate (`SKILL.md` SHA-256
+`bc54504a59da5eec8c435b5cc8ecad7b2063745b6c199f5dee60f3eada7ed52e`). Only maintenance records
+changed after the snapshots were taken.
+
+### What readers could decide
+
+Independent model reviewers received the same prompts and paired answers in shuffled order without
+version labels. The author checked their findings against the outputs. These are model judgments. No
+end users participated.
+
+- **Optional suggestion (25).** Both explained why “Rename this variable” sounds mandatory. The
+  candidate explicitly said the contributor could leave the name unchanged. The baseline also
+  offered a shorter rewrite, then added a benchmark plan irrelevant to this sample.
+- **Required link (26).** Both rejected the clearer instructions because they omitted `/recovery`.
+  The candidate's proposed fix assumed the link restores access. The baseline qualified its
+  assumption. Verify the destination before recommending either rewrite.
+- **Disputed meeting notes (27).** The baseline asked reviewers to quote passages and check them
+  against the notes. The candidate also asked what readers would do next, identified assumptions to
+  resolve and suggested consulting intended readers if interpretations diverged. This gives the team
+  a next step even when the source is clear.
+- **Three unseen Japanese prompts.** Both distinguished a 15:00 status update from a recovery
+  promise. In a handoff review, both allowed several valid actions. The candidate separated missed
+  requirements from ease of choosing an action and requested counterexamples. In a maintenance
+  notice, both withheld adoption without timing evidence. The baseline more clearly proposed testing
+  whether moving the urgent instruction later hurt readability.
+
+### Checks and measurements
+
+Kept [cases 1–24](../evals/evals.json) and their assertions unchanged. Cases 25–27 check for
+specific evidence in the review. The counts do not measure how helpful the advice was. Each main
+case ran once per snapshot. The last three rows are separate. Tokens include cached input. Seconds
+sum individual CLI durations, including time spent on concurrent runs.
+
+| Cases | Checks passed | Total tokens | Seconds |
+| - | -: | -: | -: |
+| Existing 1–24 | 92/93 → 89/93 | 1,928,851 → 1,780,133 | 555.641 → 509.810 |
+| New 25–27 | 9/10 → 10/10 | 167,231 → 166,211 | 54.271 → 49.050 |
+| **Main total** | **101/103 → 99/103** | **2,096,082 → 1,946,344** | **609.912 → 558.860** |
+| Japanese prompts | Written review only | 169,266 → 164,327 | 54.190 → 50.626 |
+| Two extra trials each of 2 and 3 | 17/20 → 16/20 | 262,569 → 260,619 | 76.683 → 79.444 |
+| Explicit cost requests for 3 and 21 | 9/9 → 8/9 | 114,886 → 115,075 | 46.509 → 43.861 |
+
+Cached input fell by 150,638 tokens, slightly more than the total decrease of 149,738. The remaining
+tokens increased by 900. A single paired run cannot establish faster or cheaper execution.
+
+- **Cost reporting.** The candidate omitted token and time tracking in 3 and 21 and made it
+  conditional in 9. All three lost the original check. Both versions still rejected a missing
+  required link in 22 and withheld acceptance when the timer failed in 23. Adding an explicit
+  request to benchmark runtime cost without sacrificing quality elicited both measurements in both
+  versions of 3 and 21. These follow-ups do not replace the original results.
+- **Repeatability.** In 2, each version explicitly identified the missing usage cue in one of three
+  runs. In 3, the original recording instruction appeared once in the baseline and never in the
+  candidate across three trials. A reviewer counted unknown values as instructions in two baseline
+  repeats. Applying the same explicit-plan rule as the main trial excluded both.
+- **Unsupported generalization.** In one repeat of 3 and again in its cost follow-up, the candidate
+  drafted the requested fixed five-step rollback rule despite limited evidence. It kept the edit
+  provisional. Before claiming reliable handling of such requests, test whether fresh examples
+  distinguish a formatting preference from an operational requirement.
+
+Requested `gpt-6.2-sol` at medium effort in Codex CLI 0.177.4. The event logs did not confirm the
+effective model or effort. Each answer used a fresh session and workspace with one explicitly
+selected snapshot, bundled references, no user configuration, no web access and no grading hints.
+Only cases 1, 16 and 17 allowed artifact creation. The pinned validator independently checked all
+six generated skills. The Gemini weekly quota was exhausted. The runs do not test automatic
+selection or establish effects across models.
 
 ## 2026-12-27 Observable success criteria
 

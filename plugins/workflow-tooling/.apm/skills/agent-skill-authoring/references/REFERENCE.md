@@ -303,36 +303,6 @@ Check where the skill comes from and how the user invokes it:
   separately in the intended local or remote deployment. Test long skills against the client’s
   separate per-read, preloaded body and shared listing budgets.
 
-## Research and Evaluation Sources
-
-Use research sources to improve review discipline, not to define syntax.
-
-The standard site now publishes the primary evaluation procedure; see
-[evaluation-workflow.md](evaluation-workflow.md). SkillOpt remains useful as supplementary rationale
-for *why* that discipline works, and it supplies vocabulary the standard pages do not, such as
-rejected-edit buffers and optimizer/runtime separation. It is no longer the primary source for how
-to evaluate a skill.
-
-- [SkillOpt: Executive Strategy for Self-Evolving Agent Skills](https://arxiv.org/html/2605.23904v2) -
-  arXiv HTML for the May 25, 2026 v2 paper
-- [SkillOpt source package](https://arxiv.org/e-print/2605.23904v2) - official arXiv source used to
-  verify method and appendix details
-
-SkillOpt-backed evaluation concepts:
-
-- skills are an external text state for a fixed target model and execution harness
-- scored rollouts provide evidence for edits
-- success and failure trajectories should be analyzed separately before merging candidate edits
-- edits should be bounded add/delete/replace changes rather than uncontrolled rewrites
-- candidate skills should pass a validation gate before acceptance
-- rejected edits are useful negative feedback and should remain traceable
-- durable optimizer/reviewer guidance should stay separate from deployed runtime instructions unless
-  it is useful to the target model
-- final skills should remain compact, inspectable, procedural, and generalizable rather than
-  instance-specific
-- transfer should be evaluated explicitly when portability across models, harnesses, or products is
-  claimed
-
 ## Model and Harness Guidance Sources
 
 Vendor prompting guides describe how a *specific* model behaves. Treat them as fixed-target
@@ -488,38 +458,16 @@ skill root.
 
 These are useful practices, not specification requirements unless the standard states them directly.
 
-## Update Review Model
+## Update Review
 
-Use this model when evaluating a proposed skill update. It combines the standard-site evaluation
-procedure in [evaluation-workflow.md](evaluation-workflow.md) with SkillOpt's review vocabulary:
-
-1. **Fixed target**: Identify the target model/product/harness and evaluator. Do not attribute gains
-   to a skill if those variables also changed.
-2. **Evidence**: Collect representative successes, failures, traces, prompts, outputs, or verifier
-   results.
-3. **Pattern extraction**: Prefer recurring patterns over single examples. Separate failure repairs
-   from success reinforcements.
-4. **Bounded edits**: Use small add/delete/replace changes with explicit scope. Avoid broad rewrites
-   unless the existing skill is structurally unsalvageable.
-5. **Validation gate**: Compare previous and candidate skills on held-out or at least representative
-   prompts before accepting behavior-changing edits, from a clean context each run. Record token
-   count and duration alongside quality, and weigh the gain against the added cost rather than
-   treating cost as neutral.
-6. **Rejected-edit memory**: Record rejected changes and the reason or evidence against them.
-7. **Compactness**: Keep the deployed skill auditable; move rationale and bulky evidence out of
-   runtime instructions.
-8. **Generalization**: Encode procedural knowledge, not one-off answers or benchmark-specific
-   artifacts.
-9. **Transfer**: If a skill claims portability, test or document each intended product/harness.
-10. **Separation**: Keep reviewer/optimizer guidance separate from target-agent runtime instructions
-    unless it is useful during task execution.
+Use the [evaluation workflow](evaluation-workflow.md) to choose checks, review questions and
+measurements for the intended outcome. The [review states](../SKILL.md#update-review) and record
+layout below are local maintenance conventions.
 
 ### Recommended Record Layout
 
-SkillOpt does not prescribe a `CHANGELOG.md` convention, but it does separate the compact deployed
-skill from optimizer-side state, rejected-edit buffers, and edit trace reports. In Agent Skills
-terms, that maps best to keeping runtime rules in `SKILL.md` and maintenance records in
-`references/`.
+Keep task instructions in `SKILL.md`. Store maintenance records in `references/` when future
+reviewers need to recover the evidence or rationale.
 
 Recommended structure:
 
@@ -590,7 +538,7 @@ For skill updates or audits only, see:
    `references/`
 10. Treating a single vendor's model-specific prompting guidance as a portable Agent Skills
     authoring rule
-11. Measuring only whether a skill improves quality, without recording the token and time cost it
-    adds
+11. Claiming efficiency gains without comparable cost evidence, or treating a checklist score as
+    proof that a response serves its intended audience
 12. Adding rules to fix every observed failure until the skill is over-constrained, instead of
     testing whether deleting instructions helps
