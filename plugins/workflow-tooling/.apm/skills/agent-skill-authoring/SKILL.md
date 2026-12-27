@@ -27,9 +27,9 @@ Find a real request, the intended result and a similar request outside the skill
 examples, existing procedures and past corrections to identify decisions the agent needs help
 making. Ask for missing details only when they would change the result.
 
-- **Creating a skill** — Draft the smallest useful `SKILL.md`. Give it a recognizable name and
-  describe when to use it in the user's vocabulary. Explain what to inspect, which decisions matter,
-  what to produce and how to check it.
+- **Creating a skill** — Draft the smallest useful `SKILL.md`. Prefer a noun phrase that names the
+  capability. Describe what the skill does and when to use it in the user's vocabulary. Explain what
+  to inspect, which decisions matter, what to produce and how to check it.
 - **Reviewing a skill** — Trace a request through the existing instructions and resources. Identify
   what works and what could go wrong. For each finding, cite the relevant passage or observed
   result, explain the effect and suggest a concrete correction. Distinguish format errors from
@@ -70,12 +70,17 @@ making. Ask for missing details only when they would change the result.
 - [ ] For scripts, test representative inputs and failure paths. Check that resolved paths stay
       within the intended directories. Validate proposed changes before destructive operations.
 
-For example, a skill in `summarize-decisions/` could start with this complete file.
+For readability, keep short YAML values inline. In any field with long prose, prefer `>` to wrap
+text across lines. Use `|` when line breaks carry meaning.
+
+For example, save the following as `meeting-decision-extraction/SKILL.md`.
 
 ```markdown
 ---
-name: summarize-decisions
-description: Extract agreed decisions and open questions from meeting notes. Use when preparing a decision summary after a meeting.
+name: meeting-decision-extraction
+description: >
+  Extract agreed decisions and open questions from meeting notes. Use when
+  preparing a decision summary after a meeting.
 ---
 
 Summarize each agreed decision with the passage that supports it. Put proposals that lack agreement
