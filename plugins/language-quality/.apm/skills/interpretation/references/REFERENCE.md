@@ -45,5 +45,11 @@ constrains their choices? Profiles, personal recollections, session memory and p
 possible sources of evidence. Each can be incomplete or out of date. The agent may also have to
 account for its own work and correct an earlier answer.
 
-The analogy with plan knowledge guides the investigation. How much context to include depends on
-what each listener wants to understand. These are design choices for this skill.
+When the agent is the listener, the user's purpose helps it recognize what a satisfactory result
+would look like. The current request and relevant prior agreements determine which choices the user
+has delegated. For example, a request to diagnose a problem and a request to repair it can share a
+purpose while calling for different work.
+
+When the agent explains something to others, each listener's purpose guides how much of the context
+to convey. These applications of plan knowledge to agent behavior are design choices for this skill.
+The sources above do not define an agent's authority to act.
