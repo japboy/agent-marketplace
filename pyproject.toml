@@ -8,7 +8,8 @@ dependencies = []
 [dependency-groups]
 dev = [
     "pyyaml==6.0.5",
-    "skills-ref==0.1.1",
+    # The PyPI namesake is published independently of the Agent Skills project.
+    "skills-ref @ git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref",
 ]
 
 [tool.uv]

@@ -1,218 +1,67 @@
-# Evaluation Workflow
+# Quantitative Evaluation
 
-Concrete procedures for measuring whether a skill triggers correctly and whether it improves output
-quality. These are standard-site recommendations, not specification requirements.
+Use this guide when creating or reviewing a skill whose success depends on a measurable outcome. Ask
+what decision the number will change. A request for three recommendations sets an output
+requirement. You can check it directly. A goal of reducing how often reviewers must correct the
+recommendations calls for a measure across cases.
 
-Primary sources:
+## Define the criterion before testing
 
-- [Optimizing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions)
-- [Evaluating skill output quality](https://agentskills.io/skill-creation/evaluating-skills)
+When creating a skill, describe how someone could verify the goal. When reviewing one, check whether
+its existing measure answers the user's question. Could the skill improve the number while making
+the outcome worse?
 
-Measure two things separately: whether the agent invokes the skill on the prompts it should, and
-whether the output is better when it does. A skill that triggers is not a skill that works.
+- Identify the tasks, users and conditions the result should cover.
+- Define one observation, the evidence needed to judge it and the unit of measurement. For a rate,
+  specify the numerator and denominator, including how to handle retries and exclusions.
+- Identify what must stay true even if the measure improves. Check those conditions separately.
+- Use the user's stated limits. If a tradeoff affects acceptance, agree on the target and acceptable
+  errors with the user before judging results. Label proposed limits as proposals.
 
-## Trigger Evaluation
+### Example — finding duplicate invoices
 
-Tests how well the `description` helps the target client select the skill implicitly. Check explicit
-invocation and discovery settings separately when those are part of the change.
+Suppose the user wants a skill to find at least 95% of duplicate invoices in a reviewed batch
+without flagging any legitimate invoice for removal. Each invoice has a unique ID. The reviewer
+marks which IDs to keep and which are duplicates before the test.
 
-### Query set
+- Divide the number of distinct duplicate IDs correctly flagged by the total number of duplicate IDs
+  in the reviewer's list. Count each ID once, even if the skill reports it repeatedly.
+- Separately count flagged IDs that the reviewer marked to keep.
+- Finding 19 of 20 duplicates meets the 95% target. Flagging one legitimate invoice still violates
+  the user's limit.
+- A batch with no duplicates can expose false alarms. It cannot establish the detection rate.
 
-Aim for about 20 labeled queries: 8-10 `should_trigger: true` and 8-10 `should_trigger: false`.
+## Run a test when the decision needs results
 
-```json
-[
-  {
-    "query": "I've got a spreadsheet in ~/data/q4_results.xlsx with revenue in col C - can you add a profit margin column?",
-    "should_trigger": true
-  },
-  { "query": "whats the quickest way to convert this json file to yaml", "should_trigger": false }
-]
-```
+If the task is to design criteria, a test plan may be enough. To assess performance, use
+representative cases with known expectations. Include difficult cases and plausible exceptions. For
+examples of prompts, inputs and verifiable assertions, see the Agent Skills guide to
+[evaluating skill outputs](https://agentskills.io/skill-creation/evaluating-skills).
 
-- Vary phrasing (formal, casual, typos), explicitness (naming the domain vs describing the need),
-  detail, and number of steps.
-- The most useful positives are ones where the skill helps but the connection is not obvious from
-  the query alone.
-- The most valuable negatives are **near-misses** that share keywords or concepts but need something
-  different. Obviously irrelevant queries test nothing.
-- Include realistic context: file paths, personal framing, column names, typos.
+Use fresh sessions for independent trials. If results vary, decide how to combine repeated trials
+before running them. Keep the number of distinct cases visible alongside the number of runs.
 
-### Measurement
+Compare versions only when the decision depends on a change. Run both versions on the same cases
+with the same model, client settings, tools and permissions. If examples guide revisions, reserve
+fresh cases to check whether the change works beyond those examples.
 
-Model behavior is nondeterministic. Run each query about 3 times and compute a **trigger rate**. A
-positive query passes above a threshold (0.5 is a reasonable default); a negative query passes below
-it.
+## Measure automatic selection only when it matters
 
-### Avoiding overfitting
+Check that the client supports automatic selection, the intended skill is enabled and the field
+being tested is visible to the model. Keep explicit invocations separate. A correct output alone
+does not establish which skill the agent selected.
 
-Split the query set and keep the split fixed across iterations:
+Label realistic prompts in advance. Include indirect requests that need the skill and similar
+requests that use the same terms but need a different task. See the Agent Skills guide to
+[testing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions).
 
-- **Train (~60%)**: the only set used to identify failures and guide edits.
-- **Validation (~40%)**: held out, used only to check that changes generalize.
+Use an invocation event, trace or client indicator to establish selection. Report missed activations
+among observable in-scope trials and false activations among observable out-of-scope trials
+separately. List trials with unknown selection in each group.
 
-Both sets need a proportional mix of positives and negatives.
+## Report what the evidence supports
 
-Loop: evaluate on both sets, identify train-set failures, revise, repeat. Select the iteration with
-the best **validation** pass rate. The best description is often not the last one produced, because
-later iterations overfit to the train set.
-
-Revision guidance:
-
-- Positives failing: the description is too narrow. Broaden the scope or add context about when the
-  skill is useful.
-- Negatives triggering: the description is too broad. Clarify the boundary against adjacent
-  capabilities.
-- Do not paste keywords from failed queries; that is overfitting. Address the general category those
-  queries represent.
-- If several incremental edits fail, try a structurally different framing.
-- Re-check the 1024-character limit. Descriptions grow during optimization.
-
-About five iterations is usually enough. If nothing improves, the queries may be the problem rather
-than the description.
-
-## Output-Quality Evaluation
-
-### Test cases
-
-Store in `evals/evals.json` inside the skill directory. A test case is a realistic prompt, a
-human-readable description of success, and optional input files.
-
-```json
-{
-  "skill_name": "csv-analyzer",
-  "evals": [
-    {
-      "id": 1,
-      "prompt": "I have a CSV of monthly sales in data/sales_2025.csv. Find the top 3 months by revenue and make a bar chart.",
-      "expected_output": "A bar chart image showing the top 3 months by revenue, with labeled axes and values.",
-      "files": ["evals/files/sales_2025.csv"],
-      "assertions": [
-        "The output includes a bar chart image file",
-        "The chart shows exactly 3 months",
-        "Both axes are labeled"
-      ]
-    }
-  ]
-}
-```
-
-Start with 2-3 cases. Vary phrasing, cover at least one boundary condition, and use realistic
-context. Write assertions **after** seeing the first round of outputs; what "good" looks like is
-usually not knowable in advance.
-
-### Baseline comparison
-
-Run each case **with the skill** and **without it** to measure the skill's contribution. For an
-update, compare snapshots of the **candidate** and **previous version**, including any referenced
-files. Record the versions and use the same model, effort, client, permissions, evaluator, case
-inputs, and assertions for both.
-
-Every run must start with a clean context. Leftover context from authoring the skill masks gaps in
-the written instructions. Use a fresh session and workspace per run. Verify that discovery or
-explicit loading reaches only the intended skill snapshot. Record the activation method.
-
-When migrating a model or client, first evaluate the unchanged skill in the new environment. Then
-use that result as the baseline for the candidate in the same environment. Re-measure any effort
-changes on representative cases and record the exact model, client, effort, and settings that
-affected behavior.
-
-Workspace layout, one directory per iteration:
-
-```text
-csv-analyzer/
-|-- SKILL.md
-`-- evals/evals.json
-csv-analyzer-workspace/
-`-- iteration-1/
-    |-- eval-top-months-chart/
-    |   |-- with_skill/{outputs/,timing.json,grading.json}
-    |   `-- without_skill/{outputs/,timing.json,grading.json}
-    `-- benchmark.json
-```
-
-Only `evals/evals.json` is authored by hand; the rest is produced during the run.
-
-### Assertions and grading
-
-Good assertions are programmatically or observably verifiable ("The output file is valid JSON", "The
-report includes at least 3 recommendations"). Avoid vague ("the output is good") and brittle ("uses
-exactly the phrase ...") assertions. Qualities like writing style or visual design are better caught
-in human review than decomposed into pass/fail checks.
-
-Grading records PASS/FAIL with evidence that quotes or references the actual output. Require
-concrete evidence for a PASS; a section titled "Summary" containing one vague sentence is a FAIL.
-Use scripts rather than LLM judgment for mechanical checks.
-
-Score the same assertions in both arms. If a case's expectations conflict with the applicable
-specification, record the discrepancy and score any supplemental check separately for both arms. Use
-observable task completion as evidence. For example, inspect the delivered artifact and confirm that
-the intended validation actually ran when the task requires it.
-
-### Cost and benefit
-
-Record `total_tokens` and `duration_ms` per run, and aggregate per configuration into
-`benchmark.json` with the delta between them:
-
-```json
-{
-  "run_summary": {
-    "with_skill": { "pass_rate": { "mean": 0.83 }, "tokens": { "mean": 3800 } },
-    "without_skill": { "pass_rate": { "mean": 0.33 }, "tokens": { "mean": 2100 } },
-    "delta": { "pass_rate": 0.50, "time_seconds": 13.0, "tokens": 1700 }
-  }
-}
-```
-
-The delta is the acceptance signal: what the skill costs against what it buys. A skill that adds 13
-seconds for a 50-point pass-rate gain is worth it; one that doubles token usage for a 2-point gain
-is not. Standard deviation is meaningful only with multiple runs per case.
-
-For version comparison, add a **blind A/B**: present both outputs to a judge without revealing which
-version produced them. Two outputs can pass every assertion and still differ in overall quality.
-
-### Pattern analysis
-
-- Remove assertions that pass in both configurations; they inflate the with-skill pass rate without
-  reflecting skill value.
-- Investigate assertions that fail in both; the assertion, the test case, or the target is probably
-  wrong.
-- Study assertions that pass with the skill and fail without, and understand which instruction or
-  script made the difference.
-- High variance across runs means either a flaky case or ambiguous instructions.
-- Read the transcript behind any time or token outlier.
-
-### Iteration
-
-Three signals feed the next revision: failed assertions (specific gaps), human feedback (broader
-quality issues), and execution transcripts (why things went wrong). Ignored instructions are usually
-ambiguous ones; unproductive steps usually trace to instructions that should be simplified or
-removed.
-
-When proposing changes, require that they:
-
-- **Generalize** beyond the test cases rather than patching specific examples.
-- **Keep the skill lean.** Fewer, better instructions often outperform exhaustive rules. If
-  transcripts show wasted work, remove the instructions causing it. If pass rates plateau while
-  rules accumulate, the skill is likely over-constrained; delete instructions and check whether
-  results hold.
-- **Explain the why.** "Do X because Y tends to cause Z" is followed more reliably than "ALWAYS do
-  X, NEVER do Y".
-- **Bundle repeated work** into `scripts/` when runs keep reinventing it.
-
-Stop when feedback is consistently empty or iterations stop producing measurable improvement.
-
-## Product Automation
-
-Claude Code can automate this loop with the `skill-creator` plugin, which stores cases in
-`evals/evals.json`, spawns an isolated subagent per case while recording token count and duration,
-writes `grading.json`, aggregates `benchmark.json` for with-skill versus without-skill, runs blind
-A/B version comparison, and tunes descriptions against generated should-trigger and
-should-not-trigger prompts. Treat the plugin as product tooling; the workflow above is the portable
-procedure.
-
-Claude Code v2.1.269 and later also provides
-[`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) for plugin-level comparisons
-against a no-plugin baseline. It uses its own per-case directory format with `case.yaml` or
-`prompt.md` and graders. Choose it when the complete plugin is the subject of the evaluation. Keep a
-fixed previous-versus-candidate comparison when testing a revision of one skill.
+Show counts alongside rates, identify the cases tested and cite output or trace evidence for
+failures. State which limits the results meet and which they violate. If missing observations could
+change the decision, explain what remains unresolved. If no test ran, describe the proposed check
+and the evidence still needed. Leave performance claims open.
