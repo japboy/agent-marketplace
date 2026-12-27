@@ -9,17 +9,16 @@ Individual Skill workflows and runtime requirements remain owned by their `SKILL
 | - | - | - |
 | `workflow-tooling` | Maintain and extend agent workflows | `agent-memory`, `agent-skill-authoring`, `handoff-context-summarization` |
 | `software-delivery` | Refine plans and record delivered changes | `git-commit-creation`, `github-pull-request-creation`, `github-issue-plan-refinement` |
-| `language-quality` | Research terms, improve Japanese, and interpret remarks | `japanese-naturalization`, `term-translation-research`, `interpretation` |
+| `language-quality` | Research terms and interpret remarks | `term-translation-research`, `interpretation` |
 | `software-architecture` | Guide software design and review with shared principles and domain-specific patterns | `design-decision-making` |
 
 Plugin names express install intent in approximately two words. The marketplace already establishes
 the agent context, so Plugin names do not use an `agent-` prefix.
 
-In `language-quality`, `japanese-naturalization` revises the wording of an assistant response,
-`term-translation-research` selects terminology from evidence, and `interpretation` relays one
-participant's remarks to another so they can understand the speaker's purpose, conditions, and
-expected response. Interpreting can take place within the same language or between the agent and its
-user.
+In `language-quality`, `term-translation-research` selects terminology from evidence, and
+`interpretation` relays one participant's remarks to another so they can understand the speaker's
+purpose, conditions, and expected response. Interpreting can take place within the same language or
+between the agent and its user.
 
 ## Canonical Plugin layout
 
