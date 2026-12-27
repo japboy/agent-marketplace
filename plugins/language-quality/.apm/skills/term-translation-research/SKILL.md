@@ -14,7 +14,7 @@ Define the concept before comparing words. Support each recommendation with evid
 intended audience. Keep research stages, status codes and confidence ratings internal unless the
 user explicitly asks for them.
 
-## R0 Define the request
+## Define the request
 
 Read the request, surrounding text, relevant conversation and supplied materials first. Respect
 limits on questions, sources and searches. Identify the source term, language pair, audience and
@@ -35,7 +35,7 @@ speaker meant. Check whether the remaining uncertainty would change the requeste
 
 When the context is clear but usage is uncertain, investigate it within the permitted sources.
 
-## R1 Plan the search
+## Plan the search
 
 Prefer primary sources that document the exact concept and wording for the audience. Keep these
 usage layers separate.
@@ -55,7 +55,7 @@ Before searching, budget up to three authoritative sources per applicable layer 
 checks for conflicts or freshness across the task. Extend the budget once only if the user requests
 broader research or a material contradiction requires it. State the extension and reason.
 
-## R2 Collect evidence
+## Collect evidence
 
 Look for what the target community calls the concept in its own language and script. Search by
 definition as well as by candidate, including local variants. Check each requested locale
@@ -77,7 +77,7 @@ Record publication or update dates when available, retrieval and verification da
 (`current`, `stale`, `unknown`, or `not-time-sensitive`). Check for superseded editions, competing
 meanings, acronyms and labels already in use.
 
-## R3 Compare candidates
+## Compare candidates
 
 Compare meaning, authority, adoption, clarity and conflicts for each audience and locale. Apply
 binding terminology within its scope. When labels collide, preserve the established meaning and
@@ -98,7 +98,7 @@ claim about that usage.
 Rate confidence separately. Use `high` for current, authoritative evidence matching the concept and
 scope, `medium` for sound but limited support, and `low` for weak, indirect or missing evidence.
 
-## R4 Give the translation
+## Give the translation
 
 Lead with the wording the reader can use. Follow the requested length and format. If the user asks
 for a term alone, give just the term when the evidence supports it. Otherwise explain the decisive
@@ -110,6 +110,6 @@ When alternatives matter, explain which difference in meaning, register or usage
 A short example or comparison table can clarify regional or audience differences. Discuss
 terminology management only when requested.
 
-Record `R4 Complete` internally once the evidence supports the decision and you have checked scope,
-freshness and conflicts. Record `R4 Unverified` if permitted research leaves a necessary claim
-unresolved. Preserve verified findings alongside any gaps. Keep pending questions open.
+Stop researching once the evidence supports the decision and you have checked scope, freshness and
+conflicts. If you reach the limits of permitted research with a necessary claim still unresolved,
+stop and state what remains unverified. Keep verified findings and leave pending questions open.
