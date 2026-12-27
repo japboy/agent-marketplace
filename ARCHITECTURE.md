@@ -148,8 +148,9 @@ manual / CI ── all Skill roots ┘
   uv's `exclude-newer` resolution policy. Lock-file maintenance uses the same weekly window in a
   separate manual PR. Dependency replacements also remain separate because Renovate does not combine
   replacement or lock-file-maintenance updates with ordinary dependency groups.
-- Stable decisions are recorded in tracked architecture and documentation; local agent-memory state
-  remains under the Git common directory.
+- Tracked code and documentation remain authoritative for project behavior and decisions.
+  `agent-memory` searches, edits, and organizes notes in one externally specified Obsidian
+  namespace. It maintains internal links and frontmatter tags to help readers reuse knowledge.
 
 ## Licensing state
 

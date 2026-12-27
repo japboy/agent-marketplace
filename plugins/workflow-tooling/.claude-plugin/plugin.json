@@ -1,7 +1,7 @@
 {
   "name": "workflow-tooling",
-  "version": "0.2.0",
-  "description": "Provides repository-shared memory, Agent Skill authoring, and conversation handoff workflows.",
+  "version": "0.3.0",
+  "description": "Provides workflows for organizing knowledge in Obsidian, authoring Agent Skills, and handing off conversations.",
   "author": {
     "name": "Yu Inao",
     "email": "84360+japboy@users.noreply.github.com",
