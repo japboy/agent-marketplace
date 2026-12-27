@@ -11,324 +11,109 @@ description: >
 
 ## Purpose
 
-Create and review skills by separating four layers clearly:
+Use the first three perspectives to create a skill or review an existing one. Add the fourth when
+the task has a meaningful quantitative goal.
 
-1. **Agent Skills standard**: Format and validation rules from the shared specification
-2. **Shared authoring practices**: Recommendations from standard-site authoring guidance and
-   cross-product experience, not spec requirements
-3. **Product-specific practices**: Behavior specific to a client and how the skill is delivered
-4. **Evidence-based iteration**: Evaluate changes using observed results and reasoned reviews
+1. **Agent Skills standard** — Does the skill meet the portable format requirements?
+2. **Shared authoring practices** — Can an agent recognize the task, do the work and tell when the
+   result meets the user's intent?
+3. **Product-specific practices** — Does the skill depend on a particular client or delivery method?
+   Keep it portable by default. Add extensions only on explicit request.
+4. **Quantitative evaluation** — What measurement would show whether the skill meets its goal?
 
-Never present a product-specific convention or a recommended practice as if it were part of the
-Agent Skills standard.
+## Start with the user's task
 
-## Authoritative Sources
+Find a real request, the intended result and a similar request outside the skill's scope. Use
+examples, existing procedures and past corrections to identify decisions the agent needs help
+making. Ask for missing details only when they would change the result.
 
-Use these sources in this order:
+- **Creating a skill** — Draft the smallest useful `SKILL.md`. Give it a recognizable name and
+  describe when to use it in the user's vocabulary. Explain what to inspect, which decisions matter,
+  what to produce and how to check it.
+- **Reviewing a skill** — Trace a request through the existing instructions and resources. Identify
+  what works and what could go wrong. For each finding, cite the relevant passage or observed
+  result, explain the effect and suggest a concrete correction. Distinguish format errors from
+  advice and client limitations.
+- **Updating a skill** — Preserve behavior outside the requested change. Check the affected example
+  and a case that should still work. If a required feature has no portable equivalent, explain the
+  tradeoff before removing it.
 
-1. Agent Skills specification for cross-product format rules
-2. Agent Skills standard-site authoring and evaluation guidance for recommended practice
-3. Product documentation for the target client and delivery method
-4. Product-maintained example repositories for implementation patterns
-5. Vendor model-prompting guides for additional context about the target model
+## Agent Skills validation checklist
 
-Standard-site authoring guidance is authoritative for practice but adds no validation rules. Vendor
-model-prompting guides describe one model on one harness; cite them as fixed-target evidence, never
-as portable rules.
+### 1. Check the portable format
 
-## Choosing the Scope
+- [ ] The skill directory contains `SKILL.md` with YAML frontmatter followed by Markdown.
+- [ ] `name` matches the directory, uses 1–64 lowercase letters, digits or hyphens and has no
+      leading, trailing or consecutive hyphens.
+- [ ] `description` is a nonblank string of at most 1,024 characters.
+- [ ] Optional fields follow the [specification](https://agentskills.io/specification). Check
+      `license`, `compatibility` (1–500 characters), `metadata` (string keys and values) and
+      experimental `allowed-tools` (a space-separated string).
+- [ ] For a file deliverable, run the official `skills-ref validate <skill-directory>` and inspect
+      the source YAML. See
+      [validator setup and limits](references/REFERENCE.md#skills-ref-installation-and-execution)
+      for the pinned source and checks the validator can miss.
 
-By default, create a portable skill that conforms to the Agent Skills specification. Introduce
-client-specific behavior only when explicitly requested. Naming a client tells you where to check
-compatibility. It does not by itself request a client-specific variant.
+### 2. Review the instructions against a real example
 
-Apply the same default to updates. Preserve existing behavior unless the user asks to change it. If
-a required behavior has no portable equivalent, explain the limitation before changing it. Ask for
-clarification only when the choice affects the deliverable.
+- [ ] Can someone distinguish the intended task from its near miss using the name and description?
+      For vague wording, propose a replacement and explain the boundary.
+- [ ] Do the instructions address the decisions that matter? Give exact steps for fragile
+      operations. Where several approaches work, explain the outcome and why it matters. Keep
+      constraints and known pitfalls close to the relevant step.
+- [ ] Can the agent tell when it has finished? Name the deliverable, what to compare it with and how
+      to handle missing inputs, failed checks or actions requiring permission.
+- [ ] Can the agent find the resources it needs? Keep the core workflow in `SKILL.md`. Link directly
+      to optional detail in `references/`, reusable automation in `scripts/` or templates in
+      `assets/` when useful. Say when to use each file. Resolve paths from the skill root and verify
+      the links.
+- [ ] For scripts, test representative inputs and failure paths. Check that resolved paths stay
+      within the intended directories. Validate proposed changes before destructive operations.
 
-For questions about discovery, invocation, permissions, extensions, resource access, or model
-changes, identify the client, version, delivery method, and relevant capabilities. A model name
-alone cannot establish what the host supports.
+For example, a skill in `summarize-decisions/` could start with this complete file.
 
-- For a disputed rule or a specific deployment, read the matching section of
-  [REFERENCE.md](references/REFERENCE.md). Its examples do not limit which agents can use this
-  workflow. Check version-sensitive claims against the linked sources.
-- For an unlisted client, use its official documentation, implementation, or observed behavior.
-  Identify assumptions supplied by the user and flag unknowns. Avoid borrowing defaults from another
-  client.
-- Verify which fields are visible before selection and which files and tools are available after
-  activation. If the host can load only the body, include essential instructions in that delivery
-  and keep optional material separate. Test discovery and task execution independently.
+```markdown
+---
+name: summarize-decisions
+description: Extract agreed decisions and open questions from meeting notes. Use when preparing a decision summary after a meeting.
+---
 
-## Standard Baseline
-
-This is the portable baseline that should remain true across products.
-
-### Directory Structure
-
-A skill requires `skill-name/SKILL.md`. The optional standard conventions are `scripts/`,
-`references/`, and `assets/`; the specification also allows other files and directories.
-
-### Frontmatter
-
-Write YAML frontmatter at the top of `SKILL.md`. `name` and `description` are required. `license`,
-`compatibility`, `metadata`, and `allowed-tools` are optional standard fields; `allowed-tools` is
-experimental and client support varies.
-
-`name` is 1-64 characters of lowercase alphanumeric characters and hyphens, with no leading,
-trailing, or consecutive hyphen, and must match the parent directory name. `description` is a
-non-empty string of 1-1024 characters. The specification recommends describing what the skill does
-and when to use it. Assess that quality in review. `compatibility`, if present, is 1-500 characters.
-`metadata`, if present, maps string keys to string values. See the field rules and validator scope
-in [REFERENCE.md](references/REFERENCE.md).
-
-Use the official `skills-ref` CLI from the `skills-ref` subdirectory of `agentskills/agentskills`.
-The same-named PyPI package is published independently. Check the source and full commit in the
-project lock or installed provenance. A version string alone cannot establish origin. In a project
-locked to this revision, use `uv run --locked skills-ref validate ./skill-name`. For standalone
-validation:
-
-```bash
-uvx --from 'git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref' skills-ref validate ./skill-name
+Summarize each agreed decision with the passage that supports it. Put proposals that lack agreement
+under Open questions. Include owners only when the notes assign them. Before returning the summary,
+check each decision and owner against the cited passage.
 ```
 
-Check the source YAML against the field rules too. This revision checks the upper length limit for
-`compatibility` but accepts an empty string. A block list for `allowed-tools` can also pass. Omit
-empty compatibility information. If present, portable `allowed-tools` is a space-separated string.
-The validator also rejects unrecognized fields such as `context`. For a client-specific variant,
-name the client and delivery method for each extension, explain its effect, and test it there.
-Validate any portable copy separately.
+To review this example, try “Mina suggested Friday. We agreed to decide next week.” A summary that
+calls Friday the deadline turns a proposal into a commitment. Explain that distinction using the
+passage. For a near miss, try a request to schedule the next meeting.
 
-### Standard Progressive Disclosure
+### 3. Check the delivery context
 
-Put trigger-critical information in `name` and `description`, keep `SKILL.md` focused on the core
-workflow, and move detail into `references/`, deterministic operations into `scripts/`, and
-templates or output resources into `assets/`.
+- [ ] Would the skill work without client-specific features? Naming a client identifies where to
+      check compatibility. It does not by itself request a specialized skill.
+- [ ] If a client matters, check its version, delivery method, permissions and accessible resources.
+      For an explicitly requested extension, explain its effect and test it in that environment.
+      Validate any portable copy separately.
+- [ ] For selection problems, confirm installation, visibility and which fields the model sees
+      before rewriting the description. Test automatic selection with an intended request and a near
+      miss where supported. Check explicit invocation and task execution separately.
 
-Specification-backed targets:
+Consult [client guidance](references/REFERENCE.md#optional-client-guidance) for deployment
+questions. For other clients, use their documentation, implementation or observed behavior. A model
+name alone cannot establish client capabilities.
 
-- Keep `SKILL.md` instructions under the recommended 5,000-token guidance when practical, and the
-  file under 500 lines
-- Use relative paths from the skill root when referencing bundled files
-- Keep references close to `SKILL.md`; avoid deep reference chains
+### 4. Define a measure when the task has a quantitative goal
 
-Two consequences worth applying deliberately:
+If a number would change the decision, use
+[quantitative evaluation](references/evaluation-workflow.md) to define the measure, cases and
+limits. For example, measure how often the skill mislabels proposals as decisions when the user
+needs to reduce that error rate. Review wording and reasoning on their own merits. Check fixed
+output requirements such as “give three examples” directly. Ordinary creation and review can finish
+after the first three checks.
 
-- State *when* to load each supporting file. "Read `references/api-errors.md` if the API returns a
-  non-200 status code" is loadable on demand; "see `references/` for details" is not.
-- Put the rules that must hold for the whole task near the top of `SKILL.md`. Some clients truncate
-  skill body during activation or after context compaction. Check behavior in the target client when
-  the skill depends on instructions late in the file.
+## Deliver the result
 
-## Shared Authoring Practices
-
-### Naming and Selection
-
-Give the skill a name that conveys its task even when shown alone. Use the required `description` to
-explain what it does, when to use it, and which similar tasks fall outside its scope. Put the key
-use case first, using language people actually use. Grammatical style is an authoring choice.
-
-When reviewing vague wording, give a concrete replacement and separate it from required format
-fixes. If the intended task is unclear, label the example's assumption.
-
-Before revising a description, check whether the intended skill is installed, enabled, and visible
-to the model. Record which fields reach the model, including omissions or truncation. A picker can
-show information the model never receives.
-
-Check which invocation modes the client supports before proposing tests. For unknown modes, make
-tests conditional. For automatic selection, include a realistic request and a concrete near miss.
-Test explicit invocation separately when available. When comparing names or descriptions, change one
-at a time and reserve prompts for validation. See
-[evaluation-workflow.md](references/evaluation-workflow.md) for the procedure.
-
-### Resource Selection
-
-Use resource directories intentionally:
-
-- `scripts/`: deterministic helpers, reusable automation, or fragile sequences
-- `references/`: long or topic-specific guidance that should load on demand
-- `assets/`: templates, boilerplate, icons, fonts, sample outputs, or other output-side artifacts
-- Extra directories: allowed when they clearly serve the skill, but document them explicitly from
-  `SKILL.md`
-- Scripts that read or write files should keep path inputs finite and verify resolved paths stay
-  inside the intended base
-
-### Writing Style and Instruction Calibration
-
-Use direct, concrete language. Encode procedural rules, tool policies, output constraints, and known
-failure modes when they are supported by evidence. Show positive examples of the wanted behavior
-rather than lists of prohibitions. Imperative or infinitive phrasing is usually effective, but do
-not treat second person or alternative phrasing as an automatic spec violation.
-
-Every line of an active skill is a recurring context cost, so include only what changes behavior.
-For each instruction, ask whether the agent would get this wrong without it. If not, cut it.
-
-- **Match specificity to fragility.** Be prescriptive where an operation is fragile or a sequence is
-  mandatory. Where several approaches work, state the outcome and the reason instead of the steps,
-  and leave the path to the agent.
-- **Use observable verification.** For each criterion, say what would demonstrate success and how to
-  verify it. For example, check every link and report any broken targets. For audience fit, review a
-  passage against the reader's needs and explain the effect of the wording. Run the applicable
-  checks before reporting success and explain any blocker. Use target runs to identify repeated
-  rules and generic re-checks that can be removed.
-- **State success criteria and stopping conditions.** Define the requested deliverables and the
-  evidence that each is complete. Continue through recoverable failures within scope and existing
-  authorization. Report a blocker when the remaining work needs missing input or permission, or when
-  the available checks cannot establish completion.
-- **Reserve absolute language for invariants.** Keep always, never, must, and only for safety rules,
-  required fields, and actions that must not happen.
-- **Check for missed findings.** If early filtering hides relevant results, try collecting
-  candidates before applying the reporting threshold. Compare recall, false positives, and cost.
-- **Specify communication when the task needs it.** Set the intended length for user-facing outputs
-  and name meaningful milestones for progress updates in long interactive work. If updates are
-  missing, check what the client displays before changing the wording.
-- **Watch for over-constraint.** When added rules stop improving results, delete instructions and
-  check whether results hold.
-
-For reusable content structures such as gotchas, output templates, checklists, validation loops, and
-plan-validate-execute, see [instruction-patterns.md](references/instruction-patterns.md).
-
-### Validation Beyond Syntax
-
-Match each claim to its observable check. Use the validator for format, activation trials for
-trigger changes, and representative tasks for behavior changes. Check that bundled references
-resolve and exercise supporting scripts on representative inputs. Record the observed results and
-any unverified product behavior in the validation notes.
-
-## Update Review
-
-For a non-trivial update, identify what should improve for the user and what must continue to work.
-Use representative inputs, outputs, traces or review findings to justify a focused edit. Check
-whether a reported problem recurs before generalizing from it. When a user asks for a fixed format,
-distinguish that preference from a claim that every task requires the same actions. Leave room for
-inapplicable steps and missing information.
-
-Compare the previous and proposed versions on the same tasks in fresh contexts. Keep the client,
-model, effort, permissions and evaluator fixed. Record requested and observed settings, including
-unknowns. If the target changes, rerun the previous version there. Use unseen cases to test claims
-of generalization. Limit portability claims to the deployments supported by the evidence.
-
-Before comparing versions, identify the decision each criterion informs. Separate mandatory
-constraints from preferences. Record the cases, review questions and checks once for both versions.
-Keep later discoveries separate from that comparison.
-
-- **Requirements.** Check observable facts against the source or a test. Report failures separately.
-- **Judgment.** For intent, tone or tradeoffs, ask a specific question about the user's goal. Cite
-  both outputs and explain the practical difference. A reasoned review can establish improvement
-  without a numerical score.
-- **Measurements.** Measure quantities in comparable units. Track total tokens and elapsed time for
-  each version when benchmarking runs. Require cost evidence for efficiency claims or budgets.
-
-Combine these methods when relevant. Decide each claim separately.
-
-- `accepted` when required behavior holds and the evidence shows the intended benefit, accounting
-  for material tradeoffs. Equivalent quality at lower cost can justify a deletion.
-- `rejected` when the edit breaks a requirement or the evidence rules out the intended benefit.
-- `provisional` when required evidence is missing or conflicting. Name the check that could resolve
-  it. An urgent correction can ship provisionally without claiming proven improvement.
-
-Keep review evidence and useful reasons for rejecting alternatives in maintenance records under
-`references/`. Keep only guidance needed for the task in the active instructions.
-
-For the full checklist, use [validation-checklist.md](references/validation-checklist.md). This
-skill demonstrates the maintenance-record subset with [CHANGELOG.md](references/CHANGELOG.md),
-[evaluation-notes.md](references/evaluation-notes.md),
-[rejected-edits.md](references/rejected-edits.md), and
-[decision-records.md](references/decision-records.md). Its [evaluation cases](evals/evals.json) and
-[review guide](evals/review-guide.md) are for testing this skill. Keep them out of the sessions that
-produce answers for evaluation.
-
-## Creation Workflow
-
-Follow this workflow unless the task is narrowly scoped enough to skip parts of it.
-
-### Step 1: Clarify the Target
-
-Identify the required artifacts and deployments as described in Choosing the Scope.
-
-### Step 2: Collect Concrete Use Cases
-
-Gather real user requests that should trigger the skill, and near-miss requests that should not. Ask
-what a user would actually say and where the boundary against adjacent skills falls.
-
-Ground the content in real expertise rather than general knowledge: extract the pattern from a task
-actually completed with an agent, or synthesize it from project artifacts such as runbooks, schemas,
-review comments, and past failures. Skills written from general knowledge alone produce vague
-procedures.
-
-### Step 3: Plan Reusable Resources
-
-For each representative task, determine the core workflow, identify repeated or fragile operations,
-and decide whether they belong in `scripts/`, `references/`, `assets/`, or another clearly justified
-directory.
-
-### Step 4: Create the Baseline Skill
-
-Start with standard fields in `SKILL.md` and add only resources needed for the task. If the user
-names a client without requesting a specific feature, deliver one portable skill and check its
-compatibility with that client.
-
-### Step 5: Isolate Explicitly Requested Extensions
-
-The user can request a behavior without naming its implementation. For example, a request to disable
-automatic invocation explicitly asks for that behavior. Verify the target supports it before adding
-the necessary fields, files or syntax. Deliver only the requested variant. When both versions are
-requested, share the workflow and keep extensions out of the portable copy.
-
-### Step 6: Validate and Test
-
-1. Check format and field semantics for the requested target.
-2. Verify installation, invocation, resource access, and permissions for each deployment.
-3. Run representative tasks and inspect the results. For updates, apply the review criteria above.
-
-### Step 7: Iterate
-
-Update the skill after real use: strengthen or narrow the description, move long detail into
-references, add scripts for repeated work, remove dead files and unused directories, delete
-instructions that changed nothing, and preserve evidence for accepted and rejected changes.
-
-## Evaluation and Iteration
-
-Seeing a skill trigger tells you the agent found it, not that it helped. Measure triggering and
-output quality separately, and always against a baseline.
-
-1. Collect realistic prompts. For discovery tests, include similar requests that should not trigger.
-2. Start each run in a clean context. Compare with and without the skill, or against the previous
-   version. If a task creates a skill, inspect its files and test it on a separate example before
-   claiming that it works. Explicit loading cannot establish automatic selection.
-3. Apply the same checks, review questions and relevant measurements to both versions. For a
-   qualitative comparison, cite both outputs and explain the effect on the intended reader.
-4. Explain how the differences affect the user's goal. Apply the [update review](#update-review)
-   criteria to the evidence.
-5. Feed failed checks, reviewer notes, and execution traces into the next bounded revision
-
-Format validation alone cannot establish a behavioral improvement.
-
-Context left over from authoring a skill hides gaps in the written instructions. Evaluate in a fresh
-session or subagent with minimal leaked context: pass the skill and a user-like request, do not tell
-the evaluator which problem is suspected, and tighten the skill if success depended on hidden hints.
-
-Use traces to distinguish missing instructions from hidden listings, denied permissions, competing
-instructions, and lost context. Test narrower wording or deletion when checks repeat unnecessarily.
-
-For test-case format, assertions, grading, benchmarks, and description trigger evaluation, see
-[evaluation-workflow.md](references/evaluation-workflow.md).
-
-## Completion
-
-Report the format checks, observed client behavior, and task results separately. For a portable
-deliverable, verify the standard fields and run the reference validator. For a product-only skill,
-explain any expected validator differences and verify the extensions in that product. Confirm that
-referenced files exist and necessary scripts work. State which checks remain unverified and why.
-
-When an update needs a comparison, include the following in the answer.
-
-- **Plan.** State what to preserve and improve, what evidence to collect for each version and how to
-  decide. For benchmarks, specify how to capture token use and elapsed time per run.
-- **Results.** Cite the relevant outputs and explain the judgment. Give denominators for counts of
-  checks passed and units for measurements. Explain gaps and omit unsupported differences. If a
-  decision depends on missing evidence, say how to obtain it. Report findings by purpose. A combined
-  score can hide a failed requirement.
-
-For updates, record the evidence supporting `provisional`, `accepted`, or `rejected` for each claim.
-Use [validation-checklist.md](references/validation-checklist.md) for the final review.
+Return the requested files, review findings or proposed changes. State what you checked, what the
+evidence shows and what remains unverified. A format check alone cannot establish selection or
+output quality. When comparing versions, show how each handles the same request and explain the
+practical difference.

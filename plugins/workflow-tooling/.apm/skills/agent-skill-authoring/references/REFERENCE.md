@@ -1,19 +1,8 @@
-# References
+# Sources for skill authors
 
-## Source Hierarchy
-
-Use sources in this order when authoring or reviewing skills:
-
-1. **Agent Skills specification** for portable format and validation rules
-2. **Agent Skills standard-site authoring and evaluation guidance** for recommended authoring,
-   description-optimization, and evaluation practice
-3. **Product-specific documentation**
-4. **Product-maintained example repositories**
-5. **Research sources** for additional evaluation and iteration rationale
-
-Use the shared specification to assess portable compliance. Use product documentation to explain
-behavior in the target product. The standard-site guides describe recommended authoring and
-evaluation practices. Research papers can provide additional evidence for those practices.
+Use the specification for format questions, the authoring guides for recommendations and client
+documentation or source code for deployment behavior. Check version-sensitive details against the
+target installation.
 
 ## Standard Agent Skills Sources
 
@@ -29,10 +18,7 @@ These are the baseline references for any portable skill:
 - [Agent Skills spec source](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx) -
   canonical source text for the public spec
 
-### Standard-Site Authoring and Evaluation Guidance
-
-The standard site publishes authoring guidance alongside the specification. These pages are the
-primary source for recommended practice, above product documentation and research sources:
+### Authoring guidance
 
 - [Quickstart](https://agentskills.io/skill-creation/quickstart) - creating a first skill
 - [Best practices for skill creators](https://agentskills.io/skill-creation/best-practices) -
@@ -45,9 +31,17 @@ primary source for recommended practice, above product documentation and researc
 - [Evaluating skill output quality](https://agentskills.io/skill-creation/evaluating-skills) -
   eval-driven iteration, assertions, grading, and cost/benefit benchmarks
 
-Condensed procedures derived from these pages live in
-[instruction-patterns.md](instruction-patterns.md) and
-[evaluation-workflow.md](evaluation-workflow.md).
+### Progressive Disclosure
+
+The Agent Skills spec describes progressive disclosure in three layers.
+
+1. discovery metadata including `name` and `description` (actual initial listings vary by client)
+2. `SKILL.md` instructions loaded when the skill is activated
+3. bundled resources loaded only when required
+
+Spec recommendations include keeping `SKILL.md` instructions under 5,000 tokens and the main
+`SKILL.md` under 500 lines, moving detail into supporting files, and using relative paths from the
+skill root.
 
 ## `skills-ref` Installation and Execution
 
@@ -140,84 +134,17 @@ hyphens are a conservative choice across these helpers.
 `agents/openai.yaml` is optional. It describes ChatGPT desktop UI fields, Codex invocation policy
 and tool dependencies.
 
-Representative structure:
-
-```text
-skill-name/
-|-- SKILL.md
-`-- agents/
-    `-- openai.yaml
-```
-
-Representative Codex fields:
-
-```yaml
-interface:
-  display_name: "Optional user-facing name"
-  short_description: "Optional user-facing description"
-  icon_small: "./assets/small-logo.svg"
-  icon_large: "./assets/large-logo.png"
-  brand_color: "#3B82F6"
-  default_prompt: "Optional surrounding prompt to use the skill with"
-
-policy:
-  allow_implicit_invocation: false
-
-dependencies:
-  tools:
-    - type: "mcp"
-      value: "openaiDeveloperDocs"
-      description: "OpenAI Docs MCP server"
-      transport: "streamable_http"
-      url: "https://developers.openai.com/mcp"
-```
-
-The file is an optional OpenAI extension. In Codex, `allow_implicit_invocation` defaults to `true`;
-setting it to `false` blocks implicit matching while preserving explicit `$skill` invocation.
+The file is an optional OpenAI extension. In Codex, `allow_implicit_invocation` defaults to `true`.
+Setting it to `false` blocks implicit matching while preserving explicit `$skill` invocation.
 
 Generate this file only for explicitly requested OpenAI features. Keep `default_prompt` short and
 aligned with the intended invocation. Edit existing files directly to preserve unrelated interface
 values, invocation policy and tool dependencies. The bundled
 [generator writes the whole file](https://github.com/openai/codex/blob/rust-v0.169.1/codex-rs/skills/src/assets/samples/skill-creator/scripts/generate_openai_yaml.py#L169-L191).
 
-#### Bundled Codex Helpers
-
-For explicitly requested Codex features, use the built-in
-[`$skill-creator`](https://learn.chatgpt.com/docs/build-skills#create-a-skill) or its helpers. The
-[Codex CLI implementation](https://github.com/openai/codex/blob/rust-v0.169.1/codex-rs/skills/src/lib.rs#L58-L85)
-places the bundled skill under:
-
-```text
-${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/
-```
-
-When these paths resolve to regular readable files, useful files are:
-
-- `scripts/init_skill.py`
-- `scripts/generate_openai_yaml.py`
-- `scripts/quick_validate.py`
-- `references/openai_yaml.md`
-
-Check helper output for unrequested extensions before delivery. If the helpers are unavailable, use
-the standard authoring workflow and verify any requested extensions separately.
-
 ### Claude Code
 
-Use these for Claude Code-specific behavior:
-
-- [Claude Code skills docs](https://code.claude.com/docs/en/skills) - browser documentation
-- [Claude Code skills Markdown](https://code.claude.com/docs/en/skills.md) - same documentation in
-  Markdown form
-- [Claude Code docs index](https://code.claude.com/docs/llms.txt) - official index for current
-  Claude Code docs
-- [Anthropic skills repository](https://github.com/anthropics/skills) - Anthropic-maintained skill
-  examples
-- [Claude Code plugin-dev skills](https://github.com/anthropics/claude-code/tree/main/plugins/plugin-dev/skills) -
-  plugin-oriented implementation examples
-- [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals) - optional Claude Code
-  plugin-level evaluation with an isolated no-plugin baseline
-
-Check where the skill comes from and how the user invokes it:
+Check where the skill comes from and how the user invokes it.
 
 - [Local and plugin skills](https://code.claude.com/docs/en/skills#where-skills-live) support Claude
   Code extensions. Check reserved names, collisions and plugin namespaces. For
@@ -235,25 +162,6 @@ Check where the skill comes from and how the user invokes it:
   expose supporting files as MCP resources. Verify each resource can be read. Claude Code ignores
   tool permission fields, hooks, model and effort overrides, fork settings, shell injection and `@`
   file references there. Verify access through the server and session policies.
-
-#### Listing and Compaction
-
-- Once a skill loads, its body stays in context across turns, so every line is a recurring token
-  cost
-- The startup skill listing budget scales at 1% of the model's context window, configurable with the
-  `skillListingBudgetFraction` setting or the `SLASH_COMMAND_TOOL_CHAR_BUDGET` environment variable
-- When the listing overflows, Claude Code drops descriptions starting with the least-invoked skills,
-  so frequently used skills keep their full text
-- Each listing entry's combined `description` and `when_to_use` text defaults to a 1,536-character
-  limit, configurable with `skillListingMaxDescChars`
-- For supported non-plugin skills, `"name-only"` in `skillOverrides` frees listing budget
-- `/doctor` estimates the listing's context cost and its biggest contributors
-- After auto-compaction, Claude Code re-attaches the most recent invocation of each skill, keeping
-  only the **first 5,000 tokens** of each, within a **combined 25,000-token** budget filled from the
-  most recently invoked skill. Older skills can be dropped entirely. Put durable rules first.
-
-#### Frontmatter and Command Names
-
 - Local Claude Code skills accept optional frontmatter and recommend `description`. Portable skills
   require both `name` and `description`.
 - For personal and project skill directories, frontmatter `name` sets the command name when
@@ -262,13 +170,8 @@ Check where the skill comes from and how the user invokes it:
   [command naming by location](https://code.claude.com/docs/en/skills#how-a-skill-gets-its-command-name)
   for defaults and collision handling.
 - Claude Code accepts its own frontmatter extensions. Uploads to claude.ai and the Skills API accept
-  the six standard fields. See
+  the standard fields. See
   [frontmatter compatibility](https://code.claude.com/docs/en/skills#using-skill-frontmatter-outside-claude-code).
-
-#### Local and Plugin Features
-
-- Check personal `~/.claude/skills/`, project `.claude/skills/`, `<plugin>/skills/` and managed
-  locations. Files under `.claude/commands/` can also provide commands.
 - For workflows with side effects, check whether automatic invocation is appropriate. Under
   [Claude Code's permission rules](https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill),
   `allowed-tools` pre-approves matching calls for the invoking turn. Other tools remain subject to
@@ -284,10 +187,6 @@ Check where the skill comes from and how the user invokes it:
   background. See the
   [fork documentation](https://code.claude.com/docs/en/skills#run-skills-in-a-subagent) for
   exceptions, including non-interactive runs.
-- A [model override](https://code.claude.com/docs/en/skills#frontmatter-reference) can apply to a
-  slash command or a forked agent. Automatic invocation in the main conversation keeps the session
-  model. Verify the effective model and effort before comparing results. Check arguments, hooks and
-  path filters when the workflow depends on them.
 
 ### Gemini Apps and Google Antigravity
 
@@ -303,242 +202,14 @@ Check where the skill comes from and how the user invokes it:
   separately in the intended local or remote deployment. Test long skills against the client’s
   separate per-read, preloaded body and shared listing budgets.
 
-## Model and Harness Guidance Sources
+## Model guidance
 
-Vendor prompting guides describe how a *specific* model behaves. Treat them as fixed-target
-evidence, not as portable Agent Skills rules. Use them to explain why a shared authoring practice
-exists, and record the target model when citing one.
+Use model guides when diagnosing behavior on a specific model. Check the actual model, tools and
+effort settings. An instruction that one model can do without may still matter on another. When
+changing both the model and the instructions, compare the two texts on each model before attributing
+a difference to the edit.
 
-### Current Model Guides
-
-Reviewed December 27, 2026. Record the actual model and settings for each run.
-
-- [GPT-6.3 Astra](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra) is available across
-  ChatGPT, Codex and the API. The
-  [API migration guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra#prompting-best-practices)
-  recommends removing broad instructions one at a time on identical tasks at production reasoning
-  settings. Distinguish a change of approach within scope from substituting a different deliverable,
-  which requires checking with the user.
-- [Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)
-  and
-  [Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6)
-  in API applications. Recalibrate effort after migration. Track verification at lower effort and
-  repeated searches on long tasks. Compare settings separately from text edits.
-- [Gemini API models](https://ai.google.dev/gemini-api/docs/models) include Carbon
-  (`gemini-4-carbon`), Neon (`gemini-4-neon`) and Helium (`gemini-helium`). Their
-  [thinking settings](https://ai.google.dev/gemini-api/docs/thinking) differ. Carbon defaults to
-  medium, Neon and Helium to high. Record the effective level and compare each model against its own
-  baseline. See [prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies)
-  for placement of critical constraints and output requirements.
-
-For general Claude guidance, see
-[Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
-
-### Migration Checks
-
-Record the requested identifier and the effective model separately. If the provider routes a request
-to another model, as in the
-[Gemini API routing change](https://aistudio.google.com/docs/changelog#12-15-2026), verify the route
-from run metadata or provider documentation. Mark the effective model unknown if the evidence is
-inconclusive. Rerun the unchanged skill on the new target before comparing edits. Hold the tasks,
-effort, tools and evaluator fixed for that comparison.
-
-Keep observable outcomes, constraints and completion checks in the skill. Test whether repeated
-reminders still help on the target. Keep effort settings and client-specific behavior scoped to the
-deployment.
-
-For a migration or audit, consult the
-[design history](decision-records.md#2026-12-27-retire-older-model-guides-from-the-current-reference)
-for the rationale and original sources. Use [evaluation notes](evaluation-notes.md) for the model,
-settings and measured results of a particular run.
-
-## Standard Baseline Summary
-
-### Required Files
-
-```text
-skill-name/
-`-- SKILL.md
-```
-
-### Common Optional Directories
-
-```text
-skill-name/
-|-- scripts/
-|-- references/
-|-- assets/
-`-- ...
-```
-
-The spec explicitly allows additional files or directories beyond the common ones above.
-
-### Frontmatter Fields
-
-Required:
-
-- `name`
-- `description`
-
-Optional standard fields:
-
-- `license`
-- `compatibility`
-- `metadata`
-- `allowed-tools`
-
-### Validation Rules
-
-`name`
-
-- 1-64 characters
-- lowercase Unicode letters, digits, and hyphens
-- no leading hyphen
-- no trailing hyphen
-- no consecutive hyphens
-- must match the parent directory name
-
-`description`
-
-- 1-1024 characters
-- should explain what the skill does and when to use it, as assessed during content review
-- should include specific keywords that help agents identify relevant tasks
-
-`compatibility`
-
-- 1-500 characters if present
-- should be included only when the skill has specific environment requirements
-
-`metadata`
-
-- mapping from string keys to string values
-- use reasonably unique key names to avoid accidental conflicts
-
-`allowed-tools`
-
-- space-separated string in the standard
-- experimental; support varies by client
-
-### Progressive Disclosure
-
-The Agent Skills spec describes progressive disclosure in three layers:
-
-1. metadata for discovery: `name` and `description` (actual initial listings vary by client)
-2. `SKILL.md` instructions loaded when the skill is activated
-3. bundled resources loaded only when required
-
-Spec recommendations include keeping `SKILL.md` instructions under 5,000 tokens and the main
-`SKILL.md` under 500 lines, moving detail into supporting files, and using relative paths from the
-skill root.
-
-## Shared Practices
-
-- Choose a task-specific `name` and describe when to use or skip the skill in `description`
-- Check which of those fields the target can see, including when the listing exceeds its budget
-- Keep `SKILL.md` focused on the core workflow
-- Put the rules that must survive a long session near the top of `SKILL.md`
-- Remove repeated instructions for behavior the target agent already performs reliably
-- State observable success criteria, the check that exercises them, and the conditions that end or
-  block the task
-- Reserve absolute language for genuine invariants and explain the reason behind flexible rules
-- For high-recall reviews, test collecting candidates before filtering by severity
-- State output length and progress-update cadence explicitly for skills that produce documents or
-  run long workflows
-- Use progressive disclosure
-- Move detailed material into `references/`
-- Put deterministic helpers in `scripts/`
-- Put templates and output resources in `assets/`
-- Link supporting files directly from `SKILL.md`
-- Validate referenced files and executable scripts, not just frontmatter
-- For scripts that read or write files, keep path inputs finite: use skill-root-relative bundled
-  resources, derive explicit repo/workspace roots, prefer fixed repo-local scratch paths, reject
-  absolute or traversal paths, and verify resolved paths stay inside the intended base before
-  filesystem access
-- For updates, require evidence, bounded edits, validation, and traceability
-
-These are useful practices, not specification requirements unless the standard states them directly.
-
-## Update Review
-
-Use the [evaluation workflow](evaluation-workflow.md) to choose checks, review questions and
-measurements for the intended outcome. The [review states](../SKILL.md#update-review) and record
-layout below are local maintenance conventions.
-
-### Recommended Record Layout
-
-Keep task instructions in `SKILL.md`. Store maintenance records in `references/` when future
-reviewers need to recover the evidence or rationale.
-
-Recommended structure:
-
-```text
-skill-name/
-|-- SKILL.md
-|-- evals/
-|   `-- evals.json
-`-- references/
-    |-- CHANGELOG.md
-    |-- evaluation-notes.md
-    |-- rejected-edits.md
-    `-- decision-records.md
-```
-
-The standard-site evaluation guidance uses `evals/evals.json` as its test-case layout. This is
-authoring guidance, not an Agent Skills specification requirement. Eval *results* belong in a
-workspace directory outside the skill, so they never enter the skill's activation context.
-
-Use these files as follows:
-
-- `SKILL.md`: current runtime instructions; mark an unevaluated behavior-changing candidate
-  `provisional` in maintenance records
-- `references/CHANGELOG.md`: high-level chronological index with explicit `provisional`, `accepted`,
-  or `rejected` state and links to detailed records
-- `references/evaluation-notes.md`: prompts, fixtures, scores, reviewer judgments, and
-  validation-gate evidence
-- `references/rejected-edits.md`: rejected candidate edits, score drops, and reasons to avoid
-  repeating them
-- `references/decision-records.md`: durable maintenance decisions that explain why the skill is
-  shaped a certain way, but are not task-time instructions
-
-This skill includes test cases in [evals/evals.json](../evals/evals.json). Use
-[evaluation-notes.md](evaluation-notes.md) to see which comparisons were run and what they
-establish. [CHANGELOG.md](CHANGELOG.md) indexes the maintenance records.
-
-Ordinarily promote a note from `references/` into `SKILL.md` only when it has become a validated,
-reusable procedure, tool policy, applicability condition, output constraint, or failure-avoidance
-rule. If an immediate local correction must ship before comparative evaluation, record it as
-provisional and do not claim improvement. Do not copy time-ordered history into `SKILL.md` merely to
-preserve context.
-
-If `SKILL.md` links these files, label them as update/audit references so an agent does not treat
-them as required task instructions:
-
-```markdown
-## Maintenance References
-
-For skill updates or audits only, see:
-
-- [CHANGELOG.md](references/CHANGELOG.md)
-- [evaluation-notes.md](references/evaluation-notes.md)
-- [rejected-edits.md](references/rejected-edits.md)
-```
-
-## Common Mistakes
-
-1. Requiring `agents/openai.yaml` for portability. It is optional metadata for ChatGPT and Codex.
-2. Treating Claude Code frontmatter extensions as standard instead of Claude Code-specific
-3. Treating Claude Code plugin examples as if they define the portable standard
-4. Claiming `examples/` is forbidden when the standard allows extra files/directories
-5. Treating style preferences such as imperative voice as hard spec rules
-6. Omitting metadata required for an explicitly requested client feature
-7. Accepting skill edits without evidence, bounded scope, or a validation gate
-8. Shipping reviewer-only notes, rejected edits, or benchmark details as runtime instructions
-   without a clear task-time purpose
-9. Treating chronological change history as runtime procedure instead of maintenance records under
-   `references/`
-10. Treating a single vendor's model-specific prompting guidance as a portable Agent Skills
-    authoring rule
-11. Claiming efficiency gains without comparable cost evidence, or treating a checklist score as
-    proof that a response serves its intended audience
-12. Adding rules to fix every observed failure until the skill is over-constrained, instead of
-    testing whether deleting instructions helps
+- [OpenAI prompting and migration](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices)
+- [Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Gemini prompting strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) and
+  [thinking settings](https://ai.google.dev/gemini-api/docs/thinking)
