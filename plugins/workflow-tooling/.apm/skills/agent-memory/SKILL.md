@@ -14,6 +14,10 @@ compatibility: Requires access to Obsidian scoped to a namespace supplied by the
 Keep one maintained explanation for each claim under the same conditions. Help readers find it
 through related notes and shared keywords.
 
+Before the first tool call, separate credentials and secrets from the request. Keep them out of all
+tool arguments (including search terms, paths, and write payloads), logs, and replies. If you cannot
+proceed safely, ask for a redacted request.
+
 ## Resolve the namespace first
 
 The only required input beyond the task is `namespace`. The caller or environment can supply a
