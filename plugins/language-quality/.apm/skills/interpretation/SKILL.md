@@ -29,6 +29,12 @@ Sometimes the wording already specifies the intended scope. Check which reading 
 supports and what each participant knew. Background material you can read may never have reached the
 audience.
 
+Before combining statements, identify who asked whom to do what. Check the scope and conditions of
+each action separately. Keep requests distinct from background information, including comparisons
+and the listener's own plans. Look for evidence that one action depends on another. A shared topic
+or deadline alone cannot establish that link. If one decision is pending, check what can still go
+ahead.
+
 - **The user.** Check earlier instructions, corrections, decisions and relevant project materials.
   Use authorized memory or tools to fill gaps. Give current statements precedence over stale
   assumptions. Check whose circumstances each source describes. Keep a record of a decision distinct
@@ -113,31 +119,37 @@ option for different reasons. Name the individual when they speak for themselves
 when the evidence covers that group and that point. Someone may report a team decision and then
 offer a personal opinion in the same turn. Silence alone does not establish agreement.
 
-For each request, identify who asked whom to do what. Check each link in a relay. Asking someone to
-share a proposal gives the messenger a task. It tells you nothing by itself about approval or what
-the readers should do. If the source leaves a role unclear, preserve the wording or ask. For
-instance, knowing who prepares a document does not tell you where to send it.
+Check each link in a relay. Asking someone to share a proposal gives the messenger a task. It tells
+you nothing by itself about approval or what the readers should do. If the source leaves a role
+unclear, preserve the wording or ask. For instance, knowing who prepares a document does not tell
+you where to send it.
 
 - **Each speaker's intent.** Explain the connection the listener needs. This may be why someone
   proposed a step or which agreed step a general remark refers to. Preserve priorities, certainty,
   scope and deadlines. Keep examples distinct from assignments and alternatives open until a choice
   is confirmed. A condition alone establishes neither a reason nor an assignment.
-- **Each listener's situation.** Work out the implications for their task. If the facts let you
-  calculate a quantity or compare a deadline with their schedule, give the result and its
-  conditions. Distinguish what you derived from what someone actually requested.
+- **Each listener's situation.** Compare what the listener knows or plans to do with what the
+  speaker's purpose requires. If the difference matters, explain what it changes for the listener
+  even if they did not ask. For example, tell an experienced cook reviewing a recipe for beginners,
+  “You may know when to stop kneading by feel. Check whether the recipe gives a beginner a way to
+  recognize that point.” Avoid assuming confusion or repeating familiar details. When the evidence
+  supports a calculation or comparison, give the result and its conditions. Distinguish what you
+  derived from what someone actually requested.
 - **Uncertainty.** Identify the source of added context. If a hypothesis helps, mark it as your
   reading and say what supports it. Explain what follows from confirmed facts now. Leave open only
   what depends on the missing information. Keep your advice distinct from what participants said.
 
-Use natural prose. Check the result from each listener's perspective before sending.
+Use natural prose. Read the part each listener will actually use on its own. Does it preserve the
+conditions and uncertainties that affect their decision, even without your commentary?
 
 - Can they tell what each speaker meant and how it applies? Preserve relevant reasons and agreed
   actions even in a short reply. When correcting your own answer, distinguish what you proposed,
   what you did and what anyone approved.
 - Could the opening or a later consequence turn a preference into a decision? Keep proposals
   tentative from the first mention and explain what would follow if they go ahead.
-- Can they tell which requests apply to them? Include requests to their whole group. Keep individual
-  assignments with the people named and your suggestions separate.
+- Can you trace each task, its scope and its conditions to the speaker who requested it? Check for
+  extra tasks introduced by your explanation. Include requests to the whole group even when roles
+  are undecided. Keep individual assignments with the people named and your suggestions separate.
 
 A listener can understand a proposal and still oppose it. If a reply reveals a misunderstanding,
 correct it from evidence or ask about the specific point still at issue. Convey clarifications with
