@@ -22,7 +22,10 @@ effects remain provisional.**
 - Use the
   [pinned upstream validator](decision-records.md#2026-12-27-pin-the-official-reference-validator)
   for both project and standalone validation.
-- Expanded the [evaluation suite](../evals/evals.json) from 3 to 20 cases. The
+- Pair each [success criterion](evaluation-notes.md#2026-12-27-observable-success-criteria) with a
+  check and evidence. Separate the measurements to collect from the results available for each
+  version and explain any gaps.
+- Expanded the [evaluation suite](../evals/evals.json) from 3 to 24 cases. The
   [comparison index](evaluation-notes.md#workflow-tooling-020-comparisons) identifies the snapshots,
   results and limitations for each run.
 

@@ -106,6 +106,10 @@ update, compare snapshots of the **candidate** and **previous version**, includi
 files. Record the versions and use the same model, effort, client, permissions, evaluator, case
 inputs, and assertions for both.
 
+In the comparison plan, pair each success criterion with an observable check and the evidence that
+would show it passed. For both baseline and candidate, specify how to record the number of checks
+passed out of those assessed, total tokens and elapsed time per run.
+
 Every run must start with a clean context. Leftover context from authoring the skill masks gaps in
 the written instructions. Use a fresh session and workspace per run. Verify that discovery or
 explicit loading reaches only the intended skill snapshot. Record the activation method.
@@ -149,22 +153,35 @@ the intended validation actually ran when the task requires it.
 
 ### Cost and benefit
 
-Record `total_tokens` and `duration_ms` per run. Mark unavailable metrics as unknown and omit
-unsupported deltas. Aggregate comparable measurements per configuration in `benchmark.json`.
+Report the results for both baseline and candidate. For each run, record the pass count or rate with
+the number of checks assessed, `total_tokens` and `duration_ms`. Mark each unavailable value as
+unknown, explain why and omit any delta that lacks comparable measurements.
+
+For example, suppose each run has six checks. The skill passes five on average and the baseline
+passes two. This `benchmark.json` example converts milliseconds to seconds and subtracts the
+baseline mean from the candidate mean for each metric.
 
 ```json
 {
   "run_summary": {
-    "with_skill": { "pass_rate": { "mean": 0.83 }, "tokens": { "mean": 3800 } },
-    "without_skill": { "pass_rate": { "mean": 0.33 }, "tokens": { "mean": 2100 } },
+    "with_skill": {
+      "pass_rate": { "mean": 0.83 },
+      "time_seconds": { "mean": 35.0 },
+      "tokens": { "mean": 3800 }
+    },
+    "without_skill": {
+      "pass_rate": { "mean": 0.33 },
+      "time_seconds": { "mean": 22.0 },
+      "tokens": { "mean": 2100 }
+    },
     "delta": { "pass_rate": 0.50, "time_seconds": 13.0, "tokens": 1700 }
   }
 }
 ```
 
 Judge the change against the task's quality and cost criteria. Include tool calls and repeated
-checks when they explain a time or token increase. If required cost evidence is missing, keep the
-change provisional and name the measurement still needed.
+checks when they explain a time or token increase. If required quality or cost evidence is missing,
+keep the change provisional and name the measurement still needed.
 
 For version comparison, add a **blind A/B**: present both outputs to a judge without revealing which
 version produced them. Two outputs can pass every assertion and still differ in overall quality.

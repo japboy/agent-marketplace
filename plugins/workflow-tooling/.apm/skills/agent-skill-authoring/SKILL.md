@@ -168,10 +168,11 @@ For each instruction, ask whether the agent would get this wrong without it. If 
 - **Match specificity to fragility.** Be prescriptive where an operation is fragile or a sequence is
   mandatory. Where several approaches work, state the outcome and the reason instead of the steps,
   and leave the path to the agent.
-- **Use observable verification.** Specify the check that demonstrates the outcome, such as a
-  validator for a generated file or a test that exercises changed behavior. Run the applicable check
-  before reporting success and report any required check that remains blocked. Use target runs to
-  identify repeated rules and generic re-checks that can be removed.
+- **Use observable verification.** For each success criterion, specify the passing result, the check
+  that verifies it and the evidence to report. For example, if every link must resolve, run a link
+  checker and report the number checked and any broken targets. Pass only if all links were checked
+  and none were broken. Run the check before reporting success and explain any blocker. Use target
+  runs to identify repeated rules and generic re-checks that can be removed.
 - **State success criteria and stopping conditions.** Define the requested deliverables and the
   evidence that each is complete. Continue through recoverable failures within scope and existing
   authorization. Report a blocker when the remaining work needs missing input or permission, or when
@@ -221,7 +222,8 @@ For non-trivial updates, check these axes:
   validation gate passes, then as `accepted` or `rejected`. A provisional update may be distributed
   when an immediate correction is required, but do not claim that it improves behavior and keep its
   follow-up evaluation explicit.
-- **Cost accounting**: Compare tokens and duration with quality. A deletion can earn acceptance by
+- **Cost accounting**: In any acceptance plan, specify how to record checks passed out of the total,
+  total tokens and elapsed time per run for both versions. A deletion can earn acceptance by
   preserving required behavior at lower cost. Reject regressions in required checks.
 - **Rejected edits**: Record rejected changes and why, when that will help future reviews.
 - **Record/runtime separation**: Put changelogs, evaluation notes, rejected edits, and decision
@@ -323,6 +325,14 @@ Report the format checks, observed client behavior, and task results separately.
 deliverable, verify the standard fields and run the reference validator. For a product-only skill,
 explain any expected validator differences and verify the extensions in that product. Confirm that
 referenced files exist and necessary scripts work. State which checks remain unverified and why.
+
+When an update needs a comparison, include the following in the answer.
+
+- **Plan.** Even if no runs exist, state what to record for each version on every run. Count checks
+  passed out of those assessed, read total tokens from the usage log and measure elapsed time.
+- **Results.** For completed runs, report those three values for both versions with units. Mark
+  missing measurements as unknown, explain why and omit unsupported differences. If a decision
+  depends on a missing value, keep the change provisional and say how to obtain it.
 
 For updates, record the evidence supporting `provisional`, `accepted`, or `rejected` for each claim.
 Use [validation-checklist.md](references/validation-checklist.md) for the final review.

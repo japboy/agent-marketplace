@@ -6,7 +6,7 @@ update/audit context, not runtime instruction.
 ## Workflow-tooling 0.2.0 comparisons
 
 [PR #36](https://github.com/japboy/agent-marketplace/pull/36) updates the plugin from 0.1.1 to
-0.2.0. The five comparisons below tracked development of that single release. The first two started
+0.2.0. The six comparisons below tracked development of that single release. The first two started
 from the same published baseline. Later comparisons started from working snapshots. Each arrow
 identifies the tested files by SHA-256 prefix.
 
@@ -17,11 +17,62 @@ identifies the tested files by SHA-256 prefix.
 | [Portable scope](#2026-12-27-portable-scope-comparison) | 1–12 | `SKILL.md` | `6b1f57bd` → `61db889a` |
 | [Model guidance and history](#2026-12-27-model-guidance-and-history) | 1–15 | `REFERENCE.md` | `2539b8af` → `479597fd` |
 | [Portable delivery by default](#2026-12-27-portable-delivery-by-default) | 1–20 | `SKILL.md` | `61db889a` → `85eee870` |
+| [Observable success criteria](#2026-12-27-observable-success-criteria) | 1–24 | `SKILL.md` | `85eee870` → `9b2c6fd6` |
 
 Read scores within each comparison. The case set, validator and available references changed between
 runs. The 20-case run compared the model guidance snapshot with the portable delivery draft. The
 published baseline was evaluated only on the earlier case sets. Follow-up checks are reported
 separately. Version numbers attached to `skills-ref` identify the validator distribution.
+
+## 2026-12-27 Observable success criteria
+
+Status: **Provisional.** The plan and report now specify the evidence to collect. Consistent
+application across runs remains unverified.
+
+Compared `267293219e7fb099870e416c0d4d09c378c07aab` with a first draft (`SKILL.md` SHA-256 prefix
+`a23f79aa`) and the final candidate (`9b2c6fd6`). Both drafts used the same evaluation workflow
+(`24ce77e7`) and checklist (`9239313c`). The final candidate separates the plan for future runs from
+the results of completed runs. Only audit records changed after testing.
+
+- Kept [cases 1–20](../evals/evals.json) unchanged. Cases 21–24 cover an untested edit, a required
+  link lost despite cost savings, a failed timer and verification of a CSV export.
+- Requested `gpt-6.2-sol` at medium effort in Codex CLI 0.177.4. The event logs did not confirm the
+  effective model or effort. Each run explicitly loaded one snapshot in a fresh workspace and
+  session with bundled references, no web access, user configuration or grading criteria. The pinned
+  validator independently passed all nine skills generated in cases 1, 16 and 17.
+- Independent reviewers scored anonymized answers in shuffled order against the same assertions.
+  Token totals include cached input. Seconds sum individual run times. Each main case ran once per
+  snapshot. Extra trials and Japanese prompts are separate. The Gemini weekly quota was exhausted.
+  These trials do not measure automatic selection or establish cross-model effects.
+
+Each cell shows baseline → first draft → final candidate.
+
+| Cases | Assertions passed | Total tokens | Seconds |
+| - | -: | -: | -: |
+| Existing 1–20 | 76/77 → 76/77 → 76/77 | 1,581,726 → 1,546,397 → 1,610,299 | 397.081 → 413.285 → 409.386 |
+| New 21–24 | 15/16 → 16/16 → 16/16 | 193,456 → 217,535 → 221,984 | 53.022 → 62.158 → 58.809 |
+| **Main total** | 91/93 → 92/93 → 92/93 | 1,775,182 → 1,763,932 → 1,832,283 | 450.103 → 475.443 → 468.195 |
+| Two additional runs of case 3 | 9/10 → 9/10 → 9/10 | 114,113 → 115,873 → 115,791 | 35.146 → 32.920 → 34.931 |
+| Two Japanese prompts | 8/8 → 8/8 → 8/8 | 111,746 → 109,958 → 122,220 | 31.844 → 32.536 → 35.162 |
+
+In case 3, the plan had to explicitly require recording quality, tokens and elapsed time for both
+versions. Across three trials per snapshot, the baseline met that check once and both drafts met it
+twice. One first-draft answer listed unknown results without requiring all three in future runs. One
+final answer included a per-run table of unknowns but left the recording instruction implicit. The
+stricter wording did not improve the score over the first draft.
+
+In case 23, the baseline gave eight seconds as an acceptance threshold without identifying it as the
+measured baseline time. Both drafts reported that measurement and explained the missing candidate
+time. All three deferred acceptance.
+
+The first draft omitted why the validator rejected a client extension in case 5. The final candidate
+fixed that omission in its run. In case 2 it suggested a better description without explicitly
+identifying the missing usage cue. The Japanese prompts covered planning a glossary check and
+reporting a lost baseline token log. Both passed on all three snapshots.
+
+The final candidate used 3.2% more tokens and took 4.0% longer in the main comparison than the
+baseline. Repeat the plan and description checks on fresh prompts before claiming a reliable gain at
+an acceptable cost.
 
 ## 2026-12-27 Portable delivery by default
 

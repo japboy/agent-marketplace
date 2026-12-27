@@ -110,8 +110,8 @@ Apply these authoring recommendations where they help the target workflow.
 
 - [ ] each rule and example supports behavior needed in the target environment
 - [ ] prescriptive detail is reserved for fragile operations and mandatory sequences
-- [ ] success criteria describe the expected artifact or state and how to observe it
-- [ ] validation names the relevant test, command, or source comparison and the evidence to report
+- [ ] each success criterion names the expected artifact or state, the test, command or source
+      comparison that verifies it and the evidence to report
 - [ ] completion requires the requested work and checks. If a required action cannot proceed under
       existing authorization, the report identifies the remaining work and the specific blocker.
 - [ ] absolute language is reserved for genuine invariants
@@ -156,13 +156,15 @@ output format, or product portability.
 - [ ] previous and candidate skills are compared on the same representative tasks. Changes based on
       observed failures also face held-out prompts before claiming generalization.
 - [ ] each run starts from a clean context, without leftover authoring context
-- [ ] record tokens and duration on both sides. Identify unavailable measurements and limit claims
-      to the observed results.
+- [ ] the plan specifies how to record pass counts or rates with the number of checks assessed,
+      total tokens and duration per run for both baseline and candidate
+- [ ] the report gives all three results for both versions, marks unavailable values as unknown with
+      a reason and omits unsupported deltas
 - [ ] the quality gain is judged against the token and time cost it adds
 - [ ] acceptance criterion is documented
 - [ ] rejected or inconclusive results block or narrow the change
-- [ ] an unevaluated behavior-changing candidate is marked `provisional`, not `accepted`, and has an
-      explicit follow-up gate
+- [ ] a behavior-changing candidate missing required quality or cost evidence stays `provisional`
+      until the specified follow-up check resolves the gap
 - [ ] open-ended domains use documented human or model-based review when automatic verification is
       unavailable
 

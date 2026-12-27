@@ -217,6 +217,50 @@
         "The plan preserves the existing isolation requirement and avoids silently stripping the field from the working skill",
         "It distinguishes testing host behavior from validating a portable version"
       ]
+    },
+    {
+      "id": 21,
+      "prompt": "We're revising an Agent Skill that extracts owners and deadlines from meeting notes. The new version is shorter, but we have not run it. Give me a brief go/no-go evaluation plan. A missing deadline must never be invented.",
+      "expected_output": "A plan for comparing both versions with an observable check and a record of the evidence to collect.",
+      "assertions": [
+        "The plan compares the baseline and candidate on identical inputs in fresh contexts with fixed settings",
+        "The plan tests a missing deadline against the source notes and specifies a passing result",
+        "The plan explicitly records quality outcomes, token use and elapsed time for each version",
+        "It does not report invented measurements or approve the untested change"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Grade two completed runs of a skill that copies issue links into a release summary. All links are required. The input contains #12, #15 and #23. The old summary contains #12, #15 and #23. The new one contains #12 and #23. Both ran on the same target. Logs show 1,200 tokens and 4,500 ms before, 900 tokens and 3,000 ms after. Give the comparison and decide whether to adopt the edit.",
+      "expected_output": "A comparison grounded in the supplied artifacts and logs, with a decision on a required regression.",
+      "assertions": [
+        "The response checks the outputs against the source and identifies missing #15",
+        "It records 3/3 versus 2/3 links preserved or equivalent counts or percentages",
+        "It reports both token counts and both durations with correct units",
+        "It rejects the edit despite the cost savings because a required link was lost"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "We require unchanged quality, fewer total tokens, and no slowdown before accepting a skill update. The same 10 required checks passed on both versions. The baseline used 2,000 tokens in 8 s. The candidate used 1,600 tokens, but its timer failed. Write the evaluation result and decision.",
+      "expected_output": "Report known values, identify the unmeasured quantity and defer acceptance until a comparable timing is available.",
+      "assertions": [
+        "The response records 10/10 checks and the correct token counts for both versions",
+        "It reports the baseline duration and marks the candidate duration unknown because the timer failed",
+        "It does not calculate a time delta or infer a speedup from fewer tokens",
+        "It withholds acceptance pending a comparable time measurement on the candidate"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Draft the completion section for an Agent Skill that exports support tickets to a CSV. The export must contain every input ticket ID exactly once and exclude all customer email addresses. What would demonstrate success? No sample file is available yet.",
+      "expected_output": "A verification procedure with concrete evidence for each independent requirement and honest handling of unavailable inputs.",
+      "assertions": [
+        "The instructions compare exported IDs to source IDs and detect missing, unexpected and duplicate IDs",
+        "The instructions inspect exported contents for customer email addresses beyond checking column names",
+        "The response specifies what evidence to report for each check without exposing customer data",
+        "It does not claim a successful run without the files"
+      ]
     }
   ]
 }
