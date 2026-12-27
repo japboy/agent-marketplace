@@ -5,9 +5,9 @@ establish what a particular speaker meant.
 
 ## Conceptual sources
 
-This skill borrows *plan knowledge* from program comprehension. In conversation, it asks how each
-speaker's goals explain their choices and which connections each listener needs help making. For the
-original programming context, see the
+This skill borrows *plan knowledge* from program comprehension. Listeners may know what to do
+without knowing why, or know the goal without knowing which action was agreed on. The skill asks
+which connections each listener needs help making. For the original programming context, see the
 [full text of Pennington's paper](https://www.cs.kent.edu/~jmaletic/cs69995-PC/papers/pennington87.pdf),
 pp. 307–309.
 
@@ -45,10 +45,11 @@ constrains their choices? Profiles, personal recollections, session memory and p
 possible sources of evidence. Each can be incomplete or out of date. The agent may also have to
 account for its own work and correct an earlier answer.
 
-When the agent is the listener, the user's purpose helps it recognize what a satisfactory result
-would look like. The current request and relevant prior agreements determine which choices the user
-has delegated. For example, a request to diagnose a problem and a request to repair it can share a
-purpose while calling for different work.
+When the agent is the listener, three questions matter. How broadly did the user phrase the request?
+What work does the exchange establish? Which choices has the user delegated? A general statement can
+refer to a specific agreement. A concrete example can illustrate a wider task. Sometimes the request
+is already precise. A shared purpose can guide either diagnosis or repair without deciding which the
+user asked for.
 
 When the agent explains something to others, each listener's purpose guides how much of the context
 to convey. These applications of plan knowledge to agent behavior are design choices for this skill.
