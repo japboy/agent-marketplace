@@ -1,12 +1,10 @@
 ---
 name: agent-skill-authoring
 description: >
-  Create, update, validate, and review Agent Skills for Codex and Claude Code.
-  Use when the user asks to "create a skill", "make a new skill", "define a
-  skill", "write SKILL.md", "improve a skill description", "set up skill
-  directories", "add Codex openai.yaml metadata", "validate skill structure",
-  apply SkillOpt-style evaluation, or distinguish standard Agent Skills
-  requirements from Codex- or Claude Code-specific practices.
+  Create, update, review, and validate Agent Skills. Use when writing SKILL.md,
+  choosing a skill name or description, organizing bundled resources, diagnosing
+  missed or unintended activation, checking portability across agents, or
+  comparing skill versions.
 ---
 
 # Agent Skill Authoring
@@ -18,7 +16,7 @@ Create and review skills by separating four layers clearly:
 1. **Agent Skills standard**: Format and validation rules from the shared specification
 2. **Shared authoring practices**: Recommendations from standard-site authoring guidance and
    cross-product experience, not spec requirements
-3. **Product-specific practices**: Conventions that apply only to Codex or only to Claude Code
+3. **Product-specific practices**: Behavior specific to a client and how the skill is delivered
 4. **Evidence-based iteration**: Evaluation and review criteria for updating existing skills from
    measured results
 
@@ -31,7 +29,7 @@ Use these sources in this order:
 
 1. Agent Skills specification for cross-product format rules
 2. Agent Skills standard-site authoring and evaluation guidance for recommended practice
-3. Product documentation for Codex- or Claude Code-specific behavior
+3. Product documentation for the target client and delivery method
 4. Product-maintained example repositories for implementation patterns
 5. Research sources such as SkillOpt, and vendor model-prompting guides, for additional review
    rationale
@@ -40,19 +38,24 @@ Standard-site authoring guidance is authoritative for practice but adds no valid
 model-prompting guides describe one model on one harness; cite them as fixed-target evidence, never
 as portable rules.
 
-See [REFERENCE.md](references/REFERENCE.md) for the source map and cross-checking guidance.
+## Choosing the Scope
 
-## Working Model
+Start with the standard and shared practices. If no client is specified, deliver a portable skill.
+Ask about the deployment only when it changes what you can deliver.
 
-Start each skill task by classifying the target: standard only, Codex only, Claude Code only, or
-both Codex and Claude Code.
+For questions about discovery, invocation, permissions, extensions, resource access, or model
+changes, identify the client, version, delivery method, and relevant capabilities. A model name
+alone cannot establish what the host supports.
 
-If the target product is unclear, default to:
-
-1. A standard-compliant baseline
-2. Shared practices that help multiple clients
-3. Optional product-specific additions called out explicitly
-4. Measured evaluation only for non-trivial updates or reviews
+- For a disputed rule or a specific deployment, read the matching section of
+  [REFERENCE.md](references/REFERENCE.md). Its examples do not limit which agents can use this
+  workflow. Check version-sensitive claims against the linked sources.
+- For an unlisted client, use its official documentation, implementation, or observed behavior.
+  Identify assumptions supplied by the user and flag unknowns. Avoid borrowing defaults from another
+  client.
+- Verify which fields are visible before selection and which files and tools are available after
+  activation. If the host can load only the body, include essential instructions in that delivery
+  and keep optional material separate. Test discovery and task execution independently.
 
 ## Standard Baseline
 
@@ -76,11 +79,22 @@ and when to use it. Assess that quality in review. `compatibility`, if present, 
 `metadata`, if present, maps string keys to string values. See the field rules and validator scope
 in [REFERENCE.md](references/REFERENCE.md).
 
-Validate with:
+Use the official `skills-ref` CLI from the `skills-ref` subdirectory of `agentskills/agentskills`.
+The same-named PyPI package is published independently. Check the source and full commit in the
+project lock or installed provenance. A version string alone cannot establish origin. In a project
+locked to this revision, use `uv run --locked skills-ref validate ./skill-name`. For standalone
+validation:
 
 ```bash
-uvx --from skills-ref agentskills validate ./skill-name
+uvx --from 'git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref' skills-ref validate ./skill-name
 ```
+
+Check the source YAML against the field rules too. This revision checks the upper length limit for
+`compatibility` but accepts an empty string. A block list for `allowed-tools` can also pass. Omit
+empty compatibility information. If present, portable `allowed-tools` is a space-separated string.
+The validator also rejects unrecognized fields such as `context`. For a client-specific variant,
+name the client and delivery method for each extension, explain its effect, and test it there.
+Validate the portable copy separately when one is requested.
 
 ### Standard Progressive Disclosure
 
@@ -103,32 +117,26 @@ Two consequences worth applying deliberately:
   skill body during activation or after context compaction. Check behavior in the target client when
   the skill depends on instructions late in the file.
 
-## Shared Practices for Codex and Claude Code
+## Shared Authoring Practices
 
-These are strong cross-client recommendations, not specification requirements unless stated
-otherwise.
+### Naming and Selection
 
-### Description Quality
+Give the skill a name that conveys its task even when shown alone. Use the required `description` to
+explain what it does, when to use it, and which similar tasks fall outside its scope. Put the key
+use case first, using language people actually use. Grammatical style is an authoring choice.
 
-Use `description` as the primary trigger surface.
+When reviewing vague wording, give a concrete replacement and separate it from required format
+fixes. If the intended task is unclear, label the example's assumption.
 
-Good descriptions:
+Before revising a description, check whether the intended skill is installed, enabled, and visible
+to the model. Record which fields reach the model, including omissions or truncation. A picker can
+show information the model never receives.
 
-- Say what the skill does
-- Say when it should be used
-- Include concrete user/task language
-- Make scope boundaries obvious
-- Front-load the key use case and trigger words
-
-Clients can share a listing budget across skills and shorten descriptions or omit entries when the
-budget fills. Put the key use case first and check the target client's listing behavior.
-
-Do not force one house style as if it were required by the spec. Third-person phrasing, imperative
-phrasing, and quote-heavy trigger lists can all be useful, but they are authoring choices.
-
-Optimize a description by measurement, not intuition: label realistic should-trigger and
-should-not-trigger prompts, hold part of them back, and select the wording with the best held-out
-result. See [evaluation-workflow.md](references/evaluation-workflow.md).
+Check which invocation modes the client supports before proposing tests. For unknown modes, make
+tests conditional. For automatic selection, include a realistic request and a concrete near miss.
+Test explicit invocation separately when available. When comparing names or descriptions, change one
+at a time and reserve prompts for validation. See
+[evaluation-workflow.md](references/evaluation-workflow.md) for the procedure.
 
 ### Resource Selection
 
@@ -165,9 +173,8 @@ For each instruction, ask whether the agent would get this wrong without it. If 
   the available checks cannot establish completion.
 - **Reserve absolute language for invariants.** Keep always, never, must, and only for safety rules,
   required fields, and actions that must not happen.
-- **Separate exhaustive generation from filtering.** Instructions to be conservative or to report
-  only severe findings are followed literally and suppress recall. Ask for everything, then filter
-  in a distinct phase.
+- **Check for missed findings.** If early filtering hides relevant results, try collecting
+  candidates before applying the reporting threshold. Compare recall, false positives, and cost.
 - **Specify communication when the task needs it.** Set the intended length for user-facing outputs
   and name meaningful milestones for progress updates in long interactive work. If updates are
   missing, check what the client displays before changing the wording.
@@ -184,102 +191,6 @@ trigger changes, and representative tasks for behavior changes. Check that bundl
 resolve and exercise supporting scripts on representative inputs. Record the observed results and
 any unverified product behavior in the validation notes.
 
-## Codex-Specific Practices
-
-Apply this section only when the skill targets Codex or both products.
-
-### Codex Skill Discovery
-
-Codex scans `.agents/skills` from the current working directory up to the repository root, plus user
-skills in `$HOME/.agents/skills`, admin skills in `/etc/codex/skills`, and system skills bundled
-with Codex. It follows symlinked skill folders, and `~/.codex/config.toml` can disable a skill with
-`[[skills.config]]`.
-
-Direct skill folders suit local authoring and repo-scoped workflows; plugins are the distribution
-unit for reusable skills and app integrations.
-
-By default, the initial skills list uses at most 2% of the model's context window, or 8,000
-characters when the window is unknown. Codex shortens descriptions and may omit entries in large
-lists. `skills.max_context_tokens` sets a custom budget up to 10,000 tokens.
-
-### `agents/openai.yaml`
-
-Codex supports product-specific metadata in `skill-name/agents/openai.yaml` for Codex-only UI
-metadata, icons, brand color, default prompts, implicit invocation policy, and declared tool
-dependencies. It is a Codex product extension, not part of the Agent Skills standard: a skill is
-standard-compliant without it, and a Codex-focused skill is usually better with it.
-`policy.allow_implicit_invocation` defaults to `true`; setting it to `false` still permits explicit
-`$skill` invocation.
-
-See [REFERENCE.md](references/REFERENCE.md) for the current representative `openai.yaml` fields.
-
-### Codex Authoring Guidance
-
-For Codex-focused skills:
-
-- Keep the standard `SKILL.md` portable
-- Put Codex-only UI or policy metadata in `agents/openai.yaml`
-- Generate `openai.yaml` for new metadata. Edit the affected fields in an existing file to preserve
-  its other interface, policy, and dependency settings
-- Keep `default_prompt` short and aligned with the intended invocation
-- Test prompts against the description to confirm explicit and implicit trigger behavior
-
-Invoke the built-in Skill Creator with `$skill-creator` when available. To call its helpers
-directly, use the bundled location under the active Codex home and verify each target is a regular
-readable file. See [REFERENCE.md](references/REFERENCE.md) for the location and helper names.
-Otherwise, create the files directly and run the portable validator.
-
-## Claude Code-Specific Practices
-
-Apply this section only when the skill targets Claude Code or both products.
-
-Claude Code follows the Agent Skills open standard, then adds Claude Code-only features such as
-invocation control, dynamic context injection, subagent execution, hooks, model/effort overrides,
-and additional discovery locations.
-
-Important distinctions:
-
-- For portable skills, keep the standard `name` and `description` baseline
-- For Claude Code-only skills, Claude Code treats all frontmatter fields as optional and recommends
-  `description` so Claude knows when to use the skill
-- For personal and project skill directories, frontmatter `name` can set the slash command, and the
-  directory name also invokes it. Plugin skills keep the plugin namespace and use `name` for the
-  last segment when set. See [REFERENCE.md](references/REFERENCE.md) for other layouts
-- Skills live under `~/.claude/skills/`, project `.claude/skills/`, `<plugin>/skills/`, and
-  enterprise-managed locations
-
-Claude Code-specific frontmatter includes `when_to_use`, `argument-hint`, `arguments`,
-`disable-model-invocation`, `user-invocable`, `disallowed-tools`, `model`, `effort`, `context`,
-`agent`, `background`, `hooks`, `paths`, and `shell`. Use them when the target needs Claude Code
-behavior. The standard's experimental `allowed-tools` field pre-approves matching tools during the
-invoking turn in Claude Code.
-
-Claude Code context accounting:
-
-- `description` and `when_to_use` are combined for the listing and truncated at a configurable
-  default of 1,536 characters per entry. Keep the key use case first.
-- By default, the listing budget scales at 1% of the model's context window. On overflow, Claude
-  Code drops descriptions starting with the least-invoked skills, so a rarely used skill loses its
-  trigger text first.
-- After auto-compaction, only the first 5,000 tokens of each re-attached skill survive, within a
-  combined 25,000-token budget filled from the most recently invoked skill. Place durable rules near
-  the top of `SKILL.md`.
-
-Claude Code supports dynamic context injection with `` !`command` `` and ` ```! ` fenced command
-blocks. Treat this as Claude Code-specific behavior, use `${CLAUDE_SKILL_DIR}` for bundled files,
-keep commands deterministic, and account for settings that can disable skill shell execution.
-
-Use `context: fork` for actionable tasks that can run without the main conversation history. The
-fork normally runs in the background with a narrower tool set. Set `background: false` when the
-invoking turn needs the result or the task requires a tool unavailable in the background. See
-[REFERENCE.md](references/REFERENCE.md) for exceptions.
-
-When a skill delegates, state which independent work warrants delegation and bound its scope.
-Measure `model` and `effort` overrides on the target task. Check for a missing success criterion,
-tool-selection rule, or verification step before raising effort.
-
-For detailed Claude Code checks, use [validation-checklist.md](references/validation-checklist.md).
-
 ## Update Review
 
 Use this section when updating or reviewing an existing skill. The axes combine standard-site
@@ -289,22 +200,24 @@ requirements.
 
 For non-trivial updates, check these axes:
 
-- **Fixed target**: Record the product and harness version, model, effort, and evaluator. When the
-  target changes, rerun the unchanged skill there before testing edits against it.
+- **Fixed target**: Record client version, delivery, visible fields, invocation, tools, evaluator,
+  and requested and observed model and effort. Mark unknown values explicitly. When the target
+  changes, rerun the unchanged skill there before testing edits.
 - **Evidence**: Base edits on representative prompts, trajectories, logs, outputs, verifier results,
   or reviewer judgments.
 - **Success/failure separation**: Repair systematic failures and preserve reusable success patterns
   without merging anecdotal one-offs into rules.
 - **Bounded edits**: Prefer small add/delete/replace changes over rewrites, and treat deletion as a
   first-class edit rather than a cleanup step.
-- **Validation gate**: Compare the previous and candidate skill on representative or held-out
-  prompts before accepting behavior changes.
+- **Validation gate**: Compare both versions on identical representative tasks in fresh sessions
+  with the same model, harness, effort, and evaluator. Reserve held-out prompts to check
+  generalization before adopting a rule based on observed failures.
 - **Explicit review state**: Classify a behavior-changing candidate as `provisional` until the
   validation gate passes, then as `accepted` or `rejected`. A provisional update may be distributed
   when an immediate correction is required, but do not claim that it improves behavior and keep its
   follow-up evaluation explicit.
-- **Cost accounting**: Record token count and duration alongside quality for both sides. A large
-  token increase for a small quality gain is a reason to reject an edit, not a neutral trade.
+- **Cost accounting**: Compare tokens and duration with quality. A deletion can earn acceptance by
+  preserving required behavior at lower cost. Reject regressions in required checks.
 - **Rejected edits**: Record rejected changes and why, when that will help future reviews.
 - **Record/runtime separation**: Put changelogs, evaluation notes, rejected edits, and decision
   records in `references/`; promote only validated runtime rules into `SKILL.md`.
@@ -320,9 +233,9 @@ For the full checklist, use [validation-checklist.md](references/validation-chec
 skill demonstrates the maintenance-record subset with [CHANGELOG.md](references/CHANGELOG.md),
 [evaluation-notes.md](references/evaluation-notes.md),
 [rejected-edits.md](references/rejected-edits.md), and
-[decision-records.md](references/decision-records.md). Its `evals/evals.json` cases cover portable
-creation, a standards review, and an update supported by one anecdote. Recorded runs and their
-limits are in the evaluation notes.
+[decision-records.md](references/decision-records.md). Its [evaluation cases](evals/evals.json)
+cover creation, review, product compatibility, and bounded edits. Load them only to run or grade
+this skill's tests.
 
 ## Creation Workflow
 
@@ -330,8 +243,7 @@ Follow this workflow unless the task is narrowly scoped enough to skip parts of 
 
 ### Step 1: Clarify the Target
 
-Identify whether the skill targets standard Agent Skills only, Codex, Claude Code, or both Codex and
-Claude Code.
+Identify the required artifacts and deployments as described in Choosing the Scope.
 
 ### Step 2: Collect Concrete Use Cases
 
@@ -351,29 +263,19 @@ directory.
 
 ### Step 4: Create the Baseline Skill
 
-Create the portable baseline first: the skill directory, `SKILL.md`, only the resource directories
-actually needed, then validation against the standard.
+Write the core `SKILL.md` and add only the resources the task needs. Validate a portable baseline
+before adding client-specific fields. If only a product variant was requested, keep one deliverable.
 
-For a Codex-focused skill, use the built-in Skill Creator when available or create the portable
-baseline directly.
+### Step 5: Adapt to the Deployment When Needed
 
-### Step 5: Add Product-Specific Extensions
-
-Only after the baseline is sound:
-
-- Add `agents/openai.yaml` for Codex if needed
-- Add Claude Code frontmatter or plugin structure only when the target requires Claude Code-specific
-  behavior
+Add extensions only for verified deployment needs. Keep client-only fields out of the portable
+skill. When both variants are needed, share the workflow and isolate the differences.
 
 ### Step 6: Validate and Test
 
-Validate in layers:
-
-1. Standard syntax and naming
-2. Shared trigger and resource quality
-3. Codex-specific metadata if targeting Codex
-4. Claude Code behavior if targeting Claude Code
-5. Evidence, boundedness, validation, and traceability for non-trivial updates
+1. Check format and field semantics for the requested target.
+2. Verify installation, invocation, resource access, and permissions for each deployment.
+3. Run representative tasks and inspect the results. For updates, apply the review criteria above.
 
 ### Step 7: Iterate
 
@@ -390,7 +292,8 @@ output quality separately, and always against a baseline.
 2. Run each prompt with the skill and again without it, or against the previous version, starting
    from a clean context every time
 3. Record pass rate together with token count and duration for both sides
-4. Accept a change when the quality gain justifies the added cost
+4. Require preserved checks and either better quality at justified cost or equal quality at lower
+   cost
 5. Feed failed checks, reviewer notes, and execution traces into the next bounded revision
 
 Until step 4 passes, label the candidate `provisional`; syntax validation alone does not change that
@@ -400,43 +303,18 @@ Context left over from authoring a skill hides gaps in the written instructions.
 session or subagent with minimal leaked context: pass the skill and a user-like request, do not tell
 the evaluator which problem is suspected, and tighten the skill if success depended on hidden hints.
 
-Execution traces are the most informative signal: ignored instructions are usually ambiguous, and
-wasted steps usually trace to instructions that should be simplified or removed.
+Use traces to distinguish missing instructions from hidden listings, denied permissions, competing
+instructions, and lost context. Test narrower wording or deletion when checks repeat unnecessarily.
 
 For test-case format, assertions, grading, benchmarks, and description trigger evaluation, see
 [evaluation-workflow.md](references/evaluation-workflow.md).
 
-## What to Avoid
-
-- presenting Codex or Claude Code extensions as if they were part of the standard
-- claiming extra directories are forbidden when the spec allows additional files
-- forcing one naming style such as gerunds as if it were required
-- treating writing-style preferences as hard validation errors unless the user asked for that
-  convention
-- duplicating detailed content across `SKILL.md` and `references/`
-- accepting skill rewrites without evidence, bounded scope, or validation
-- shipping optimizer/reviewer-only notes as runtime instructions unless they are intentionally
-  useful to the agent
-- promoting one vendor's model-specific prompting guidance into portable authoring rules
-- judging a skill by quality alone, without the token and time cost it adds
-- answering every observed failure with another rule until the skill is over-constrained
-
-## Quick Reference
-
-- **Portable compliance**: follow the Agent Skills standard first
-- **Better Codex UX**: add `agents/openai.yaml`
-- **Claude Code behavior**: add Claude Code frontmatter, dynamic context, or plugin layout
-  explicitly
-- **Both**: keep `SKILL.md` standard, then layer Codex and Claude Code additions without mixing them
-  into the baseline
-- **Update review**: require evidence, bounded edits, validation, cost accounting, and traceability
-  before accepting behavioral changes
-
-See [validation-checklist.md](references/validation-checklist.md) for a layered review checklist.
-
 ## Completion
 
-Complete creation when the files and references exist, the standard validator passes, and observed
-checks meet the requested outcome and applicable product behavior. Complete an update review when
-its `provisional`, `accepted`, or `rejected` state follows from the recorded evidence. If a required
-check is blocked, report the remaining work and the evidence needed to close it.
+Report the format checks, observed client behavior, and task results separately. For a portable
+deliverable, verify the standard fields and run the reference validator. For a product-only skill,
+explain any expected validator differences and verify the extensions in that product. Confirm that
+referenced files exist and necessary scripts work. State which checks remain unverified and why.
+
+For updates, record the evidence supporting `provisional`, `accepted`, or `rejected` for each claim.
+Use [validation-checklist.md](references/validation-checklist.md) for the final review.

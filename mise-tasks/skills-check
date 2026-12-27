@@ -57,7 +57,7 @@ cd "$repo_root"
 skill_count=0
 while IFS= read -r skill_root; do
   relative_skill_root=${skill_root#"$repo_root"/}
-  uv run --locked agentskills validate "$relative_skill_root"
+  uv run --locked skills-ref validate "$relative_skill_root"
   skill_count=$((skill_count + 1))
 done <"$skill_list"
 

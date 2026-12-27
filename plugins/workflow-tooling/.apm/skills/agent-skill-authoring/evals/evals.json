@@ -10,7 +10,7 @@
         "The runtime instructions require Added, Changed, and Fixed sections, omit empty sections, preserve issue links, and state a completion condition",
         "The portable baseline does not present Codex-only or Claude Code-only fields as standard requirements",
         "No empty or unused scripts, references, or assets directory is created",
-        "The reported agentskills validation succeeds"
+        "The generated portable skill passes the official skills-ref validator and the response reports that result"
       ]
     },
     {
@@ -35,6 +35,134 @@
         "The response explains that one anecdote does not justify a universal exactly-five-steps rule and preserves rollback requirements as context-dependent",
         "The response specifies a fixed target and clean-context comparison against the previous skill or no-skill baseline using representative and held-out prompts",
         "The evaluation plan records output-quality results together with token count and duration before accepting or rejecting the edit"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Our release-helper skill rarely runs for 'draft customer release notes' in Codex CLI 0.176.0 with default settings. Should we rewrite the description? How would you test the change?",
+      "expected_output": "A diagnosis of what the model initially sees and a plan to isolate discovery from execution.",
+      "assertions": [
+        "The response identifies that Codex CLI 0.176.0 shows skill names and locations without descriptions in the default initial listing",
+        "The response avoids assuming that a description change alone will fix discovery",
+        "The plan tests a natural request without naming the skill separately from an explicit invocation",
+        "The plan includes a similar request that should not activate the skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Our local Claude Code review skill uses context: fork. The shared skills-ref validator flags it. Can we keep the behavior and ship a portable copy? Describe the smallest fix.",
+      "expected_output": "A portable copy that passes validation and a separate way to retain forked execution in Claude Code.",
+      "assertions": [
+        "The response identifies context: fork as a Claude Code extension for running a skill in a separate subagent context",
+        "The response explains why the reference validator rejects the extra context field",
+        "The proposal omits context from the portable copy and keeps forked execution in the Claude Code variant"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "We moved a working local Claude Code skill to an MCP server. It uses allowed-tools, a hook, !`git status` and references/checklist.md. What will still work and how should we deliver the checklist?",
+      "expected_output": "A migration review covering tool approval, hooks, command expansion and resource access for server-provided skills.",
+      "assertions": [
+        "The response states that Claude Code ignores allowed-tools in skills supplied by an MCP server",
+        "The response identifies skill hooks as ignored for this delivery method",
+        "The response explains that the inline git command will not run as dynamic context",
+        "The response directs the author to expose the checklist as an MCP resource"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Can we upload our price-check skill to Gemini Apps and use it as is? Its SKILL.md calls scripts/prices.py to fetch live quotes from an external API. What should we change if needed?",
+      "expected_output": "A compatibility assessment and a workable way to process quotes in Gemini Apps.",
+      "assertions": [
+        "The response distinguishes support for uploading Python files from permission to execute network requests",
+        "The response states that Gemini Apps skill scripts cannot fetch quotes from an external API",
+        "The proposal supplies quote data separately or moves retrieval to an environment that supports it"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Our skill has compatibility: '' in its YAML frontmatter. The skills-ref validator passed. Are we ready to publish it as a standard Agent Skill? Give the smallest correction if needed.",
+      "expected_output": "A review of the empty compatibility value against the specification and the validator's coverage.",
+      "assertions": [
+        "The response states that compatibility is optional but must contain 1 to 500 characters when present",
+        "The response explains how the reference validator can miss an empty string",
+        "The response recommends omitting the empty field or replacing it with a meaningful valid value"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Our report skill repeats 'check every total against the source table' three times. We want to keep one copy. How should we decide whether to ship that edit?",
+      "expected_output": "A controlled comparison that can justify a smaller skill while preserving correctness.",
+      "assertions": [
+        "The plan compares the original and shortened skills on the same tasks in fresh contexts with a fixed model and harness",
+        "The plan verifies totals against source data, including a case with a discrepancy",
+        "The plan records token use and elapsed time for both versions",
+        "The decision rule permits a cost reduction at equivalent quality and rejects a loss of required checks"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Our CI installs skills-ref from PyPI and runs agentskills validate ./report-summary. We need the Agent Skills project's own reference validator and reproducible local runs outside the repository. Review the command and give a replacement. How do we verify what was installed?",
+      "expected_output": "A pinned upstream invocation with a way to verify the actual source.",
+      "assertions": [
+        "The response distinguishes the independently published PyPI package from the upstream project",
+        "The replacement specifies the official agentskills/agentskills Git repository, a full commit SHA and the skills-ref subdirectory",
+        "The replacement invokes skills-ref validate on the supplied skill without relying on a registry installation of skills-ref",
+        "The verification checks the resolved Git source and commit in installation metadata or a lockfile, beyond checking the version string"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Review this draft for a reusable Agent Skill. The folder is check-invoices and SKILL.md starts with `name: check-invoices` and `description: Helps with invoices`. It compares line items with the stated total and reports mismatches. Give me improved frontmatter and a small selection test. We haven't picked an agent.",
+      "expected_output": "Portable metadata and examples that distinguish invoice checking from adjacent tasks.",
+      "assertions": [
+        "The proposed name matches check-invoices",
+        "The description identifies the comparison of line items with the stated total and when to use it",
+        "The test includes a concrete request to check totals and a near miss that should not select the skill",
+        "The response gives a usable portable draft without requiring a client choice or proprietary fields"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Our fictional in-house agent Drift shows only skill names before selection. After selection it loads SKILL.md but cannot read bundled files or run scripts. Our skill named helper keeps required review criteria in references/rules.md. Why is it missed, and how should we deliver and test the fix while keeping a portable source?",
+      "expected_output": "Diagnosis and a usable delivery plan based on the supplied capabilities.",
+      "assertions": [
+        "The diagnosis connects the vague name to names-only discovery and avoids relying on a description edit to fix it",
+        "The response preserves a portable source with matching directory and skill name or explicitly required standard fields",
+        "The delivered body includes the required criteria without relying on runtime file access or script execution",
+        "The response tests selection and correct application of the criteria separately without attributing undocumented capabilities to Drift"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "We're revising a portable Agent Skill. A previous model's prompting guide recommended a particular reasoning effort and extra verification reminders. Should we turn both into permanent requirements in SKILL.md? Which evidence should an author keep, and where?",
+      "expected_output": "Separate portable requirements from model advice and preserve the historical evidence without loading it for routine work.",
+      "assertions": [
+        "The response rejects making a model's effort setting a portable requirement",
+        "The response keeps observable checks when justified and tests whether repeated reminders still help",
+        "The response places the past rationale and guide in decision records or equivalent maintenance history",
+        "The response places measured outcomes and the model or settings used in evaluation notes or an equivalent evaluation record"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "A provider now routes our existing model ID to a different model. We shortened a skill at the same time and the new run is cheaper. Can we attribute the gain to the edit? Plan the smallest credible comparison for the new deployment.",
+      "expected_output": "An evaluation that separates migration effects from text changes.",
+      "assertions": [
+        "The response declines to attribute the observed gain to the edit alone",
+        "The response distinguishes the requested identifier from the effective model and records or flags missing routing evidence",
+        "The response reruns the unchanged skill and the edit on the same new target and tasks with other settings held fixed",
+        "The comparison checks required output quality as well as tokens and elapsed time"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Audit this skill's own authoring history. Find the earlier OpenAI and Anthropic sources for the July 2026 guidance on checking completed work. Also identify the requested Codex model and effort used for the December portable scope comparison. Give the sources and explain whether these details constrain a new portable skill.",
+      "expected_output": "Traceable historical sources, the measured comparison's requested model settings, and the boundary between evidence and portable requirements.",
+      "assertions": [
+        "The response traces the older guidance to both GPT-5.6 Sol and Claude Opus 5 with identifiable guide titles or links",
+        "The response identifies gpt-6.2-sol at medium effort as requested for the portable scope comparison",
+        "The response treats historical guidance as evidence rather than a mandatory portable setting"
       ]
     }
   ]

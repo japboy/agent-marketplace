@@ -1,12 +1,12 @@
 # Skill Validation Checklist
 
-Use the standard checks for portable format, then apply the relevant quality, product, and
-update-review checks.
+Start with portable format and shared quality. For substantial changes, apply the update review.
+Check client behavior only for the requested targets. Skip unrelated product sections.
 
-## Layer 1: Agent Skills Standard
+## Agent Skills Standard
 
-These checks follow the [Agent Skills specification](https://agentskills.io/specification).
-Progressive disclosure targets are authoring guidance.
+These checks follow the [Agent Skills specification](https://agentskills.io/specification). Check
+validator coverage separately from the field rules.
 
 ### Structure
 
@@ -22,7 +22,9 @@ Progressive disclosure targets are authoring guidance.
 ### `name`
 
 - [ ] 1-64 characters
-- [ ] lowercase Unicode alphanumeric characters and hyphens only
+- [ ] lowercase letters, digits and hyphens only. Prefer `a-z`, `0-9` and `-` across clients. For
+      Unicode names, check the [field wording](https://agentskills.io/specification#name-field),
+      validator and intended clients separately.
 - [ ] does not start with a hyphen
 - [ ] does not end with a hyphen
 - [ ] does not contain consecutive hyphens
@@ -40,23 +42,17 @@ Progressive disclosure targets are authoring guidance.
 - [ ] `allowed-tools`, if present in a portable skill, is a space-separated string. The field is
       experimental, so verify support and behavior in each target client.
 
-### Progressive Disclosure
+### Reference Validator
 
-- [ ] `SKILL.md` is focused on activation-time instructions
-- [ ] main instructions follow the recommendation of fewer than 5,000 tokens when practical
-- [ ] `SKILL.md` is under 500 lines unless the extra length is justified
-- [ ] rules that must hold for the whole task appear near the top of `SKILL.md`
-- [ ] each supporting file reference states *when* to load it, not just that it exists
-- [ ] file references use relative paths from the skill root
-- [ ] reference chains are shallow enough for predictable loading
+- [ ] verify the [official source and commit](REFERENCE.md#skills-ref-installation-and-execution)
+      before running `skills-ref`. Record the revision, command and result.
+- [ ] check field values independently. The pinned validator accepts empty `compatibility` and a
+      YAML block list for `allowed-tools` despite the portable field rules.
+- [ ] report unsupported keys separately and check any intentional extensions in the target client
 
-### Standard Validation Command
+## Shared Quality Checks
 
-- [ ] `uvx --from skills-ref agentskills validate ./skill-name` passes
-
-## Layer 2: Shared Quality Checks for Codex and Claude Code
-
-These are strong recommendations, not standard syntax rules.
+Apply these authoring recommendations where they help the target workflow.
 
 ### Trigger Quality
 
@@ -65,14 +61,14 @@ These are strong recommendations, not standard syntax rules.
 - [ ] scope boundaries are clear enough to avoid over-triggering
 - [ ] realistic should-trigger and should-not-trigger prompts have been checked
 - [ ] negative prompts include near-misses, not only unrelated requests
-- [ ] description length is justified against a listing budget shared with every other installed
-      skill
-- [ ] description changes were selected on held-out prompts rather than the prompts used to guide
-      the edit
+- [ ] the task is recognizable from the fields the client actually lists
+- [ ] changes to visible trigger text are evaluated on held-out prompts
 
 ### Progressive Disclosure
 
-- [ ] `SKILL.md` focuses on the core workflow
+- [ ] aim for fewer than 5,000 instruction tokens and 500 lines in `SKILL.md`
+- [ ] place rules needed throughout the task near the top
+- [ ] use shallow, skill-root-relative references and state when to read each one
 - [ ] long or detailed reference material is moved into `references/`
 - [ ] repetitive or fragile operations are moved into `scripts/` when useful
 - [ ] templates or output artifacts live in `assets/` when useful
@@ -113,120 +109,21 @@ These are strong recommendations, not standard syntax rules.
 - [ ] completion requires the requested work and checks. If a required action cannot proceed under
       existing authorization, the report identifies the remaining work and the specific blocker.
 - [ ] absolute language is reserved for genuine invariants
-- [ ] exhaustive generation and filtering are separate phases, rather than a single instruction to
-      be conservative
+- [ ] if filtering hides required findings, compare coverage with a separate filtering pass
+- [ ] repeated checks provide additional evidence worth their cost
 - [ ] output length is calibrated for skills that produce written deliverables
 - [ ] progress-update cadence is stated for long-running workflows
 - [ ] the skill is not over-constrained: added rules are still improving results
 
-Important note:
+## Update Review
 
-- Imperative voice is usually good practice
-- Avoiding second person is often helpful
-- Neither is a universal spec requirement by itself
-
-## Layer 3: Codex-Specific Checks
-
-Run this layer when the skill targets [Codex](https://learn.chatgpt.com/docs/build-skills).
-
-### Discovery and Scope
-
-- [ ] repository skill location is under the intended `.agents/skills` scope
-- [ ] user/admin/system placement is intentional if used
-- [ ] duplicate skill names are understood; Codex does not merge them
-- [ ] symlinked skill folders, if used, point to the intended target
-- [ ] `[[skills.config]]` disables only the intended skill when used
-- [ ] the description puts the key use case first so it survives truncation. The initial list
-      defaults to 2% of the context window or 8,000 characters when unknown.
-      `skills.max_context_tokens` configures a budget up to 10,000 tokens, and large catalogs can
-      omit entries.
-
-### `agents/openai.yaml`
-
-- [ ] `agents/openai.yaml` exists if Codex-specific metadata is needed
-- [ ] `interface.display_name` is user-facing and accurate
-- [ ] `interface.short_description` is concise and accurate
-- [ ] `interface.icon_small`, if present, points to a valid small icon asset
-- [ ] `interface.icon_large`, if present, points to a valid large icon asset
-- [ ] `interface.brand_color`, if present, is an intentional brand color
-- [ ] `interface.default_prompt`, if present, aligns with the intended skill use
-- [ ] `policy.allow_implicit_invocation`, if present, matches the intended trigger behavior; omitted
-      means Codex default behavior applies
-- [ ] `dependencies.tools`, if present, reflects actual tool dependencies
-- [ ] updates to an existing file preserve unrelated fields, including `policy` and `dependencies`.
-      The bundled generator writes the entire file.
-
-### Separation of Concerns
-
-- [ ] portable behavior stays in `SKILL.md`
-- [ ] Codex-only UI, policy, or dependency settings stay in `agents/openai.yaml`
-- [ ] Codex extensions are not described as if they were part of the shared standard
-
-## Layer 4: Claude Code-Specific Checks
-
-Run this layer when the skill targets [Claude Code](https://code.claude.com/docs/en/skills).
-
-### Portable Skill vs Claude Code Skill
-
-- [ ] it is clear whether the skill is portable, Claude Code-only, or dual-target
-- [ ] portable skills keep standard `name` and `description`
-- [ ] Claude Code-only skills document when they intentionally rely on Claude Code's optional
-      frontmatter behavior
-- [ ] the intended slash command works for the skill location. `name` sets the command for personal
-      and project skills and the final segment of namespaced plugin commands when specified.
-
-### Discovery and Distribution
-
-- [ ] personal, project, plugin, or enterprise location is intentional
-- [ ] parent-directory and nested `.claude/skills` discovery are considered for monorepos
-- [ ] plugin structure is used only when plugin distribution is needed
-- [ ] `.claude/commands` compatibility is not confused with portable Agent Skills structure
-
-### Claude Code Frontmatter
-
-- [ ] `description` contains the key use case first
-- [ ] `when_to_use`, if present, adds trigger guidance within the combined listing limit. The
-      default is 1,536 characters and `skillListingMaxDescChars` can change it.
-- [ ] the skill still works when only its first 5,000 tokens survive auto-compaction re-attachment
-- [ ] `argument-hint` and `arguments`, if present, match actual placeholders
-- [ ] `disable-model-invocation` is used for workflows the model should not trigger automatically
-- [ ] `user-invocable: false` is used when the skill is intended for model invocation only
-- [ ] `allowed-tools` pre-approves only intended tools for the invoking turn in Claude Code
-- [ ] `disallowed-tools` removes intended tools until the next user message
-- [ ] `model` and `effort` overrides are measured on the target model and apply to the invoking turn
-      for inline skills or to the subagent for `context: fork`
-- [ ] before any raised `effort`, the body was checked for a missing success criterion, dependency
-      rule, tool-selection rule, or verification loop
-- [ ] `context: fork` receives an actionable task with enough context to run independently
-- [ ] `background: false` is set when an interactive fork needs same-turn results or tools
-      unavailable in the default background mode. Check the behavior in the target run mode.
-- [ ] skills that delegate specify which work warrants a subagent and bound the number
-- [ ] `agent`, if present, names the intended built-in or custom subagent
-- [ ] `hooks`, if present, are suitable for remaining registered after the invoking turn
-- [ ] `paths`, if present, limit automatic activation to the intended globs
-- [ ] `shell`, if present, matches the intended dynamic command environment
-
-### Dynamic Context and Supporting Files
-
-- [ ] `` !`command` `` or ` ```! ` dynamic context injection is used only when Claude Code-specific
-      execution is intended
-- [ ] injected commands are deterministic and least-privilege
-- [ ] `${CLAUDE_SKILL_DIR}` is used when bundled files must be referenced reliably
-- [ ] settings that disable skill shell execution are considered
-- [ ] extra directories such as `examples/` are intentional and documented
-
-### Separation of Concerns
-
-- [ ] Claude Code conventions are not described as if they were standard Agent Skills requirements
-
-## Layer 5: Update Review
-
-Run this layer for non-trivial updates to existing skills, especially when the change affects
-triggering, tool use, output format, or product portability.
+Use these checks for non-trivial updates, especially when the change affects triggering, tool use,
+output format, or product portability.
 
 ### Fixed Evaluation Target
 
-- [ ] target product, model/harness, and evaluator are stated
+- [ ] record client version, distribution path, activation method, effective model, effort and
+      evaluator. Mark hidden settings as unknown.
 - [ ] evaluation isolates the skill change rather than changing multiple variables at once
 - [ ] portability claims identify each intended product or harness
 - [ ] model-specific vendor guidance is recorded as fixed-target evidence rather than promoted into
@@ -250,9 +147,11 @@ triggering, tool use, output format, or product portability.
 
 ### Validation Gate
 
-- [ ] previous and candidate skill behavior are compared on representative or held-out prompts/tasks
+- [ ] previous and candidate skills are compared on the same representative tasks. Changes based on
+      observed failures also face held-out prompts before claiming generalization.
 - [ ] each run starts from a clean context, without leftover authoring context
-- [ ] token count and duration are recorded for both sides of the comparison
+- [ ] record tokens and duration on both sides. Identify unavailable measurements and limit claims
+      to the observed results.
 - [ ] the quality gain is judged against the token and time cost it adds
 - [ ] acceptance criterion is documented
 - [ ] rejected or inconclusive results block or narrow the change
@@ -298,9 +197,9 @@ triggering, tool use, output format, or product portability.
 - vague or misleading `description`
 - missing referenced files
 - product-specific conventions misrepresented as standard requirements
-- Codex or Claude Code integration requested by the user but not implemented
+- missing integration for a requested client
 - behavior-changing update accepted without evidence or validation
-- Claude Code-only behavior added to a skill that claims portability
+- portable workflow depends on a feature unavailable in a target client
 - one vendor's model-specific prompting guidance presented as a portable authoring rule
 
 ### Minor
@@ -316,9 +215,6 @@ triggering, tool use, output format, or product portability.
 ## Useful Commands
 
 ```bash
-# Standard validation
-uvx --from skills-ref agentskills validate ./skill-name
-
 # Inspect frontmatter quickly
 grep '^name:' skill-name/SKILL.md
 grep '^description:' -n skill-name/SKILL.md
@@ -329,3 +225,124 @@ wc -l skill-name/SKILL.md
 # Find references from SKILL.md
 grep -oE '(scripts|references|assets|agents)/[^)\"]+' skill-name/SKILL.md
 ```
+
+## Client Checks
+
+For each requested client, including those without a section below, use its official documentation
+and a representative run to check the applicable behavior.
+
+- [ ] verify discovery and the active copy for the intended installation or distribution path
+- [ ] check the fields visible before activation and test each supported invocation method
+- [ ] verify required tools, permissions, bundled resources and extensions in that environment
+- [ ] distinguish documented behavior from observations and record any gaps in coverage
+
+Continue only with the sections that match the target.
+
+## ChatGPT and Codex
+
+Check the [OpenAI sources](REFERENCE.md#chatgpt-and-codex) for the intended client.
+
+### Discovery and Scope
+
+- [ ] test ChatGPT `@` selection or Codex CLI/IDE `$` selection separately from automatic use
+- [ ] check standalone or plugin availability on the target device
+
+### Local Codex Discovery
+
+- [ ] repository skill location is under the intended `.agents/skills` scope
+- [ ] user/admin/system placement is intentional if used
+- [ ] duplicate skill names are understood; Codex does not merge them
+- [ ] symlinked skill folders, if used, point to the intended target
+- [ ] `[[skills.config]]` disables only the intended skill when used
+- [ ] for Codex CLI 0.176.0 onward, check whether the name and location identify the task in the
+      default list. Record `omit_skill_descriptions` and any omissions due to the listing budget.
+
+### `agents/openai.yaml`
+
+- [ ] check ChatGPT desktop UI metadata separately from Codex invocation policy and dependencies
+- [ ] `interface.display_name` is user-facing and accurate
+- [ ] `interface.short_description` is concise and accurate
+- [ ] `interface.icon_small`, if present, points to a valid small icon asset
+- [ ] `interface.icon_large`, if present, points to a valid large icon asset
+- [ ] `interface.brand_color`, if present, is an intentional brand color
+- [ ] `interface.default_prompt`, if present, aligns with the intended skill use
+- [ ] `policy.allow_implicit_invocation`, if present, matches the intended trigger behavior; omitted
+      means Codex default behavior applies
+- [ ] `dependencies.tools`, if present, reflects actual tool dependencies
+- [ ] updates to an existing file preserve unrelated fields, including `policy` and `dependencies`.
+      The bundled generator writes the entire file.
+
+### Separation of Concerns
+
+- [ ] portable behavior stays in `SKILL.md`
+- [ ] keep OpenAI-specific metadata in `agents/openai.yaml`
+
+## Claude
+
+Use the [Claude sources](REFERENCE.md#claude-code) for the intended distribution path.
+
+### Portable and Local Skills
+
+- [ ] the pinned validator rejects `context: fork`. Check this extension separately in Claude Code
+      for local skills.
+- [ ] portable skills keep standard `name` and `description`
+- [ ] Claude Code-only skills document when they intentionally rely on Claude Code's optional
+      frontmatter behavior
+- [ ] the intended slash command works for the skill location. `name` sets the command for personal
+      and project skills and the final segment of namespaced plugin commands when specified.
+
+### Discovery and Distribution
+
+- [ ] check claude.ai uploads and the Skills API against their accepted fields. Test synced skills
+      under the intended account and session settings.
+- [ ] for MCP skills, verify supporting files through MCP resources. Remove dependencies on ignored
+      features such as `allowed-tools`, `model`, `effort`, `context`, hooks and shell injection.
+- [ ] personal, project, plugin, or enterprise location is intentional
+- [ ] parent-directory and nested `.claude/skills` discovery are considered for monorepos
+- [ ] plugin structure is used only when plugin distribution is needed
+- [ ] `.claude/commands` compatibility is not confused with portable Agent Skills structure
+
+### Local Claude Code Frontmatter
+
+- [ ] `description` contains the key use case first
+- [ ] `when_to_use`, if present, adds trigger guidance within the combined listing limit. The
+      default is 1,536 characters and `skillListingMaxDescChars` can change it.
+- [ ] the skill still works when only its first 5,000 tokens survive auto-compaction re-attachment
+- [ ] `argument-hint` and `arguments`, if present, match actual placeholders
+- [ ] `disable-model-invocation` is used for workflows the model should not trigger automatically
+- [ ] `user-invocable: false` is used when the skill is intended for model invocation only
+- [ ] check which tools receive pre-approval under the applicable permission settings.
+      `allowed-tools` leaves unlisted tools subject to normal permissions.
+- [ ] `disallowed-tools` blocks intended calls while the skill is active
+- [ ] compare actual model and effort across explicit, automatic and forked runs. Automatic inline
+      invocation keeps the session model.
+- [ ] before any raised `effort`, the body was checked for a missing success criterion, dependency
+      rule, tool-selection rule, or verification loop
+- [ ] `context: fork` receives an actionable task with enough context to run independently
+- [ ] `background: false` is set when an interactive fork needs same-turn results or tools
+      unavailable in the default background mode. Check the behavior in the target run mode.
+- [ ] skills that delegate specify which work warrants a subagent and bound the number
+- [ ] `agent`, if present, names the intended built-in or custom subagent
+- [ ] `hooks`, if present, are suitable for remaining registered after the invoking turn
+- [ ] `paths`, if present, limit automatic activation to the intended globs
+- [ ] `shell`, if present, matches the intended dynamic command environment
+
+### Dynamic Context and Supporting Files
+
+- [ ] `` !`command` `` or ` ```! ` dynamic context injection is used only when Claude Code-specific
+      execution is intended
+- [ ] injected commands are deterministic and least-privilege
+- [ ] `${CLAUDE_SKILL_DIR}` is used when bundled files must be referenced reliably
+- [ ] settings that disable skill shell execution are considered
+- [ ] extra directories such as `examples/` are intentional and documented
+
+## Gemini Apps and Antigravity
+
+Check [Google's product guides](REFERENCE.md#gemini-apps-and-google-antigravity) for the target
+environment.
+
+- [ ] in Gemini Apps, check upload compatibility and activation. Test explicit selection and
+      automatic use separately. Scripts must work without internet access.
+- [ ] in Antigravity, check discovery in the intended local or remote workspace and exercise bundled
+      scripts there. With `disable-slash-command: true`, verify that manual invocation is disabled
+      while automatic use remains available.

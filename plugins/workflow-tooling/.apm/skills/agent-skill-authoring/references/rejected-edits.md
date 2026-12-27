@@ -23,17 +23,10 @@ runtime rule is extracted from it.
 
 ### Using `skills-ref validate` as the primary command
 
-Decision: rejected for current package usage.
-
-Reason: current PyPI package metadata exposes the executable as `agentskills`. The retained command
-is:
-
-```bash
-uvx --from skills-ref agentskills validate ./skill-name
-```
-
-The old `skills-ref validate` spelling may still appear only when explicitly explaining public
-specification examples or historical usage.
+Superseded by
+[the official validator pin](decision-records.md#2026-12-27-pin-the-official-reference-validator).
+The May rejection applied to the third-party PyPI distribution, which exposed `agentskills`. The
+official checkout provides `skills-ref validate`.
 
 ## 2026-07-25
 

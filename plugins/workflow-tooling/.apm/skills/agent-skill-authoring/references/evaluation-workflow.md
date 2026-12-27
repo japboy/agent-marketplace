@@ -1,20 +1,26 @@
 # Evaluation Workflow
 
-Concrete procedures for measuring whether a skill triggers correctly and whether it improves output
-quality. These are standard-site recommendations, not specification requirements.
-
-Primary sources:
+Evaluate automatic selection and task quality independently. The examples below adapt two authoring
+guides. Use the [checklist](validation-checklist.md) for format and client checks.
 
 - [Optimizing skill descriptions](https://agentskills.io/skill-creation/optimizing-descriptions)
 - [Evaluating skill output quality](https://agentskills.io/skill-creation/evaluating-skills)
 
-Measure two things separately: whether the agent invokes the skill on the prompts it should, and
-whether the output is better when it does. A skill that triggers is not a skill that works.
-
 ## Trigger Evaluation
 
-Tests how well the `description` helps the target client select the skill implicitly. Check explicit
-invocation and discovery settings separately when those are part of the change.
+### Establish what the client can see
+
+Identify the client, version, distribution path, installed alternatives and permissions. Check which
+copy is enabled and which fields the model sees before selection. When a field is hidden, test
+changes to that field only in configurations where it is visible. Keep the default configuration as
+a separate control.
+
+Test each supported invocation method independently. Use explicit invocation to check that the skill
+can load. Run automatic selection trials only when that feature is supported and enabled. For
+clients that support only explicit selection, continue with output-quality evaluation.
+
+Look for an invocation event, a skill read in the trace or a client indicator. If activation is
+unobservable, record it as unknown. Score visible output independently.
 
 ### Query set
 
@@ -40,9 +46,10 @@ Aim for about 20 labeled queries: 8-10 `should_trigger: true` and 8-10 `should_t
 
 ### Measurement
 
-Model behavior is nondeterministic. Run each query about 3 times and compute a **trigger rate**. A
-positive query passes above a threshold (0.5 is a reasonable default); a negative query passes below
-it.
+Try three clean runs per query. Report observed activations, confirmed misses and unknowns. Compute
+trigger rates over observable trials only. Choose a threshold before the run, such as a majority of
+three. Leave a query inconclusive if missing evidence could change the verdict. Report missed
+positives and false activations separately.
 
 ### Avoiding overfitting
 
@@ -57,19 +64,10 @@ Loop: evaluate on both sets, identify train-set failures, revise, repeat. Select
 the best **validation** pass rate. The best description is often not the last one produced, because
 later iterations overfit to the train set.
 
-Revision guidance:
-
-- Positives failing: the description is too narrow. Broaden the scope or add context about when the
-  skill is useful.
-- Negatives triggering: the description is too broad. Clarify the boundary against adjacent
-  capabilities.
-- Do not paste keywords from failed queries; that is overfitting. Address the general category those
-  queries represent.
-- If several incremental edits fail, try a structurally different framing.
-- Re-check the 1024-character limit. Descriptions grow during optimization.
-
-About five iterations is usually enough. If nothing improves, the queries may be the problem rather
-than the description.
+Before revising trigger text, rule out disabled skills, missing entries, truncation and competing
+skills. For missed positives, clarify the use case in a visible field. For false activations,
+clarify the boundary with adjacent tasks. Generalize beyond individual query wording and keep the
+description within 1,024 characters. Stop if held-out performance plateaus.
 
 ## Output-Quality Evaluation
 
@@ -112,10 +110,10 @@ Every run must start with a clean context. Leftover context from authoring the s
 the written instructions. Use a fresh session and workspace per run. Verify that discovery or
 explicit loading reaches only the intended skill snapshot. Record the activation method.
 
-When migrating a model or client, first evaluate the unchanged skill in the new environment. Then
-use that result as the baseline for the candidate in the same environment. Re-measure any effort
-changes on representative cases and record the exact model, client, effort, and settings that
-affected behavior.
+When migrating a model or client, run the unchanged skill in the new environment first. Record
+requested and effective model and reasoning settings separately, including defaults, overrides and
+any values the client hides. Compare skill revisions within each fixed environment. Evaluate changes
+to effort, permissions or distribution in separate trials.
 
 Workspace layout, one directory per iteration:
 
@@ -151,8 +149,8 @@ the intended validation actually ran when the task requires it.
 
 ### Cost and benefit
 
-Record `total_tokens` and `duration_ms` per run, and aggregate per configuration into
-`benchmark.json` with the delta between them:
+Record `total_tokens` and `duration_ms` per run. Mark unavailable metrics as unknown and omit
+unsupported deltas. Aggregate comparable measurements per configuration in `benchmark.json`.
 
 ```json
 {
@@ -164,32 +162,27 @@ Record `total_tokens` and `duration_ms` per run, and aggregate per configuration
 }
 ```
 
-The delta is the acceptance signal: what the skill costs against what it buys. A skill that adds 13
-seconds for a 50-point pass-rate gain is worth it; one that doubles token usage for a 2-point gain
-is not. Standard deviation is meaningful only with multiple runs per case.
+Judge the change against the task's quality and cost criteria. Include tool calls and repeated
+checks when they explain a time or token increase. If required cost evidence is missing, keep the
+change provisional and name the measurement still needed.
 
 For version comparison, add a **blind A/B**: present both outputs to a judge without revealing which
 version produced them. Two outputs can pass every assertion and still differ in overall quality.
 
 ### Pattern analysis
 
-- Remove assertions that pass in both configurations; they inflate the with-skill pass rate without
-  reflecting skill value.
-- Investigate assertions that fail in both; the assertion, the test case, or the target is probably
-  wrong.
-- Study assertions that pass with the skill and fail without, and understand which instruction or
-  script made the difference.
-- High variance across runs means either a flaky case or ambiguous instructions.
-- Read the transcript behind any time or token outlier.
+- Keep shared passes that protect required behavior. Report them separately from improvements.
+- Investigate shared failures against the task, inputs, available tools and grading rules.
+- Trace gains and regressions to specific instructions or scripts. Check variance and outliers
+  against execution logs when available.
+- For reviews, compare missed findings and false positives. If filtering seems to hide relevant
+  findings, test a separate filtering pass with the same reporting criteria.
+- If repeated searches or checks yield no new evidence, test removing them and verify that required
+  checks still run.
 
 ### Iteration
 
-Three signals feed the next revision: failed assertions (specific gaps), human feedback (broader
-quality issues), and execution transcripts (why things went wrong). Ignored instructions are usually
-ambiguous ones; unproductive steps usually trace to instructions that should be simplified or
-removed.
-
-When proposing changes, require that they:
+Use failed checks, reviewer feedback and traces to choose one bounded revision at a time.
 
 - **Generalize** beyond the test cases rather than patching specific examples.
 - **Keep the skill lean.** Fewer, better instructions often outperform exhaustive rules. If
@@ -202,14 +195,19 @@ When proposing changes, require that they:
 
 Stop when feedback is consistently empty or iterations stop producing measurable improvement.
 
-## Product Automation
+## Optional Client Examples
 
-Claude Code can automate this loop with the `skill-creator` plugin, which stores cases in
-`evals/evals.json`, spawns an isolated subagent per case while recording token count and duration,
-writes `grading.json`, aggregates `benchmark.json` for with-skill versus without-skill, runs blind
-A/B version comparison, and tunes descriptions against generated should-trigger and
-should-not-trigger prompts. Treat the plugin as product tooling; the workflow above is the portable
-procedure.
+Use the [client guidance](REFERENCE.md#optional-client-guidance) only for a matching target. For
+example, Codex CLI 0.176.0 defaults to names and locations in the initial list. Test the skill name
+under that default and compare description revisions separately with descriptions enabled.
+
+### Claude Code Automation
+
+When evaluating Claude Code, you can automate this loop with the `skill-creator` plugin, which
+stores cases in `evals/evals.json`, spawns an isolated subagent per case while recording token count
+and duration, writes `grading.json`, aggregates `benchmark.json` for with-skill versus
+without-skill, runs blind A/B version comparison, and tunes descriptions against generated
+should-trigger and should-not-trigger prompts.
 
 Claude Code v2.1.269 and later also provides
 [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) for plugin-level comparisons

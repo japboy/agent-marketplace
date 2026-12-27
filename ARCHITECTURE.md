@@ -76,7 +76,7 @@ For Agent Skill validation, the two finite entry paths converge before invoking 
 
 ```text
 pre-commit ── hk staged files ─┐
-                               ├─ mise run skills-check ── uv run --locked agentskills validate
+                               ├─ mise run skills-check ── uv run --locked skills-ref validate
 manual / CI ── all Skill roots ┘
 ```
 
@@ -123,8 +123,11 @@ manual / CI ── all Skill roots ┘
 - Tool versions, remote artifacts, checksums, and supported platforms are finite repository state.
   mise resolves the independent dprint, Vale, and hk CLI versions from the native root `mise.toml`;
   its Aqua backend verifies upstream release checksums. APM uses mise's GitHub backend and its
-  upstream release checksum verification. uv resolves `skills-ref` from the root development
-  dependency group and lockfile. CI, hooks, and local commands use the same state.
+  upstream release checksum verification. The root development dependency and lockfile pin
+  [`skills-ref` to the official Git repository](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref/pyproject.toml#L16-L17)
+  because the maintainers
+  [do not control the PyPI package of the same name](https://github.com/agentskills/agentskills/issues/355#issuecomment-4491558545).
+  CI, hooks, and local commands use the same revision.
 - `.github/renovate.json5` owns dependency discovery and update policy. Its enabled manager list is
   exhaustive for the repository: native managers own GitHub Actions, mise, and PEP 621 declarations;
   custom regex managers own uv's required version, duplicated hk versions, and dprint plugin
@@ -170,7 +173,7 @@ The root `pyproject.toml` owns Python metadata and dependencies, not repository 
 standard `[project.scripts]` table declares installed Python console entry points whose values are
 Python object references; uv therefore requires the project to define a build system before those
 entry points can be installed. This repository does not introduce a Python package and build backend
-solely to wrap `agentskills`. `mise.toml` defines single commands and task dependencies. The
+solely to wrap `skills-ref`. `mise.toml` defines single commands and task dependencies. The
 `marketplace-build` and `marketplace-check` tasks invoke the same non-executable helper,
 `mise-tasks/marketplace.py`, through `uv run --locked python`. Only `marketplace-check` passes
 `--check`.

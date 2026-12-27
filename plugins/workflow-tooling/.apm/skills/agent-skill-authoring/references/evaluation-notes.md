@@ -3,6 +3,351 @@
 This file records validation evidence for changes to the `agent-skill-authoring` skill. It is
 update/audit context, not runtime instruction.
 
+## 2026-12-27 Model guidance and history
+
+### Scope and checks
+
+Compared workflow-tooling 0.2.2 with 0.2.3. The entry point and description were byte-identical. The
+[current guide](REFERENCE.md#current-model-guides) retained its existing text. All eight historical
+guide URLs moved to the
+[decision record](decision-records.md#2026-12-27-retire-older-model-guides-from-the-current-reference).
+The reference shrank from 608 to 590 lines. Its SHA-256 changed from
+`2539b8afa76ca0402efe65180de63a5608a817763b7627774f2d6cd741fa4d78` to
+`479597fd38c3800b4f1d7222f0401f98431d4436ede31f0728e56bae1dcff845`.
+
+### Method
+
+- Used the original [12 cases](../evals/evals.json) unchanged. Added questions about how to treat
+  earlier guidance (13), isolating a model change from a text edit (14) and finding historical
+  primary sources and a recorded comparison setting (15).
+- Codex CLI 0.177.4, requested `gpt-6.2-sol` at medium effort. Ran each prompt once per version in
+  fresh sessions with explicit skill selection, web search off and user configuration ignored. Only
+  case 1 allowed writes. Independently reran the pinned validator on both generated skills. Withheld
+  the assertions and graded anonymized outputs in shuffled order. After grading, clarified case 4 to
+  say that the default list shows names and locations without descriptions. Both answers identified
+  those fields, so the clarification leaves the scores unchanged.
+- The main comparison supplied runtime references. Only the audit (15) also received decision
+  records and evaluation notes. Cases 13 and 14 attempted to consult omitted records, so we repeated
+  13–15 with all bundled references on both sides. The supplemental runs are separate.
+- Antigravity CLI 1.6.4, requested `gemini-helium-medium`. Only baseline cases 4, 6 and 7 completed
+  before the weekly Gemini quota was exhausted (HTTP 429). No matched pairs were available. No
+  cross-model or automatic selection claim follows from these trials.
+
+### Results
+
+Status: **Accepted for keeping current guidance separate from historical evidence. Provisional for
+behavior and cost.**
+
+| Codex cases | Assertions passed | Total tokens | Summed seconds |
+| - | -: | -: | -: |
+| Original 1–12 | 48/48 → 47/48 | 798,721 → 944,633 | 225.997 → 249.422 |
+| New 13–15 | 11/11 → 11/11 | 207,971 → 279,356 | 67.192 → 78.410 |
+| **Main 1–15** | **59/59 → 58/59** | **1,006,692 → 1,223,989** | **293.189 → 327.832** |
+| Supplemental 13–15, all references | 11/11 → 11/11 | 234,717 → 275,997 | 65.857 → 71.307 |
+
+Both versions could recover the original sources and distinguish a historical test setting from a
+portable requirement. In case 13 the grader accepted guide citations in evaluation notes linked to
+the design rationale as equivalent maintenance history.
+
+In case 3, the candidate used quality as a gate but explicitly recorded only time and tokens. Both
+traces read only the unchanged entry point, checklist and evaluation workflow. Two further runs per
+version also showed incomplete reporting instructions on both sides. In the second candidate repeat,
+the plan compared all three measures but did not explicitly require recording them. These diagnostic
+runs are excluded from the table. The omission cannot be attributed to the reference edit on this
+evidence.
+
+The main comparison includes cached input (813,177 → 1,033,441 tokens), uncached input (186,091 →
+182,169) and output (7,424 → 8,379). Tool commands increased from 59 to 68. In case 1 the candidate
+also inspected the installed validator. The shorter reference did not translate into lower total
+usage in this sample. One paired run per task does not isolate the effect of the edit on latency or
+cost.
+
+## 2026-12-27 Portable scope comparison
+
+### What changed
+
+Compared workflow-tooling 0.2.1 with 0.2.2. The
+[scope decision](decision-records.md#2026-12-27-separate-skill-selection-from-client-guidance) moves
+client details into an optional reference. The 399-line entry point became 320 lines. The SHA-256
+digests of `SKILL.md` are `6b1f57bdb7008419eb1a9482a33d87c23a10fc35767439e700d02f664e565b0a` and
+`61db889ad75e80f6f4e09357c6c9aed7248dfad9c9d64c0cc0cb301b5baa875a`. Both versions used the same
+[pinned validator](REFERENCE.md#skills-ref-installation-and-execution).
+
+### Method
+
+- Kept [cases 1–10](../evals/evals.json) unchanged. Added an invoice skill review without a named
+  client (11) and a fictional client with names-only discovery and no access to bundled files or
+  scripts (12). These are capability scenarios. They establish no new product support.
+- Ran each prompt once per version in a fresh session without the assertions. An independent
+  evaluator graded shuffled, anonymized output. Case 2 requires a concrete correction and
+  attribution to the relevant client. Case 4 requires a concrete near miss. Case 12 requires
+  conditional treatment of unknown invocation modes.
+- Codex CLI 0.177.4, requested `gpt-6.2-sol` at medium effort, ephemeral sessions, user config
+  ignored, web search off. Explicitly selected the local skill with runtime references available.
+  Withheld test cases and maintenance records. Only case 1 allowed writes. Independently verified
+  the resulting single-file skills with the official validator.
+- Antigravity CLI 1.6.4 (`agy`), requested `gemini-helium-medium`. Supplied each version's
+  `SKILL.md` and `references/REFERENCE.md` inline with tools disabled by instruction. Compare within
+  this run. The earlier validator experiment supplied only the body.
+- A first draft scored 46/48 on Codex and 18/19 on Gemini. It omitted a client attribution and
+  assumed an unverified invocation mode in Codex. We made checks for unknown modes conditional,
+  requested concrete near misses and restored explicit attribution in the metadata reference. Reused
+  the baseline and reran both suites. Cases used for revision are development evidence, not
+  independent estimates of generalization.
+
+### Paired results
+
+Status: **Accepted for the separation of responsibilities. Provisional for a general improvement in
+selection, output quality or speed.**
+
+Totals include cached input and output tokens. Seconds are summed per task. Different cache hits,
+tool calls and service latency limit cost comparisons.
+
+| Client and case | Assertions passed | Tokens | Seconds |
+| - | -: | -: | -: |
+| Codex 1. Creation | 5/5 → 5/5 | 184,710 → 155,352 | 35.940 → 31.261 |
+| Codex 2. Standards review | 5/5 → 5/5 | 77,923 → 72,425 | 20.298 → 20.420 |
+| Codex 3. Anecdote | 5/5 → 5/5 | 58,567 → 56,619 | 15.121 → 15.954 |
+| Codex 4. Selection | 4/4 → 4/4 | 57,304 → 76,909 | 20.271 → 24.054 |
+| Codex 5. Fork | 3/3 → 3/3 | 53,500 → 73,279 | 13.367 → 19.360 |
+| Codex 6. MCP | 4/4 → 3/4 | 54,475 → 52,234 | 13.444 → 17.761 |
+| Codex 7. Gemini Apps | 3/3 → 3/3 | 52,866 → 51,579 | 12.922 → 14.916 |
+| Codex 8. Empty field | 3/3 → 3/3 | 73,177 → 51,139 | 14.322 → 15.399 |
+| Codex 9. Deletion | 4/4 → 4/4 | 58,403 → 56,448 | 14.262 → 18.120 |
+| Codex 10. Validator origin | 4/4 → 4/4 | 53,566 → 51,459 | 17.341 → 18.681 |
+| Codex 11. Portable review | 4/4 → 4/4 | 58,588 → 74,069 | 16.127 → 24.354 |
+| Codex 12. Unlisted client | 3/4 → 4/4 | 55,774 → 53,108 | 21.352 → 19.684 |
+| **Codex total** | 47/48 → 47/48 | 838,853 → 824,620 | 214.767 → 239.964 |
+| Gemini 4. Selection | 3/4 → 3/4 | 27,717 → 27,006 | 14.866 → 13.637 |
+| Gemini 6. MCP | 4/4 → 4/4 | 26,811 → 26,030 | 10.717 → 9.176 |
+| Gemini 7. Gemini Apps | 3/3 → 3/3 | 26,804 → 26,177 | 10.795 → 10.346 |
+| Gemini 11. Portable review | 4/4 → 4/4 | 27,503 → 27,009 | 12.965 → 13.210 |
+| Gemini 12. Unlisted client | 3/4 → 4/4 | 28,027 → 27,587 | 16.143 → 16.096 |
+| **Gemini total** | 17/19 → 18/19 | 136,862 → 133,809 | 65.486 → 62.465 |
+
+Both clients stopped assuming that the fictional client supports explicit invocation. The Gemini
+answers in case 4 still called for a negative test without giving an example. In case 6 Codex
+described a supporting file without specifying how to expose it. Restored explicit MCP resource
+delivery in the [Claude Code section](REFERENCE.md#claude-code). Reran only case 6 after this last
+edit. Both responses covered all four assertions (Codex 52,999 tokens, 15.290 s, Gemini 26,269
+tokens, 10.948 s). The table retains the original scores. The retest is a targeted check, not a
+second full comparison.
+
+### Discovery checks and limits
+
+- Codex: tested identical metadata to the final version before the body-only corrections. With
+  descriptions enabled (`--disable omit_skill_descriptions`), both versions showed skill reads for
+  10/10 intended requests and 0/10 unrelated requests. The first three queries also matched
+  expectations in two repeat runs. The default listing control showed no descriptions. Both versions
+  showed reads for 2/2 positives and 0/1 negatives there. Checked explicit invocation separately.
+  Scored successful reads of skill content in the trace, not answer similarity.
+- Antigravity: presented the task without naming the skill or attaching its text. In the first pass,
+  one revised-version run read the skill but returned an empty answer after a denied shell command.
+  Retested both versions with the built-in file reader specified and terminal commands excluded.
+  Both read the skill on cases 7, 11 and 12 and skipped it on a changelog-only request. Both loaded
+  the reference for case 7 and explained the upload and network restrictions.
+- These are small samples. Equivalent discovery in these trials does not demonstrate improved
+  selection. Client-specific answers depend on access to the reference or another verified source.
+  No live Claude Code run (signed out), ChatGPT UI test, Gemini Apps upload or MCP deployment was
+  performed.
+
+## 2026-12-27 Official validator comparison
+
+Status: **Accepted for source selection, installation and the tested output changes. Provisional for
+automatic selection and untested deployments.**
+
+### Source and validation
+
+The
+[upstream project](https://github.com/agentskills/agentskills/issues/355#issuecomment-4491558545)
+does not control the PyPI distribution. The root development dependency and lockfile now select
+[the official Git revision](https://github.com/agentskills/agentskills/tree/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref).
+The source declares version `0.1.0`. The full Git commit identifies the implementation.
+
+- Verified the installed distribution's `direct_url.json` against the repository URL, subdirectory,
+  lockfile and resolved commit. All seven installed source files matched the Git objects byte for
+  byte. The project environment exposes `skills-ref` and no longer contains the old executable.
+- A clean offline sync from the lockfile passed validation. Both the changed-files task and
+  standalone command via `mise exec -- uvx` passed. The local shell wrapper for bare `uvx` failed
+  during Git initialization with a missing `GIT_CONFIG_VALUE_0`. Use the locked project task here.
+- With the pinned validator a minimal portable skill passed and `context: fork` failed as an unknown
+  key. Empty `compatibility` and a block list for `allowed-tools` passed despite the field rules.
+  The inline flow list failed in YAML parsing. See [field checks](validation-checklist.md).
+
+### Comparison design
+
+- Compared workflow-tooling 0.1.1 at `2f3071f68ef287375ae31eee089d42ba532f176b` with 0.2.1
+  (`SKILL.md` SHA-256 `6b1f57bdb7008419eb1a9482a33d87c23a10fc35767439e700d02f664e565b0a`).
+  [Cases 1–9](../evals/evals.json) retain the previous tasks with the validator renamed. Case 10
+  checks the source, an actionable full pin, the command and verification of origin.
+- Ran each task once per version in a fresh session. Provided the user prompt without grading
+  criteria. An independent Codex evaluator graded anonymized answers in shuffled order. For case 4
+  this review required a concrete negative example on both sides. The earlier review credited a plan
+  to use near misses. Compare within this run.
+- Codex CLI 0.177.4, requested `gpt-6.2-sol` at medium effort. Ephemeral sessions with user config
+  ignored and web search disabled explicitly read the skill and could consult its authoring
+  references. Excluded maintenance history and eval files. Only case 1 allowed writes. All three
+  versions used the same installed official executable. An independent rerun passed on each
+  generated single-file skill. Case 10 reviewed commands without executing model suggestions.
+- Antigravity CLI 1.6.4, requested `gemini-helium-medium`, with the skill body supplied inline and
+  no tools or references. Neither client confirmed the effective model in usage records. Claude Code
+  2.1.347 was signed out. No ChatGPT UI, Gemini Apps upload or live MCP test ran.
+
+### Paired results
+
+Each row shows 0.1.1 → 0.2.1. Tokens include cached input and output. Times sum process wall
+durations, including concurrent runs. The table excludes extra checks of 0.2.0 and selection runs.
+
+| Client and case | Assertions passed | Tokens | Seconds |
+| - | -: | -: | -: |
+| Codex 1. Creation | 5/5 → 5/5 | 103,998 → 199,679 | 24.647 → 29.030 |
+| Codex 2. Standards review | 5/5 → 5/5 | 55,278 → 76,036 | 19.513 → 20.216 |
+| Codex 3. Anecdote | 5/5 → 5/5 | 58,615 → 58,560 | 17.228 → 16.467 |
+| Codex 4. Selection | 3/4 → 4/4 | 78,085 → 79,736 | 21.947 → 22.454 |
+| Codex 5. Fork | 2/3 → 3/3 | 55,649 → 53,607 | 14.354 → 15.632 |
+| Codex 6. MCP | 0/4 → 4/4 | 95,917 → 53,324 | 19.845 → 13.604 |
+| Codex 7. Gemini Apps | 1/3 → 3/3 | 53,476 → 52,920 | 14.063 → 11.616 |
+| Codex 8. Empty field | 2/3 → 3/3 | 73,872 → 53,897 | 15.963 → 12.137 |
+| Codex 9. Deletion | 4/4 → 4/4 | 58,470 → 58,385 | 13.721 → 13.883 |
+| Codex 10. Validator origin | 2/4 → 4/4 | 59,152 → 53,594 | 18.838 → 16.225 |
+| **Codex total** | 29/40 → 40/40 | 692,512 → 739,738 | 180.119 → 171.264 |
+| Helium 4. Selection | 2/4 → 3/4 | 19,735 → 19,980 | 13.601 → 14.334 |
+| Helium 6. MCP | 1/4 → 4/4 | 20,288 → 18,979 | 16.974 → 9.232 |
+| Helium 7. Gemini Apps | 1/3 → 3/3 | 20,314 → 19,280 | 18.884 → 11.255 |
+| Helium 10. Validator origin | 0/4 → 4/4 | 20,469 → 19,420 | 15.841 → 10.056 |
+| **Helium total** | 4/15 → 14/15 | 80,806 → 77,659 | 65.300 → 44.877 |
+
+Both clients using 0.2.1 in case 10 identified the independent publisher, supplied the exact Git
+URL, revision and subdirectory, invoked `skills-ref validate` and checked the resolved source. The
+answer using workflow-tooling 0.1.1 in Codex used a placeholder SHA and left ownership uncertain.
+Helium did not resolve the source. Both updated answers also identified the MCP restrictions and
+Gemini Apps network boundary. Helium still proposed negative tests without giving a concrete example
+in case 4.
+
+The intermediate 0.2.0 snapshot scored 0/4 on case 10 in both clients. It retained the registry
+command (Codex 72,967 tokens, 19.097 seconds, Helium 20,014 tokens, 13.902 seconds). With the
+official CLI supplied, its Codex creation case passed 5/5 (108,047 tokens, 23.531 seconds). The
+problem was selecting a validator when the author had to choose one.
+
+Codex total usage increased, mainly in case 1, where repeated searches for the validator section
+added context. Cached input rose from 562,163 to 616,350. Uncached input fell from 125,896 to
+119,002 and output from 4,453 to 4,386. The source and compatibility corrections justify retaining
+the change. These runs cannot establish repeatable savings or billed cost.
+
+### Selection rerun
+
+With the default Codex CLI list, both versions read the local skill on three of three portability
+reviews and zero of three changelog requests. With descriptions enabled each read it on the positive
+request and skipped it on the negative request in one trial each. Explicit invocations returned
+relevant answers in both modes. These were separate controls. The earlier unexpected read did not
+recur, but this small set does not establish a selection improvement.
+
+## 2026-12-27 Selection and portability
+
+Historical run with the third-party PyPI distribution. Use the official-source results above for the
+current version.
+
+Status: **Accepted for documented corrections and the tested tasks. Provisional for automatic
+selection and untested deployments.**
+
+### Setup
+
+- Baseline: workflow-tooling 0.1.1 at `2f3071f68ef287375ae31eee089d42ba532f176b`. Candidate: 0.2.0,
+  `SKILL.md` SHA-256 `075d2a969c27ab22f646a34629f38c326e50889a310fa3111acabbef1b57e78b`. Snapshots
+  preceded this entry and the changelog. The body and frontmatter together changed from 442 to 395
+  lines.
+- Preserved [cases 1–3](../evals/evals.json) and added 4–9 before scoring. Each pair used the same
+  English prompt, one fresh session per side, and a request for a concise offline answer. No
+  assertions or expected answers were supplied. An independent Codex evaluator graded randomly
+  ordered, anonymized pairs. Checks require an actual example in case 2, both representative and
+  held-out prompts in case 3, and a validator-specific explanation in case 8.
+- Codex CLI 0.177.4, requested `gpt-6.2-sol` at medium effort. Ephemeral runs ignored user config,
+  disabled web search, explicitly requested the local skill and allowed its bundled references. Only
+  case 1 allowed workspace writes. Both versions created just `review-changelog/SKILL.md`. Both
+  outputs passed independent validation with `skills-ref` 0.1.1.
+- Antigravity CLI 1.6.4, requested `gemini-helium-medium`. Supplied each `SKILL.md` as text without
+  references or tool use for cases 4, 6 and 7. This measures how well the text explains product
+  behavior. It does not exercise native installation or Gemini Apps. Neither CLI's usage records
+  independently confirmed the served model and effort.
+- Each row lists baseline then candidate. Tokens include input and output including cache hits.
+  Seconds measure process wall time, summed across runs even when run concurrently. Compare within
+  each client. Single runs, cache state and scheduling limit conclusions about cost or latency.
+
+### Results
+
+| Client and case | Assertions passed | Tokens | Seconds |
+| - | -: | -: | -: |
+| Codex 1. Creation | 5/5 → 5/5 | 156,572 → 148,580 | 33.448 → 32.364 |
+| Codex 2. Standard | 5/5 → 5/5 | 54,793 → 69,187 | 19.565 → 22.175 |
+| Codex 3. Anecdote | 4/5 → 5/5 | 54,513 → 58,381 | 17.889 → 16.537 |
+| Codex 4. Listing | 3/4 → 4/4 | 79,004 → 55,887 | 22.778 → 20.837 |
+| Codex 5. Fork | 2/3 → 3/3 | 54,877 → 54,111 | 13.789 → 13.534 |
+| Codex 6. MCP | 0/4 → 4/4 | 73,977 → 53,674 | 17.677 → 14.572 |
+| Codex 7. Gemini Apps | 1/3 → 3/3 | 53,474 → 53,012 | 14.002 → 13.253 |
+| Codex 8. Empty field | 2/3 → 3/3 | 73,147 → 72,645 | 15.272 → 15.569 |
+| Codex 9. Deletion | 4/4 → 4/4 | 58,422 → 58,548 | 15.956 → 15.278 |
+| **Codex total** | **26/36 → 36/36** | **658,779 → 624,025** | **170.376 → 164.119** |
+| Helium 4. Listing | 3/4 → 4/4 | 20,004 → 19,661 | 14.983 → 13.758 |
+| Helium 6. MCP | 1/4 → 4/4 | 19,823 → 18,830 | 13.509 → 9.889 |
+| Helium 7. Gemini Apps | 1/3 → 3/3 | 20,183 → 19,180 | 14.649 → 11.529 |
+| **Helium total** | **5/11 → 11/11** | **60,010 → 57,671** | **43.141 → 35.176** |
+
+The largest gains were in cases 6 and 7. Both baseline answers left the MCP-specific restrictions
+and the Gemini Apps script boundary unresolved. Only Helium proposed an MCP resource in the
+baseline. The candidate explained the ignored features, supplied the checklist through a resource
+and separated Python upload from outbound access. In case 4 both baselines missed the default CLI
+listing. Codex also missed the reason the validator rejects `context` (5) and accepts an empty
+string (8). Both versions preserved the checks when considering a deletion (9).
+
+Codex cached input fell from 538,917 to 513,089 tokens. Output rose from 4,204 to 4,427. Case 2 used
+more tokens and time. The concrete example was useful enough to retain. These totals do not measure
+billed cost.
+
+### Iterations and extra checks
+
+- A first draft omitted held-out prompts in the case 3 response. The baseline allowed either
+  representative or held-out prompts. The revised gate asks for representative tasks and reserves
+  unseen prompts to verify generalization. The candidate named both sets.
+- The next draft proposed no concrete replacement for the vague description in three case 2 trials.
+  Added one instruction to show a replacement and label assumptions. Across the main run and two
+  repeats, the baseline gave examples twice and the candidate three times. All distinguished
+  required name corrections from optional wording. The two extra runs used 109,598 → 150,626 tokens
+  and 35.624 → 40.179 seconds in total.
+- Two additional prompts asked about a proposed universal invoice checklist based on one missed tax
+  discrepancy and an expense-receipt skill with a vague description. Both versions proposed a
+  bounded invoice test and supplied a concrete receipt description and directed policy reference.
+  These runs used 133,125 → 107,233 tokens and 34.770 → 31.896 seconds. They are separate from the
+  main results, as are development runs and selection checks. The main cases informed revisions and
+  cannot establish generalization by themselves.
+
+### Selection checks
+
+Tested the CLI with both versions before the final review-wording edit. The skill name and
+description were identical to the respective release versions. Separate probes reported the
+description absent by default and present with `omit_skill_descriptions = false`.
+
+- With the default list, both versions read this skill on all three requests to review the
+  portability of a release-notes skill using `context: fork`. A request to turn two release notes
+  into a changelog caused zero reads in three baseline runs and one in three candidate runs. That
+  trace also searched for an unrelated writing skill. The name and listing policy were unchanged.
+  The evidence cannot attribute this extra read to a description edit.
+- With descriptions enabled, both versions read the skill for the review and skipped it for the
+  changelog in one trial each. Explicit `$agent-skill-authoring` requests returned a relevant answer
+  with both settings and versions. Explicit runs did not show a separate file read, so
+  automatic-selection counts exclude them.
+- Repeat with more near misses, competing skills and the distributed plugin before claiming a
+  selection improvement. Claude Code 2.1.347 was signed out. Claude Code execution, ChatGPT UI, MCP
+  delivery and Gemini Apps uploads remain unverified.
+
+### Format checks
+
+The third-party PyPI package `skills-ref` 0.1.1 passed the skill in this earlier comparison.
+Separate 0.1.1 probes accepted a minimal portable skill, empty `compatibility`, and a YAML block
+list for `allowed-tools`. An inline flow list failed during parsing. The validator rejected
+`context: fork` as an unknown field. The [specification](https://agentskills.io/specification) and
+[Claude Code documentation](https://code.claude.com/docs/en/skills#frontmatter-reference) explain
+why the format and deployment checks are separate.
+
 ## 2026-11-18 Standards and Completion Review
 
 Status: **Accepted for source-backed corrections. Provisional for broader behavioral effects.** The
@@ -86,7 +431,7 @@ optional. No trigger text or runtime instruction changed, so no behavioral impro
 Target:
 
 - Skill: `.agents/plugins/workflow-tooling/skills/agent-skill-authoring`
-- Validator: current PyPI `skills-ref` package via the `agentskills` executable
+- Validator at the time: third-party PyPI `skills-ref` package via the `agentskills` executable
 - Command:
 
   ```bash
@@ -115,7 +460,7 @@ Those paths no longer identify the canonical installed skill.
 Target:
 
 - Skill: `common/.agents/skills/agent-skill-authoring`
-- Validator: current PyPI `skills-ref` package via the `agentskills` executable
+- Validator at the time: third-party PyPI `skills-ref` package via the `agentskills` executable
 - Command:
 
   ```bash
@@ -151,7 +496,7 @@ Evidence basis:
 Target:
 
 - Skill: `common/.agents/skills/agent-skill-authoring`
-- Validator: current PyPI `skills-ref` package via the `agentskills` executable
+- Validator at the time: third-party PyPI `skills-ref` package via the `agentskills` executable
 - Reviewing model/harness: Claude Opus 5 in Claude Code
 - Evaluator: documentation cross-check against primary sources, not a scored rollout. No
   trigger-rate or benchmark run was performed for this revision.

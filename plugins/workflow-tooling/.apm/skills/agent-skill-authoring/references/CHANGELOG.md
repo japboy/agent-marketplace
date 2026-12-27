@@ -7,6 +7,50 @@ instruction for creating or updating skills.
 Use this file to answer "what changed and when?" Keep evidence, rationale, and rejected alternatives
 in the detailed record files linked from each entry.
 
+## 2026-12-27 Model guidance and history
+
+Status: **Accepted for the organization of references. No performance improvement claimed.**
+
+- Workflow-tooling 0.2.3 keeps the
+  [current guidance and migration checks](REFERENCE.md#current-model-guides) separate from the
+  [rationale and historical sources](decision-records.md#2026-12-27-retire-older-model-guides-from-the-current-reference).
+  Existing evaluation settings and observations remain in the dated records.
+- Added three [evaluation cases](../evals/evals.json). See the
+  [paired results and limitations](evaluation-notes.md#2026-12-27-model-guidance-and-history).
+
+## 2026-12-27 Portable scope
+
+Status: **Accepted for scope and structure. Provisional for broader behavioral claims.**
+
+- Workflow-tooling 0.2.2 describes skill authoring and selection without listing products. The entry
+  point explains when to check the deployment and how to handle an unlisted agent.
+- Moved client details to [optional guidance](REFERENCE.md#optional-client-guidance). Kept the
+  common review and evaluation checks independent of particular clients.
+- Added two [cases](../evals/evals.json) and recorded the
+  [paired results and targeted retest](evaluation-notes.md#2026-12-27-portable-scope-comparison).
+
+## 2026-12-27 Official validator
+
+Status: **Accepted for the official source and tested tasks.**
+
+- Replaced the independently published PyPI distribution with the
+  [pinned upstream validator](decision-records.md#2026-12-27-pin-the-official-reference-validator).
+  Use `skills-ref validate` and verify the resolved Git source.
+- Added a provenance case and repeated the comparison with the same official CLI for all generated
+  skills. See [results and limits](evaluation-notes.md#2026-12-27-official-validator-comparison).
+
+## 2026-12-27
+
+Status: **Accepted for documented corrections and tested tasks. Provisional for automatic selection
+and other deployments.**
+
+- Updated selection guidance for name-only listings and separated portable validation from client
+  checks. Covered ChatGPT, Codex, Claude Code delivery methods, Gemini Apps and Antigravity.
+- Updated model references, added six regression cases and checked two revisions after observing
+  missing validation prompts and vague review advice.
+- [Comparison and limitations](evaluation-notes.md#2026-12-27-selection-and-portability) cover Codex
+  CLI and a text-only Gemini Helium comparison.
+
 ## 2026-11-18
 
 Status: **Accepted for source-backed corrections. Provisional for broader behavioral effects.**
@@ -90,12 +134,9 @@ improvement is claimed.
   - Decision:
     [Keep Standard, Product, and Review Layers Separate](decision-records.md#2026-05-30-keep-standard-product-and-review-layers-separate)
   - Evidence: [2026-05-30 Validation](evaluation-notes.md#2026-05-30-validation)
-- Added current standalone validator guidance using the PyPI package entry point:
-
-  ```bash
-  uvx --from skills-ref agentskills validate ./skill-name
-  ```
-
+- Originally used the third-party PyPI entry point. The
+  [official Git pin](decision-records.md#2026-12-27-pin-the-official-reference-validator) supersedes
+  this guidance.
   - Decision:
     [Prefer `uvx --from skills-ref agentskills`](decision-records.md#2026-05-30-prefer-uvx---from-skills-ref-agentskills)
   - Rejected alternative:

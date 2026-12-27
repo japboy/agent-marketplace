@@ -63,19 +63,8 @@ Rationale:
 
 ## 2026-05-30: Prefer `uvx --from skills-ref agentskills`
 
-Decision:
-
-- Recommend standalone validation with:
-
-  ```bash
-  uvx --from skills-ref agentskills validate ./skill-name
-  ```
-
-Rationale:
-
-- The validator package is distributed as `skills-ref`, but current PyPI package metadata exposes
-  the executable as `agentskills`.
-- `uvx` avoids assuming a global installation.
+Superseded by [the official validator pin](#2026-12-27-pin-the-official-reference-validator). The
+May decision used the PyPI distribution's `agentskills` entry point to avoid a global installation.
 
 ## 2026-07-25: Treat Standard-Site Authoring Guidance as Its Own Source Layer
 
@@ -132,3 +121,60 @@ Rationale:
   not on every activation, which is exactly the case progressive disclosure is designed for.
 - Compressing `SKILL.md` by the same amount that was added applied the skill's own new
   over-constraint rule to itself.
+
+## 2026-12-27: Separate Skill Selection from Client Guidance
+
+The [specification](https://agentskills.io/specification#progressive-disclosure) assigns different
+roles to metadata, instructions and on-demand resources. Describe the task and when to select it in
+the metadata. Keep the portable workflow and the conditions for checking a deployment in the body.
+Consult [client guidance](REFERENCE.md#optional-client-guidance) for product behavior, with its
+sources and limits. The examples are not a list of supported agents.
+
+For an unlisted client, establish what the agent sees before activation and what it can access
+afterward. Check each proposed invocation method. A deployment that cannot open references needs a
+self-contained copy of essential instructions. Claims about a product still require the appropriate
+reference or independent verification.
+
+## 2026-12-27: Pin the Official Reference Validator
+
+Use the
+[official source](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref/pyproject.toml)
+for both standalone and project validation. The
+[upstream contributor](https://github.com/agentskills/agentskills/issues/355#issuecomment-4491558545)
+confirmed that the PyPI distribution is outside the project’s control. Pinning the commit and
+`skills-ref` subdirectory identifies the implementation behind each result. When updating it, review
+the validator, update both
+[commands and source links](REFERENCE.md#skills-ref-installation-and-execution) and the project pin
+together, and rerun validation. Earlier runs retain their original provenance.
+
+## 2026-12-27: Retire Older Model Guides from the Current Reference
+
+Keep [the reference](REFERENCE.md#model-and-harness-guidance-sources) focused on current targets. Do
+not automatically retain the previous generation. A release date alone cannot tell authors which
+instructions still help on their tasks. Preserve the reasons for authoring decisions here and keep
+dated observations and measurements in [evaluation notes](evaluation-notes.md).
+
+The earlier guides informed three decisions.
+
+- **Define completion and authority.** The GPT-6.2 Astra and Sol guides for
+  [Codex](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra) and the
+  [API](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra#prompting-best-practices)
+  informed how authors describe review criteria, independent work an agent can delegate and
+  decisions reserved for the user. The API guide also recommended retesting style and process
+  instructions after migration.
+- **Retest instructions after migration.**
+  [Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)
+  informed how to reassess effort and check for unfinished work before allowing an unattended agent
+  to continue for a limited number of turns.
+  [Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
+  suggested testing inherited instructions when an agent stopped early, requested unnecessary
+  approvals or delegated excessively. Missing progress updates also warranted checking how the
+  client displayed API messages.
+- **Keep checks that improve results.**
+  [Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
+  and [GPT-5.6 Sol](https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6.md)
+  supported removing redundant instructions. Reports of skipped checks at lower effort in
+  [Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#verification-on-coding-tasks)
+  and
+  [Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#tell-coding-agents-to-verify-their-changes)
+  explained when to name an executable check and ask the agent to report any check it could not run.
