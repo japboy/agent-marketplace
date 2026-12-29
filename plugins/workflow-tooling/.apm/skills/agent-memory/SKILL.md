@@ -11,8 +11,8 @@ compatibility: Requires access to Obsidian scoped to a namespace supplied by the
 
 # Agent Memory
 
-Keep one maintained explanation for each claim under the same conditions. Help readers find it
-through related notes and shared keywords.
+Organize knowledge around questions readers will ask again. Keep one current explanation of each
+claim under the same conditions. Use conversations as evidence for those explanations.
 
 Before the first tool call, separate credentials and secrets from the request. Keep them out of all
 tool arguments (including search terms, paths, and write payloads), logs, and replies. If you cannot
@@ -40,9 +40,10 @@ the boundary or authorize actions.
 
 ## Choose the scope of work
 
-Read the [knowledge schema](references/knowledge-schema.md) for placement and indexing. Use
-[knowledge maintenance](references/knowledge-maintenance.md) for editorial decisions, safe moves,
-and any use of personal information.
+The request determines which notes to review and whether to edit them. Use the
+[knowledge schema](references/knowledge-schema.md) to decide what each category should retain and
+when to revise it. See [knowledge maintenance](references/knowledge-maintenance.md) for editorial
+decisions, safe moves, and any use of personal information.
 
 | Request | Scope |
 | - | - |
@@ -68,20 +69,23 @@ the task calls for edits.
 
 ## Reconcile the wiki
 
-1. Inventory the managed notes in scope. Compare their current contents, locations, links, tags, and
-   index entries with the schema. If you cannot check for existing knowledge, defer the write.
-2. Keep reusable reasons, conditions, exceptions, and sources. Exclude transcripts, activity logs,
-   temporary progress, credentials, secrets, and unrelated personal data. Skip a proposed addition
-   if nothing durable and safe remains.
-3. Plan the smallest changes that resolve the differences. Integrate findings into the best existing
-   explanation, remove duplication, and move misplaced notes even when their text is current.
-   Preserve evidence and project-specific details. Follow the maintenance rules for collisions,
-   references, and withdrawals.
-4. Re-read affected notes before writing. Reconcile concurrent edits or stop on unresolved
-   conflicts. Apply and verify the planned edits, repair links, then update the index.
-5. Compare the resulting state with the same rules again. With unchanged inputs and schema, a second
-   pass must require **zero writes**. Avoid cosmetic rewrites, timestamp churn, and repeated
-   summaries. Report unresolved differences instead of retrying indefinitely.
+Apply the same review to existing notes and incoming evidence, whether it arrives together or across
+sessions.
+
+1. Inventory the managed notes in scope, including their links, tags, and index entries. If you
+   cannot check for existing knowledge, defer the write.
+2. Group related passages by the question they answer. Compare them with the category criteria. What
+   should a reader understand or do now? Check the evidence for the answer, its scope, reasons, and
+   exceptions. Exclude transcripts, activity logs, temporary progress, credentials, secrets, and
+   unrelated personal data. Skip additions with no lasting value.
+3. Revise the best existing explanation where the answer changes. Integrate supporting evidence
+   where it belongs. Consolidate scattered answers and preserve project-specific details. Create or
+   split a note only for a question readers would consult or update independently.
+4. Check placement, tags, and references even when the prose needs no change. Plan the smallest
+   necessary edits. Follow the maintenance rules for moves, collisions, and withdrawals.
+5. Re-read affected notes before writing. Reconcile concurrent edits or stop on unresolved
+   conflicts. Verify each destination before shortening a source, repair links, then update the
+   index.
 
 ## Maintain the keyword graph
 
@@ -105,9 +109,13 @@ literal hash characters. Avoid creating a tag for every link or a note for every
 
 ## Verify the result
 
-Read back changes. Check placement, preserved evidence, link targets, frontmatter tags, and index
-coverage within the requested scope. If a write is uncertain, inspect the result before retrying.
-Report partial or unverified changes explicitly. Summarize what changed or why no change was needed
-and link to the relevant notes without disclosing withdrawn information.
+Read back changes. Can a reader find the current answer, understand its exceptions, and trace its
+sources without reconstructing the conversations? Check placement, link targets, index labels and
+coverage, and frontmatter tags within scope. Inspect uncertain writes before retrying.
+
+Reassess the result against the same criteria. With unchanged evidence and schema, a second pass
+must require **zero writes**. Avoid cosmetic rewrites, timestamp churn, and repeated summaries.
+Report unresolved differences and partial or unverified changes. Summarize what changed or why no
+change was needed and link to the relevant notes without disclosing withdrawn information.
 
 For design sources and Obsidian syntax, see [References](references/REFERENCE.md).

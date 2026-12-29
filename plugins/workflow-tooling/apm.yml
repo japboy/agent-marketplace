@@ -1,5 +1,5 @@
 name: workflow-tooling
-version: 0.3.0
+version: 0.3.1
 description: Provides workflows for organizing knowledge in Obsidian, authoring Agent Skills, and handing off conversations.
 author:
   name: Yu Inao
