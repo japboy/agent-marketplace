@@ -7,7 +7,7 @@ Individual Skill workflows and runtime requirements remain owned by their `SKILL
 
 | Plugin | Install intent | Owned Skills |
 | - | - | - |
-| `workflow-tooling` | Maintain and extend agent workflows | `agent-memory`, `agent-skill-authoring`, `handoff-context-summarization`, `success-criteria-design` |
+| `workflow-tooling` | Maintain and extend agent workflows | `agent-memory`, `agent-skill-authoring`, `handoff-context-summarization`, `outcome-alignment` |
 | `software-delivery` | Refine plans and record delivered changes | `git-commit-creation`, `github-pull-request-creation`, `github-issue-plan-refinement` |
 | `language-quality` | Research terms and interpret remarks | `term-translation-research`, `interpretation` |
 | `software-architecture` | Guide software design and review with shared principles and domain-specific patterns | `design-decision-making` |
