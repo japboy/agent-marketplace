@@ -1,6 +1,6 @@
 {
   "name": "workflow-tooling",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Organize knowledge in Obsidian, author Agent Skills, prepare conversation handoffs, track agreed outcomes, and simplify code and natural-language artifacts.",
   "author": {
     "name": "Yu Inao",
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Workflow Tooling",
     "shortDescription": "Agent workflows and simplification",
-    "longDescription": "Find and update linked notes in an Obsidian namespace, author portable Agent Skills, and prepare conversation handoffs. Clarify intended outcomes and keep a shared record current as goals change. Review code and natural-language artifacts such as prompts and checklists as a whole. Use the user's intent and priorities to decide what to remove or reorganize while preserving behavior or meaning.",
+    "longDescription": "Find and update linked notes in an Obsidian namespace, author portable Agent Skills, and prepare conversation handoffs. Clarify intended outcomes and keep a shared record current as goals change. When creating, revising, or reviewing code and natural-language artifacts, separate independent decisions and reduce what people must keep in mind.",
     "defaultPrompt": [
       "Organize these findings in my Obsidian namespace.",
       "Create or improve an Agent Skill.",
