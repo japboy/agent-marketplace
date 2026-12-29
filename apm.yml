@@ -22,6 +22,7 @@ marketplace:
         - agent-skills
         - handoff
         - outcome-alignment
+        - simplification
     - name: software-delivery
       source: ./plugins/software-delivery
       category: Developer Tools
