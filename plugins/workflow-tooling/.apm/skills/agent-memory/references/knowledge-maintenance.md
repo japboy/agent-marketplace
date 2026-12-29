@@ -15,11 +15,17 @@ behavior, third-party claims, or an agent's impressions.
 
 ## Decide what belongs together
 
-Compare the claim, its scope, and its source. A shared tag can reveal candidates, but read each
-passage before merging.
+When adding knowledge or reorganizing existing notes, group passages by the question a reader would
+ask. Compare the claims, their scope, and their sources across notes, even when the titles differ. A
+shared tag can reveal candidates, but read each passage before merging.
+
+Reuse the note that best answers the question. Create another only when readers would look up or
+revise the answer independently and it has no suitable home. A new conversation, date, or source
+alone does not justify a new note or section.
 
 | What you find | How to edit |
 | - | - |
+| Complementary findings about the same question | Add new reasons, conditions, and evidence to the relevant passage. Link to it from related notes. |
 | The same rule under the same conditions | Keep the clearest explanation and its evidence. Replace repetitions with contextual links. |
 | One rule with project-specific exceptions | Extract the shared rule. Keep each exception and the reason it applies with the project. |
 | Several independently useful subjects in one note | Split only where readers would consult or update the subjects separately. Keep a short overview. |
@@ -27,10 +33,11 @@ passage before merging.
 | Sources disagree | Check version, date, project, and approval status. If still unresolved, attribute both claims and describe what would resolve the conflict. |
 | The finding adds no information or useful connection | Keep the prose. Still check placement, tags, links, and indexing. |
 
-For example, two projects might describe the same release checks. Keep the shared checklist in one
-note. In a project that also requires a staging rehearsal, link to the checklist and explain that
-extra step with its source. Preserve enough context to understand the local requirement without
-following every link.
+For example, a team adds a release check. In a later conversation, they explain which failure it
+prevents. Add that reason beside the check in the shared checklist. During reorganization, combine
+those details in the same way if they occupy separate notes. If only one project also requires a
+staging rehearsal, explain that extra step in its project note, cite the requirement, and link to
+the shared checklist.
 
 ## Choose links and tags
 
