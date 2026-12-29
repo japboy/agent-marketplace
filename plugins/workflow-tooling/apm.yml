@@ -1,6 +1,6 @@
 name: workflow-tooling
 version: 0.4.0
-description: Organize knowledge in Obsidian, author Agent Skills, prepare conversation handoffs, and simplify code and prose.
+description: Organize knowledge in Obsidian, author Agent Skills, prepare conversation handoffs, and simplify code and natural-language artifacts.
 author:
   name: Yu Inao
   email: 84360+japboy@users.noreply.github.com
@@ -13,7 +13,7 @@ targets:
 x-agent-marketplace-native-interface:
   displayName: Workflow Tooling
   shortDescription: Agent workflows and simplification
-  longDescription: Find and update linked notes in an Obsidian namespace, author portable Agent Skills, and prepare conversation handoffs. Review code or prose as a whole. Use the user's intent and priorities to decide what to remove or reorganize while preserving behavior or meaning.
+  longDescription: Find and update linked notes in an Obsidian namespace, author portable Agent Skills, and prepare conversation handoffs. Review code and natural-language artifacts such as prompts and checklists as a whole. Use the user's intent and priorities to decide what to remove or reorganize while preserving behavior or meaning.
   defaultPrompt:
     - Organize these findings in my Obsidian namespace.
     - Create or improve an Agent Skill.

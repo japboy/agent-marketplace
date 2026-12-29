@@ -1,11 +1,12 @@
 ---
 name: simplification
 description: >
-  Simplify existing code or prose by removing unnecessary parts and reorganizing
-  the whole while preserving intent, meaning, and behavior. Use when asked to untangle
-  logic, consolidate scattered rules, cut repetition, or make a draft easier to
-  follow (簡素化、重複の整理、構成の見直し). Skip requests limited to summarizing,
-  translating, proofreading, or changing functionality.
+  Simplify code and natural-language artifacts, including prose, UI labels,
+  checklists, tables, and verse. Remove unnecessary parts and reorganize the
+  whole while preserving intent, meaning, and behavior. Use when asked to
+  untangle logic, consolidate scattered rules, cut repetition, or simplify a
+  structure (簡素化、重複の整理、構成の見直し). Skip requests limited to
+  summarizing, translating, proofreading, or changing functionality.
 ---
 
 # Simplification
@@ -20,9 +21,10 @@ Trace how the parts work together. Infer intent only from the request, the sourc
 context. Keep edits within the requested scope. For a cleanup of recent work, focus on those
 changes.
 
-Check what the structure itself communicates. A repeated warning may reach the reader at the moment
-of action. Identical branches may represent policies that change independently. Check whether
-merging would defeat either purpose.
+Consider how people encounter the work. They may scan a column, choose among labels, or hear one
+line at a time. Check what the surrounding words, layout, and sequence convey. Identical branches
+may represent independent policies. Repetition may put a warning at the point of action or give a
+poem its rhythm.
 
 If an edit depends on uncertain intent or the stated purpose conflicts with the source, ask before
 rewriting. Briefly explain what depends on the answer and ask one focused question. If only the
@@ -32,15 +34,16 @@ Continue with independent edits that work under any reading.
 
 ## Subtract and reorganize
 
-What could disappear if the remaining parts were arranged differently? Judge the result by how much
-the reader has to trace, remember, or reconcile.
+What could disappear if the remaining parts were arranged differently? Reduce what the audience has
+to trace, remember, or reconcile while preserving deliberate emphasis and ambiguity.
 
 - **Try removing a part.** What outcome, information, or useful distinction would be lost? Cut
   detours and restatements that contribute nothing. Keep a rationale that explains a constraint or a
   warning that each audience needs independently.
-- **Try a different structure.** Group by the decisions the reader makes. Where the purpose allows,
-  state a shared rule once, put its exceptions beside it, and keep only the differences in separate
-  branches or sections. Split apart unrelated concerns that happen to look alike.
+- **Try a different structure.** Group related parts around what the audience needs to do or notice.
+  Where possible, state a shared rule once and put its exceptions beside it. For example, move a
+  repeated unit into a column heading only if it applies to every value and stays visible with the
+  values. Keep unrelated concerns separate even when they look alike.
 - **Reconsider what remains.** After moving or merging parts, look for explanations, wrappers, and
   cross-references the new structure makes unnecessary. Before adding a helper, heading, or summary,
   try making the existing structure carry its purpose. Add it only if it reduces work across the
@@ -50,15 +53,18 @@ Then refine names and wording to match local usage. Leave clear material alone.
 
 ## Check the result
 
-Check intent first. Does the revision still emphasize what matters most? Would a reader make the
-same decision for the same reasons? Then compare meaning and behavior, including exceptions.
+Check intent first. Does the revision still emphasize what matters most and support the intended
+action or effect? Compare the original and revision in the form the audience will encounter.
 
 - For code, run relevant tests when available. Check outputs, errors, and the order and number of
   observable operations, including conditions that may be skipped.
-- For prose, check both directions. Can readers still recover every claim and qualification? Could
-  they infer a new promise, obligation, or permission? Preserve attribution, certainty, tone, and
-  which conditions and deadlines apply to whom.
+- For natural-language artifacts, check what the audience could lose or newly infer. Preserve
+  claims, attribution, certainty, tone, and which conditions and deadlines apply to whom. Check for
+  unintended promises, obligations, or permissions.
+- Check the distinctions the form carries. Can users still tell neighboring actions apart? Does each
+  table entry or checklist item still have the right scope? In verse, check how line breaks and
+  repetition shape cadence, pauses, and emphasis.
 
-Read the result end to end. Undo edits that shift complexity elsewhere or whose effects are unclear.
+Review the whole again. Undo edits that shift complexity elsewhere or whose effects are unclear.
 Return the requested form. For review only, identify what to remove or move and why, without editing
 the source.
