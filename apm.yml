@@ -21,6 +21,7 @@ marketplace:
         - memory
         - agent-skills
         - handoff
+        - simplification
     - name: software-delivery
       source: ./plugins/software-delivery
       category: Developer Tools
