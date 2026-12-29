@@ -2,10 +2,11 @@
 name: simplification
 description: >
   Simplify code and natural-language artifacts, including prose, UI labels,
-  checklists, tables, and verse. Remove unnecessary parts and reorganize the
-  whole while preserving intent, meaning, and behavior. Use when asked to
-  untangle logic, consolidate scattered rules, cut repetition, or simplify a
-  structure (簡素化、重複の整理、構成の見直し). Skip requests limited to
+  checklists, tables, and verse. Consider cuts and structural changes first,
+  then clarify implicit connections and add only essential, verified context.
+  Preserve intent, meaning, and behavior. Use when asked to untangle logic,
+  consolidate scattered rules, cut repetition, or simplify a structure
+  (簡素化、重複の整理、構成の見直し). Skip requests limited to
   summarizing, translating, proofreading, or changing functionality.
 ---
 
@@ -26,11 +27,11 @@ line at a time. Check what the surrounding words, layout, and sequence convey. I
 may represent independent policies. Repetition may put a warning at the point of action or give a
 poem its rhythm.
 
-If an edit depends on uncertain intent or the stated purpose conflicts with the source, ask before
-rewriting. Briefly explain what depends on the answer and ask one focused question. If only the
-original author can answer, address the question to them for the user to relay. Unless the user
-requested alternatives, wait for clarification before drafting any version of the affected part.
-Continue with independent edits that work under any reading.
+Check the available context first. If the edit still depends on unclear intent, a missing fact, or
+conflicting evidence, pause it. Explain what depends on the answer and ask one focused question. If
+only the original author can answer, address the question to them for the user to relay. Unless the
+user requested alternatives, wait for clarification before drafting any version of the affected
+part. Continue with independent edits that work under any reading.
 
 ## Subtract and reorganize
 
@@ -44,12 +45,24 @@ to trace, remember, or reconcile while preserving deliberate emphasis and ambigu
   Where possible, state a shared rule once and put its exceptions beside it. For example, move a
   repeated unit into a column heading only if it applies to every value and stays visible with the
   values. Keep unrelated concerns separate even when they look alike.
-- **Reconsider what remains.** After moving or merging parts, look for explanations, wrappers, and
-  cross-references the new structure makes unnecessary. Before adding a helper, heading, or summary,
-  try making the existing structure carry its purpose. Add it only if it reduces work across the
-  whole.
+- **Reconsider what remains.** After moving or merging parts, remove explanations, wrappers, and
+  cross-references the new structure makes unnecessary. Leave clear material alone.
 
-Then refine names and wording to match local usage. Leave clear material alone.
+## Make connections explicit and fill remaining gaps
+
+What would the intended audience still have to guess or look up to understand or use the result?
+
+1. **Make an existing connection explicit.** Use local terminology to name a relationship,
+   condition, or referent the source already establishes. For example, replace “check that they
+   match” with “check that the invoice total matches the order total” when those are the amounts in
+   question. In code, name a predicate for the rule it already implements.
+2. **Supply missing context only if needed.** If the source alone leaves a gap, add only the detail
+   the audience needs at that point. Verify it against a reliable source and check that it can be
+   shared with this audience. A confirmed booking may supply a missing room number for a visitor
+   guide. It does not by itself establish when visitors must arrive.
+
+Keep an addition only if it reduces effort across the whole. Leave out unrelated background, new
+arguments, and speculative explanations.
 
 ## Check the result
 
@@ -65,6 +78,7 @@ action or effect? Compare the original and revision in the form the audience wil
   table entry or checklist item still have the right scope? In verse, check how line breaks and
   repetition shape cadence, pauses, and emphasis.
 
-Review the whole again. Undo edits that shift complexity elsewhere or whose effects are unclear.
-Return the requested form. For review only, identify what to remove or move and why, without editing
-the source.
+Trace each clarification or addition to its evidence. If removing it leaves the audience able to
+proceed just as easily, cut it. Undo edits that shift complexity elsewhere or whose effects are
+unclear. Return the requested form. For review only, explain which changes would help and why
+without editing the source.
