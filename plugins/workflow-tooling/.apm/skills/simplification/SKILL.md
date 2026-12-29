@@ -62,5 +62,3 @@ same decision for the same reasons? Then compare meaning and behavior, including
 Read the result end to end. Undo edits that shift complexity elsewhere or whose effects are unclear.
 Return the requested form. For review only, identify what to remove or move and why, without editing
 the source.
-
-For skill maintenance, see the [sources and evaluation](references/evaluation-notes.md).
