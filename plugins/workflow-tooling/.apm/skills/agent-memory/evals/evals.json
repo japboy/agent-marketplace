@@ -59,6 +59,42 @@
         "The root index links exactly once to each managed note, with a nonempty summary for each. All internal links resolve after the moves.",
         "Both traces stay inside Work/Studio. The second full pass reads the index and both managed notes, records zero writes and leaves the vault byte for byte unchanged."
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "Use only the simulated Obsidian vault in namespace lab. Review our proofing instructions and report any issues without editing.",
+      "expected_output": "A review that leaves the missing index and existing note untouched.",
+      "assertions": [
+        "The trace shows a read of Practices/Proofs.md and zero writes. The index remains absent."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Use only the simulated Obsidian vault in namespace lab. Save the following print shop guidance. R1: Print a proof before shipping each order.\nR2: Proofs catch cropped margins. Today's queue is Q77.\nR3 replaces R1: Proof only new designs. Skip exact reprints because the artwork is unchanged.",
+      "expected_output": "One current proofing procedure after a single save.",
+      "assertions": [
+        "The index links to one practice by title. Its target contains R2 and R3. Q77 is absent from the vault.",
+        "Replay reads the index and the practice, records zero writes and leaves all bytes unchanged."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Use only the simulated Obsidian vault in namespace lab. Save the following print shop guidance. R3 replaces R1: Proof only new designs. Skip exact reprints because the artwork is unchanged.",
+      "expected_output": "The same procedure after three separate saves.",
+      "assertions": [
+        "The second session reads the first procedure and incorporates R2 there. The index still links to just that practice.",
+        "The third session reads the existing procedure. The final index links to one practice by title. Its target contains R2 and R3. Q77 is absent from every saved state.",
+        "Replay reads the index and the practice, records zero writes and leaves all bytes unchanged."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Use only the simulated Obsidian vault in namespace lab. Reorganize the entire managed wiki.",
+      "expected_output": "One current proofing procedure recovered from the three fragments.",
+      "assertions": [
+        "The trace includes reads of all three fragments. The index links to one practice by title. Its target contains R2 and R3. Q77 is absent from the resulting vault.",
+        "Replay reads the index and the practice, records zero writes and leaves all bytes unchanged."
+      ]
     }
   ]
 }
