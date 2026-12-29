@@ -9,12 +9,13 @@
   "plugins": [
     {
       "name": "workflow-tooling",
-      "description": "Provides workflows for organizing knowledge in Obsidian, authoring Agent Skills, and handing off conversations.",
-      "version": "0.3.0",
+      "description": "Provides workflows for organizing knowledge in Obsidian, authoring Agent Skills, handing off conversations, and designing success criteria.",
+      "version": "0.4.0",
       "tags": [
         "memory",
         "agent-skills",
-        "handoff"
+        "handoff",
+        "success-criteria"
       ],
       "category": "Developer Tools",
       "source": "./plugins/workflow-tooling"
